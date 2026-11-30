@@ -39,6 +39,8 @@ section{margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}
 .sechead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .sechead h2{font-size:26px}.sechead .span{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:0}
 #map{height:520px;border:1px solid var(--line);border-radius:4px;margin:0 0 10px;background:var(--land)}
+#map2{height:300px;border:1px solid var(--line);border-radius:4px;margin:0 0 10px;background:var(--land)}
+.mapcap{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:0 0 8px}
 .maplinks{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--mono);font-size:12.5px;margin:0 0 22px}
 .maplinks a{color:var(--lapis)}
 .leaflet-container{font-family:var(--body)}
@@ -73,24 +75,27 @@ footer{margin-top:48px;font-family:var(--mono);font-size:12px;color:var(--muted)
 <div class="wrap">
   <p class="kicker"><a href="../">SF Saturdays</a> · Saturday, January 9, 2027</p>
   <h1>Hadestown and Mission Murals</h1>
-  <p class="lede">A matinee of the Orpheus myth at the Orpheum, then BART to 24th Street for the murals of Balmy Alley, a cash-only burrito, and Mitchell's ice cream.</p>
+  <p class="lede">A matinee of the Orpheus myth at the Orpheum, then BART to 24th Street for the murals of Balmy Alley, the shops of Calle 24, and a cash-only burrito.</p>
 
   <dl class="facts">
     <div><dt>Meet</dt><dd>12:30 PM, Orpheum Theatre, 1192 Market at Hyde</dd></div>
     <div><dt>Curtain</dt><dd>1:00 PM, out about 3:30</dd></div>
     <div><dt>Sunset</dt><dd>5:10 PM</dd></div>
-    <div><dt>Dinner</dt><dd>La Taqueria, about 5:45, cash only</dd></div>
-    <div><dt>Pickup</dt><dd>7:15, Mitchell's Ice Cream, both of them</dd></div>
+    <div><dt>Dinner</dt><dd>La Taqueria, about 6:00, cash only</dd></div>
+    <div><dt>Pickup</dt><dd>7:00, 25th St at Mission, both of them</dd></div>
   </dl>
 
-  <div class="note"><p><strong>Booked:</strong> Hadestown tickets for the Saturday 1:00 matinee (bought Nov 30). Nothing else needs a reservation. Bring about $40 cash for dinner.</p></div>
+  <div class="note"><p><strong>Booked:</strong> Hadestown tickets for the Saturday 1:00 matinee (bought Nov 30). Nothing else needs a reservation. Bring about $40 cash for dinner; the shops and Dianda's take cards.</p></div>
 
   <section>
-    <div class="sechead"><h2>The route</h2><p class="span">BART from the theater, then about 1.2 miles on foot · blue pins are stops, green dots are things along the way</p></div>
-    <div id="map" role="img" aria-label="Map of the Jan 9 route in the Mission from 24th St BART through Balmy Alley along 24th Street to La Taqueria and Mitchell's Ice Cream"></div>
+    <div class="sechead"><h2>The route</h2><p class="span">BART from the theater, then about 1.5 miles on foot · blue pins are stops, green dots are shops and sights · dotted line is the train</p></div>
+    <p class="mapcap">Getting there: Orpheum to 24th St Mission by BART, two stops</p>
+    <div id="map2" role="img" aria-label="Map of the BART leg from Civic Center station to 24th St Mission station"></div>
+    <p class="mapcap">The Mission on foot: Balmy Alley, 24th Street, La Taqueria</p>
+    <div id="map" role="img" aria-label="Map of the Jan 9 route: Orpheum Theatre, BART from Civic Center to 24th St Mission, Balmy Alley, 24th Street shops, and La Taqueria"></div>
     <div class="maplinks">
       <a href="https://www.google.com/maps/dir/?api=1&origin=Orpheum+Theatre,+1192+Market+St,+San+Francisco&destination=24th+St+Mission+BART+Station,+San+Francisco&travelmode=transit" target="_blank" rel="noopener">Transit directions, Orpheum to 24th St BART</a>
-      <a href="https://www.google.com/maps/dir/?api=1&origin=24th+St+Mission+BART+Station,+San+Francisco&destination=Mitchell's+Ice+Cream,+688+San+Jose+Ave,+San+Francisco&waypoints=Balmy+Alley,+San+Francisco%7CPrecita+Eyes+Muralists,+2981+24th+St,+San+Francisco%7CLa+Taqueria,+2889+Mission+St,+San+Francisco&travelmode=walking" target="_blank" rel="noopener">Walking directions through the Mission</a>
+      <a href="https://www.google.com/maps/dir/?api=1&origin=24th+St+Mission+BART+Station,+San+Francisco&destination=La+Taqueria,+2889+Mission+St,+San+Francisco&waypoints=Balmy+Alley,+San+Francisco%7CPrecita+Eyes+Muralists,+2981+24th+St,+San+Francisco%7C3201+24th+St,+San+Francisco&travelmode=walking" target="_blank" rel="noopener">Walking directions through the Mission</a>
       <a href="https://maps.apple.com/?daddr=1192+Market+St,+San+Francisco&dirflg=d" target="_blank" rel="noopener">Apple Maps to the Orpheum</a>
     </div>
 
@@ -120,14 +125,14 @@ footer{margin-top:48px;font-family:var(--mono);font-size:12px;color:var(--muted)
     <div class="block">
       <div class="t">3:35<small>15 min</small></div>
       <div class="b">
-        <h3>BART to 24th Street</h3>
+        <h3>BART, Civic Center to 24th Street</h3>
         <p class="addr">Civic Center station, entrance in UN Plaza across Market · two stops south · 6 minutes</p>
         <p>Cross Market into UN Plaza and go down the Civic Center stairs. Any southbound train works, since every line runs through the same tunnel: 16th St, then 24th St. Imani taps her Clipper; Zoe's Clipper pays adult fare on BART unless it is registered as a Youth card. At 24th and Mission, come up and keep moving: the plaza is lively in the wrong way. Walk one block south on Mission to 25th, then east on 25th to the quiet end of Balmy Alley.</p>
       </div>
     </div>
 
     <div class="block">
-      <div class="t">3:50<small>30 min</small></div>
+      <div class="t">3:55<small>30 min</small></div>
       <div class="b">
         <h3>Balmy Alley</h3>
         <p class="addr">One block, between 24th and 25th at Treat and Harrison · enter from 25th, walk north</p>
@@ -136,35 +141,39 @@ footer{margin-top:48px;font-family:var(--mono);font-size:12px;color:var(--muted)
     </div>
 
     <div class="block">
-      <div class="t">4:20<small>50 min</small></div>
+      <div class="t">4:25<small>40 min</small></div>
       <div class="b">
         <h3>24th Street east: Precita Eyes and the Mini Park</h3>
         <p class="addr">24th St from Harrison to York · Calle 24 Latino Cultural District</p>
         <p>Turn right out of the alley and walk east. Precita Eyes closes at 5:00, so it comes first; the rest of the block does not care what time it is.</p>
         <ul>
           <li><strong>Precita Eyes Muralists</strong>, 2981 24th at Harrison. The nonprofit that painted or trained the painters of much of what they just saw. Visitor center and shop, Saturday 12 to 5, with mural maps, prints and staff who know what is new. 415-285-2287.</li>
+          <li><strong>Casa Lucas Market</strong>, 2934 24th. Latin grocery: dried chiles, Mexican candy, canned goods with the best labels on the street. Cheap souvenirs.</li>
           <li><strong>Dynamo Donut</strong>, 2760 24th between Hampshire and York. Maple-bacon and passion-fruit doughnuts, SF-famous. Listed to 5:00, so it only works if the murals go fast.</li>
           <li><strong>24th Street Mini Park</strong>, 24th at York. A tiny park with a Quetzalcoatl mosaic serpent kids climb on, with murals on the walls around it.</li>
-          <li>Sunset is 5:10. The corridor lights up as it gets dark and stays busy all evening, so there is no hurry to leave.</li>
         </ul>
       </div>
     </div>
 
     <div class="block">
-      <div class="t">5:10<small>30 min</small></div>
+      <div class="t">5:05<small>55 min</small></div>
       <div class="b">
-        <h3>24th Street west: books, pan dulce, the Carnaval mural</h3>
-        <p class="addr">24th St back toward Mission · 0.5 mile</p>
+        <h3>24th Street west: books, folk art, pan dulce</h3>
+        <p class="addr">24th St from Harrison back to Mission · 0.6 mile · sunset 5:10, the corridor lights up</p>
+        <p>This is the shopping half of the day. The shops close between 6 and 7, so the order below is the order along the street walking west.</p>
         <ul>
           <li><strong>Medicine for Nightmares</strong>, 3036 24th at Treat. Bookstore and gallery, Latinx-run, poetry readings in the window; the old Alley Cat Books space. Open to 11 on Saturdays.</li>
+          <li><strong>Adobe Books</strong>, 3130 24th. Used books and an art gallery in the back, a Mission institution since 1989. Listed open to 7. The storefront was vandalized in late October 2026, so glance that it is open as usual.</li>
           <li><strong>La Reyna Bakery</strong>, 3114 24th. Pan dulce by the tray and tongs, a dollar or two each. A concha for the walk.</li>
-          <li><strong>Carnaval mural</strong>, 24th at South Van Ness, on the side of the building. The 1983 mural of the neighborhood's Carnaval parade, restored in 2014, the one that is on the postcards.</li>
+          <li><strong>Luz de Luna</strong>, 3182 24th. Mexican folk art and jewelry: Day of the Dead figures, milagros, embroidered things. Twenty minutes and fifteen dollars.</li>
+          <li><strong>Mixcoatl Arts and Crafts</strong>, 3201 24th at South Van Ness. Family-owned, Indigenous handmade jewelry, textiles and crafts from across the Americas. Silver and beaded earrings at teenager prices; the best gift stop on the block.</li>
+          <li><strong>Carnaval mural</strong>, 24th at South Van Ness, on the side of the building opposite. The 1983 mural of the neighborhood's Carnaval parade, restored in 2014, the one on the postcards.</li>
         </ul>
       </div>
     </div>
 
     <div class="block">
-      <div class="t">5:45<small>45 min</small></div>
+      <div class="t">6:00<small>45 min</small></div>
       <div class="b">
         <h3>Dinner at La Taqueria<span class="tag" style="background:var(--hi);color:var(--ink)">Cash only</span></h3>
         <p class="addr">2889 Mission St at 25th · no reservations, cash only · open to 8:45</p>
@@ -173,19 +182,19 @@ footer{margin-top:48px;font-family:var(--mono);font-size:12px;color:var(--muted)
     </div>
 
     <div class="block">
-      <div class="t">6:30<small>20 min walk</small></div>
+      <div class="t">6:45<small>15 min</small></div>
       <div class="b">
-        <h3>Mitchell's Ice Cream</h3>
-        <p class="addr">688 San Jose Ave at 29th · open every day to 11:00</p>
-        <p>Down Mission to 29th, then a block over to San Jose Avenue. Family-run since 1953 and a San Francisco institution; the flavors to try are ube, mango, Mexican chocolate, buko (young coconut) and the seasonal ones. Take a number from the dispenser. Sorbets are the vegan option. The sidewalk out front is where people eat.</p>
+        <h3>Dianda's Italian American Pastry</h3>
+        <p class="addr">2883 Mission St, next door to La Taqueria · open to 7:00</p>
+        <p>The Mission's Italian bakery since 1962, from when this was an Italian block. Cannoli, St. Honoré cake, rum balls, Italian cookies by the pound. Dessert on the sidewalk, and a box of cookies to bring home for Mira. It closes at 7, so this is the last stop.</p>
       </div>
     </div>
 
     <div class="block">
-      <div class="t">7:15<small>Pickup</small></div>
+      <div class="t">7:00<small>Pickup</small></div>
       <div class="b">
-        <h3>Pickup at Mitchell's, then home</h3>
-        <p>Pull up on San Jose Avenue in front of the shop or around the corner on 29th; it is an easy curb, far better than anything at 24th and Mission. Pickup for both. Drop Imani in the Outer Sunset on the way, about 25 minutes out via Portola and Sloat or up through Glen Park, then home.</p>
+        <h3>Pickup on 25th Street, then home</h3>
+        <p>Meet on 25th Street just west of Mission, around the corner from La Taqueria; a side street with a curb, far easier than anything on Mission or at the 24th Street plaza. Pickup for both. Drop Imani in the Outer Sunset on the way, about 25 minutes out via Cesar Chavez and Portola or up through Glen Park, then home.</p>
       </div>
     </div>
   </section>
@@ -195,9 +204,9 @@ footer{margin-top:48px;font-family:var(--mono);font-size:12px;color:var(--muted)
     <div class="grid">
       <div class="card"><h3>Meeting up</h3><p>Imani makes her own way to the Orpheum; we drive her home afterward. Meet at the Market Street entrance at 12:30. From the Outer Sunset the N Judah runs straight to Civic Center station in about 35 minutes.</p></div>
       <div class="card"><h3>Zoe drop-off</h3><p>Hyde &amp; Grove at 12:30, half a block north of the theater. Market Street is closed to private cars at this block. Civic Center Garage under the plaza at 355 McAllister if there is a reason to stay.</p></div>
-      <div class="card"><h3>Money and transit</h3><ul><li>About $40 cash for La Taqueria; Mitchell's takes cards.</li><li>Zoe's Clipper card for BART; adult fare unless it is a Youth card. Muni is free for her age.</li><li>Imani pays adult BART fare on her own Clipper.</li></ul></div>
-      <div class="card"><h3>Weather and gear</h3><p>Early January: highs in the mid 50s, about 50 by dark, and January is the rainy month. Layers and a real coat. The murals are fine in light rain with an umbrella; in a downpour, linger at Precita Eyes and Medicine for Nightmares and eat earlier.</p></div>
-      <div class="card"><h3>If something slips</h3><ul><li>Out of the theater late: skip the 25th Street approach and go straight east on 24th to Precita Eyes before it closes at 5, then Balmy Alley from the 24th Street end.</li><li>La Taqueria line too long: El Farolito, 2779 Mission at 24th.</li><li>A sit-down vegan dinner instead: Shizen vegan sushi, 370 14th St, no reservations, 16th St BART, arrive by 5:30.</li><li>Castro instead of the Mission: walk Market Street west from the theater or take the F streetcar to Castro, Cliff's Variety, Dog Eared Books, dinner on 18th. Zoe rides Muni free.</li></ul></div>
+      <div class="card"><h3>Money and transit</h3><ul><li>About $40 cash for La Taqueria; the shops and Dianda's take cards.</li><li>Zoe's Clipper card for BART; adult fare unless it is a Youth card. Muni is free for her age.</li><li>Imani pays adult BART fare on her own Clipper.</li></ul></div>
+      <div class="card"><h3>Weather and gear</h3><p>Early January: highs in the mid 50s, about 50 by dark, and January is the rainy month. Layers and a real coat. The murals are fine in light rain with an umbrella; in a downpour, more time in the bookstores and folk-art shops and eat earlier.</p></div>
+      <div class="card"><h3>If something slips</h3><ul><li>Out of the theater late: skip the 25th Street approach and go straight east on 24th to Precita Eyes before it closes at 5, then Balmy Alley from the 24th Street end.</li><li>La Taqueria line too long: El Farolito, 2779 Mission at 24th.</li><li>A sit-down vegan dinner instead: Shizen vegan sushi, 370 14th St, no reservations, 16th St BART, arrive by 5:30.</li><li>Ice cream craving: Mitchell's, 688 San Jose Ave at 29th, open to 11, a mile south and on the drive toward the Outer Sunset.</li><li>Castro instead of the Mission: walk Market Street west from the theater or take the F streetcar to Castro, Cliff's Variety, Dog Eared Books, dinner on 18th. Zoe rides Muni free.</li></ul></div>
     </div>
   </section>
 
@@ -206,25 +215,40 @@ footer{margin-top:48px;font-family:var(--mono);font-size:12px;color:var(--muted)
 <script>
 (function(){
   var map=L.map('map',{scrollWheelZoom:false,zoomSnap:0.25,zoomDelta:0.5});
-  map.fitBounds([[37.7432,-122.4245],[37.7542,-122.4062]],{padding:[18,18]});
+  map.fitBounds([[37.7495,-122.4215],[37.7545,-122.4062]],{padding:[18,18]});
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
     maxZoom:19,
     attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  var bart=[[37.77970,-122.41400],[37.77780,-122.41660],[37.77400,-122.42000],[37.76900,-122.41980],[37.76510,-122.41960],[37.75850,-122.41900],[37.75235,-122.41847]];
+  var map2=L.map('map2',{scrollWheelZoom:false,zoomSnap:0.25,zoomDelta:0.5,zoomControl:false});
+  map2.fitBounds([[37.7500,-122.4330],[37.7820,-122.4000]],{padding:[14,14]});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map2);
+  L.polyline(bart,{color:'#1e4e9c',weight:4,opacity:.7,dashArray:'2 9',lineCap:'round'}).addTo(map2);
+  function pin2(ll,label,cls,html){var i=L.divIcon({className:'',html:'<div class="pin '+(cls||'')+'">'+(label||'')+'</div>',iconSize:cls==='shop'?[12,12]:[26,26],iconAnchor:cls==='shop'?[6,6]:[13,13]});return L.marker(ll,{icon:i}).addTo(map2).bindPopup(html);}
+  pin2([37.77916,-122.41473],'1','sun','<b>Orpheum Theatre</b><br>1192 Market at Hyde · meet 12:30, Hadestown 1:00');
+  pin2([37.77990,-122.41380],'','shop','<b>Civic Center BART</b><br>Entrance in UN Plaza · southbound, 2 stops');
+  pin2([37.76510,-122.41960],'','shop','<b>16th St Mission</b><br>stay on');
+  pin2([37.75235,-122.41847],'2','','<b>24th St Mission BART</b><br>Arrive about 3:50');
   var walk=[[37.75235,-122.41847],[37.75232,-122.41847],[37.75224,-122.41846],[37.75224,-122.4186],[37.75223,-122.41865],[37.75221,-122.41899],[37.75221,-122.41903],[37.75215,-122.41903],[37.75184,-122.41899],[37.75067,-122.41888],[37.75061,-122.41887],[37.75062,-122.41877],[37.75064,-122.41844],[37.75065,-122.41831],[37.75066,-122.41818],[37.75068,-122.41775],[37.75071,-122.41734],[37.75071,-122.41733],[37.75071,-122.41722],[37.75072,-122.41712],[37.75072,-122.4171],[37.75075,-122.41668],[37.75076,-122.41647],[37.75077,-122.41627],[37.75078,-122.41613],[37.75079,-122.416],[37.75081,-122.41556],[37.75084,-122.41519],[37.75084,-122.41515],[37.75084,-122.41513],[37.75084,-122.41511],[37.75084,-122.41504],[37.75085,-122.41499],[37.75085,-122.41495],[37.75088,-122.41452],[37.7509,-122.41408],[37.75091,-122.41401],[37.75091,-122.41395],[37.75092,-122.41383],[37.75094,-122.41338],[37.75097,-122.41296],[37.75098,-122.41286],[37.75098,-122.41277],[37.75101,-122.41234],[37.75108,-122.41234],[37.7525,-122.41248],[37.75254,-122.41248],[37.7526,-122.41249],[37.75262,-122.41226],[37.75263,-122.41204],[37.75264,-122.4119],[37.75265,-122.4118],[37.75266,-122.41159],[37.75266,-122.41156],[37.75269,-122.41107],[37.7527,-122.41098],[37.7527,-122.4109],[37.75275,-122.41017],[37.75275,-122.41009],[37.75276,-122.41001],[37.75279,-122.40943],[37.7528,-122.40927],[37.75281,-122.40915],[37.75281,-122.40903],[37.75282,-122.40891],[37.75284,-122.40858],[37.75285,-122.40828],[37.75286,-122.40821],[37.75286,-122.40812],[37.75289,-122.40764]];
   L.polyline(walk,{color:'#1e4e9c',weight:5,opacity:.85,lineJoin:'round'}).addTo(map);
-  var dinner=[[37.75266,-122.41156],[37.75266,-122.41159],[37.75265,-122.4118],[37.75264,-122.4119],[37.75263,-122.41204],[37.75262,-122.41226],[37.7526,-122.41249],[37.75258,-122.4129],[37.75258,-122.41294],[37.75257,-122.41301],[37.75257,-122.4131],[37.75256,-122.41311],[37.75254,-122.41352],[37.75252,-122.4138],[37.75251,-122.41398],[37.75251,-122.4141],[37.7525,-122.41416],[37.7525,-122.41423],[37.75249,-122.41437],[37.75245,-122.41511],[37.75244,-122.41519],[37.75243,-122.41528],[37.75238,-122.41612],[37.75238,-122.41615],[37.75238,-122.41628],[37.75237,-122.41642],[37.75236,-122.41645],[37.75234,-122.41684],[37.75233,-122.417],[37.75232,-122.41728],[37.75231,-122.41737],[37.7523,-122.41748],[37.75228,-122.4179],[37.75227,-122.41805],[37.75226,-122.41815],[37.75225,-122.41834],[37.75224,-122.41846],[37.75217,-122.41846],[37.75191,-122.41843],[37.75188,-122.41843],[37.75087,-122.41833],[37.75071,-122.41832],[37.75065,-122.41831],[37.75058,-122.4183],[37.75034,-122.41828],[37.75013,-122.41826],[37.74939,-122.41818],[37.74912,-122.41816],[37.74904,-122.41815],[37.74897,-122.41814],[37.74877,-122.41812],[37.74867,-122.41811],[37.74862,-122.41811],[37.7486,-122.41811],[37.74854,-122.4181],[37.74847,-122.41811],[37.7484,-122.41812],[37.74833,-122.41814],[37.7483,-122.41816],[37.74827,-122.41817],[37.74821,-122.4182],[37.74812,-122.41827],[37.74802,-122.41833],[37.74779,-122.41848],[37.74777,-122.41849],[37.74777,-122.41849],[37.74747,-122.41868],[37.74741,-122.41872],[37.74721,-122.41885],[37.74688,-122.41907],[37.74678,-122.41913],[37.74671,-122.41917],[37.74654,-122.41929],[37.74645,-122.41935],[37.74619,-122.41951],[37.74571,-122.41982],[37.7456,-122.41989],[37.74556,-122.41992],[37.74533,-122.42007],[37.74522,-122.42014],[37.74481,-122.42041],[37.74471,-122.42047],[37.74409,-122.42087],[37.74406,-122.42089],[37.744,-122.42193],[37.74396,-122.42248],[37.74395,-122.4226],[37.74394,-122.42274],[37.74393,-122.42294],[37.74404,-122.42295],[37.74418,-122.42294]];
+  var dinner=[[37.75266,-122.41156],[37.75266,-122.41159],[37.75265,-122.4118],[37.75264,-122.4119],[37.75263,-122.41204],[37.75262,-122.41226],[37.7526,-122.41249],[37.75258,-122.4129],[37.75258,-122.41294],[37.75257,-122.41301],[37.75257,-122.4131],[37.75256,-122.41311],[37.75254,-122.41352],[37.75252,-122.4138],[37.75251,-122.41398],[37.75251,-122.4141],[37.7525,-122.41416],[37.7525,-122.41423],[37.75249,-122.41437],[37.75245,-122.41511],[37.75244,-122.41519],[37.75243,-122.41528],[37.75238,-122.41612],[37.75238,-122.41615],[37.75238,-122.41628],[37.75237,-122.41642],[37.75236,-122.41645],[37.75234,-122.41684],[37.75233,-122.417],[37.75232,-122.41728],[37.75231,-122.41737],[37.7523,-122.41748],[37.75228,-122.4179],[37.75227,-122.41805],[37.75226,-122.41815],[37.75225,-122.41834],[37.75224,-122.41846],[37.75217,-122.41846],[37.75191,-122.41843],[37.75188,-122.41843],[37.75087,-122.41833]];
   L.polyline(dinner,{color:'#1e4e9c',weight:3,opacity:.6,dashArray:'6 8'}).addTo(map);
   function pin(ll,label,cls,html){var i=L.divIcon({className:'',html:'<div class="pin '+(cls||'')+'">'+(label||'')+'</div>',iconSize:cls==='shop'?[12,12]:[26,26],iconAnchor:cls==='shop'?[6,6]:[13,13]});return L.marker(ll,{icon:i}).addTo(map).bindPopup(html);}
-  pin([37.75235,-122.41847],'1','','<b>24th St Mission BART</b><br>Arrive about 3:50 from Civic Center');
-  pin([37.75180,-122.41240],'2','','<b>Balmy Alley</b><br>Enter from 25th, walk north · 3:50');
-  pin([37.75246,-122.41154],'3','','<b>Precita Eyes Muralists</b><br>2981 24th · Sat 12-5 · 4:20');
-  pin([37.75089,-122.41807],'4','','<b>La Taqueria</b><br>2889 Mission at 25th · dinner 5:45 · cash only');
-  pin([37.74417,-122.42283],'5','sun','<b>Mitchell\'s Ice Cream</b><br>688 San Jose Ave at 29th · 6:30 · pickup 7:15');
+  pin([37.75235,-122.41847],'2','','<b>24th St Mission BART</b><br>Arrive about 3:50');
+  pin([37.75180,-122.41240],'3','','<b>Balmy Alley</b><br>Enter from 25th, walk north · 3:55');
+  pin([37.75246,-122.41154],'4','','<b>Precita Eyes Muralists</b><br>2981 24th · Sat 12-5 · 4:25');
+  pin([37.75089,-122.41807],'5','','<b>La Taqueria</b><br>2889 Mission at 25th · dinner 6:00 · cash only');
+  pin([37.75078,-122.41905],'6','','<b>Pickup, 25th St at Mission</b><br>7:00, both of them · Dianda\'s next door');
+  pin([37.75295,-122.41064],'','shop','<b>Casa Lucas Market</b><br>2934 24th · Latin grocery');
   pin([37.75304,-122.40765],'','shop','<b>Dynamo Donut</b><br>2760 24th · closes 5');
   pin([37.75290,-122.40880],'','shop','<b>24th Street Mini Park</b><br>Quetzalcoatl mosaic');
   pin([37.75279,-122.41270],'','shop','<b>Medicine for Nightmares</b><br>3036 24th · books + gallery · open to 11');
+  pin([37.75268,-122.41480],'','shop','<b>Adobe Books</b><br>3130 24th · used books + gallery · to 7');
   pin([37.75257,-122.41460],'','shop','<b>La Reyna Bakery</b><br>3114 24th · pan dulce');
+  pin([37.75252,-122.41599],'','shop','<b>Luz de Luna</b><br>3182 24th · Mexican folk art + jewelry');
+  pin([37.75223,-122.41660],'','shop','<b>Mixcoatl Arts and Crafts</b><br>3201 24th · Indigenous jewelry + textiles');
   pin([37.75250,-122.41640],'','shop','<b>Carnaval mural</b><br>24th at South Van Ness');
+  pin([37.75096,-122.41804],'','shop','<b>Dianda\'s Italian American Pastry</b><br>2883 Mission · cannoli · to 7');
 })();
 </script>
 </body>
