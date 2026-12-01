@@ -25,53 +25,61 @@
   .chip.pending { background:var(--pend); color:var(--pend-ink); } .chip.accepted { background:var(--ok); color:var(--ok-ink); } .chip.rejected { background:var(--no); color:var(--no-ink); text-decoration:line-through; }
   .key { display:flex; gap:8px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin:0 0 12px; }
   .hide { display:none !important; }
+  details.group > summary { cursor:pointer; list-style-position:outside; margin-left:18px; } details.group > summary h2 { display:inline; } details.group { margin:30px 0 0; } details.group > table { margin-top:12px; }
   @media (max-width:560px) { header, main { padding:16px; } .hide-sm { display:none; } }
 </style></head><body>
 <header>
   <h1>Zoe's contest entries</h1>
-  <p class="sub">Updated 2026-11-29. Rerun <code>node tools/status-page.mjs</code> after logging results.</p>
+  <p class="sub">Updated 2026-12-01. Rerun <code>node tools/status-page.mjs</code> after logging results.</p>
   <ul class="totals">
-    <li><b>260</b>entries</li>
-    <li><b>464</b>judging chances</li>
-    <li><b>276</b>still to judge</li>
-    <li><b>136</b>pending</li>
+    <li><b>276</b>entries</li>
+    <li><b>560</b>judging chances</li>
+    <li><b>372</b>still to judge</li>
+    <li><b>152</b>pending</li>
     <li><b>6</b>accepted</li>
     <li><b>118</b>not accepted</li>
-    <li><b>32</b>photos</li>
-    <li><b>22</b>contests</li>
+    <li><b>34</b>photos</li>
+    <li><b>34</b>contests</li>
   </ul>
 </header>
 <main>
-  <h2>Contests, by results date</h2>
+  <h2>Outstanding contests (9)</h2>
   <table><thead><tr><th>Contest</th><th class="hide-sm">Counts for</th><th>Results</th><th class="num">Salons</th><th class="num">Photos</th><th class="hide-sm">Status</th></tr></thead><tbody>
-  <tr><td><b>FOTONEX</b><br><small style="color:var(--muted)">FOTONEX Salon 2026 (Panchkula, India)</small></td><td class="hide-sm">PSA</td><td>Final</td><td class="num">1</td><td class="num">20</td>
-      <td class="hide-sm"><div class="bar" title="0 accepted, 20 not accepted, 0 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:100%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Orhan Holding</b><br><small style="color:var(--muted)">22nd Orhan Holding International Photography Contest 2026 (Türkiye)</small></td><td class="hide-sm">FIAP+TFSF</td><td>Final</td><td class="num">1</td><td class="num">8</td>
-      <td class="hide-sm"><div class="bar" title="0 accepted, 8 not accepted, 0 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:100%;background:#C9BFBB"></span></div></td></tr><tr><td><b>AURA</b><br><small style="color:var(--muted)">AURA Salon 2026 (Budge Budge, India)</small></td><td class="hide-sm">PSA</td><td>Final</td><td class="num">1</td><td class="num">24</td>
-      <td class="hide-sm"><div class="bar" title="0 accepted, 24 not accepted, 0 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:100%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Chittagong Express</b><br><small style="color:var(--muted)">Chittagong Photo Express 2026 (Bangladesh)</small></td><td class="hide-sm">FIAP+BPS+IIG+InnerEye</td><td>Final</td><td class="num">1</td><td class="num">16</td>
-      <td class="hide-sm"><div class="bar" title="0 accepted, 16 not accepted, 0 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:100%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Campina</b><br><small style="color:var(--muted)">Campina International Exhibition of Photography 2026 (Romania)</small></td><td class="hide-sm">PSA+GPU+IIG</td><td>Final</td><td class="num">1</td><td class="num">20</td>
-      <td class="hide-sm"><div class="bar" title="3 accepted, 17 not accepted, 0 pending"><span style="width:15%;background:#7FBF86"></span><span style="width:85%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Crisscross Circuit</b><br><small style="color:var(--muted)">Crisscross Circuit 2026 (5 salons, India)</small></td><td class="hide-sm">PSA</td><td>Final</td><td class="num">5</td><td class="num">16</td>
-      <td class="hide-sm"><div class="bar" title="2 accepted, 14 not accepted, 0 pending"><span style="width:12.5%;background:#7FBF86"></span><span style="width:87.5%;background:#C9BFBB"></span></div></td></tr><tr><td><b>EPS</b><br><small style="color:var(--muted)">5th EPS International Digital Salon 2026 (Edinburgh, Scotland)</small></td><td class="hide-sm">PSA+FIAP+GPU+APS</td><td>Final</td><td class="num">1</td><td class="num">16</td>
-      <td class="hide-sm"><div class="bar" title="0 accepted, 16 not accepted, 0 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:100%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Expression</b><br><small style="color:var(--muted)">Expression 2026 (Kolkata, India)</small></td><td class="hide-sm">PSA+IIG</td><td>2026-12-07 <span class="soon">(in 8 days)</span></td><td class="num">1</td><td class="num">20</td>
-      <td class="hide-sm"><div class="bar" title="0 accepted, 0 not accepted, 20 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:0%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Sphere Circuit</b><br><small style="color:var(--muted)">Sphere Circuit 2026 (4 salons, India)</small></td><td class="hide-sm">PSA+IIG</td><td>2026-12-08 <span class="soon">(in 9 days)</span></td><td class="num">4</td><td class="num">20</td>
-      <td class="hide-sm"><div class="bar" title="0 accepted, 0 not accepted, 20 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:0%;background:#C9BFBB"></span></div></td></tr><tr><td><b>One Perfect Click</b><br><small style="color:var(--muted)">One Perfect Click 2026 (Sri Lanka)</small></td><td class="hide-sm">FIAP+PSA</td><td>2026-12-13 <span class="soon">(in 14 days)</span></td><td class="num">1</td><td class="num">16</td>
-      <td class="hide-sm"><div class="bar" title="0 accepted, 0 not accepted, 16 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:0%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Zhuhai</b><br><small style="color:var(--muted)">9th Zhuhai International Exhibition of Photography 2026 (China)</small></td><td class="hide-sm">FIAP+PSA+EFA</td><td>2026-12-16 <span class="">(in 17 days)</span></td><td class="num">1</td><td class="num">8</td>
-      <td class="hide-sm"><div class="bar" title="0 accepted, 0 not accepted, 8 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:0%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Foto Fantasy Circuit</b><br><small style="color:var(--muted)">Foto Fantasy Circuit 2026 (3 salons, India)</small></td><td class="hide-sm">FIAP+PSA+FIP+WPAI</td><td>2026-12-22 <span class="">(in 23 days)</span></td><td class="num">3</td><td class="num">16</td>
-      <td class="hide-sm"><div class="bar" title="0 accepted, 0 not accepted, 16 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:0%;background:#C9BFBB"></span></div></td></tr><tr><td><b>San Francisco CPS</b><br><small style="color:var(--muted)">San Francisco CPS 2026 (USA)</small></td><td class="hide-sm">FIAP+PSA+PAA</td><td>2026-12-25 <span class="">(in 26 days)</span></td><td class="num">1</td><td class="num">24</td>
-      <td class="hide-sm"><div class="bar" title="0 accepted, 0 not accepted, 24 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:0%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Olympic Circuit</b><br><small style="color:var(--muted)">14th Olympic Photo Circuit 2026 (4 salons, Greece)</small></td><td class="hide-sm">FIAP+PSA+GPU</td><td>2026-12-27 <span class="">(in 28 days)</span></td><td class="num">4</td><td class="num">16</td>
+  <tr><td><b>Expression</b><br><small style="color:var(--muted)">Expression 2026 (Kolkata, India)</small></td><td class="hide-sm">PSA+IIG</td><td>2026-12-07 <span class="soon">(in 6 days)</span></td><td class="num">1</td><td class="num">20</td>
+      <td class="hide-sm"><div class="bar" title="0 accepted, 0 not accepted, 20 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:0%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Sphere Circuit</b><br><small style="color:var(--muted)">Sphere Circuit 2026 (4 salons, India)</small></td><td class="hide-sm">PSA+IIG</td><td>2026-12-08 <span class="soon">(in 7 days)</span></td><td class="num">4</td><td class="num">20</td>
+      <td class="hide-sm"><div class="bar" title="0 accepted, 0 not accepted, 20 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:0%;background:#C9BFBB"></span></div></td></tr><tr><td><b>One Perfect Click</b><br><small style="color:var(--muted)">One Perfect Click 2026 (Sri Lanka)</small></td><td class="hide-sm">FIAP+PSA</td><td>2026-12-13 <span class="soon">(in 12 days)</span></td><td class="num">1</td><td class="num">16</td>
+      <td class="hide-sm"><div class="bar" title="0 accepted, 0 not accepted, 16 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:0%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Zhuhai</b><br><small style="color:var(--muted)">9th Zhuhai International Exhibition of Photography 2026 (China)</small></td><td class="hide-sm">FIAP+PSA+EFA</td><td>2026-12-16 <span class="">(in 15 days)</span></td><td class="num">1</td><td class="num">8</td>
+      <td class="hide-sm"><div class="bar" title="0 accepted, 0 not accepted, 8 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:0%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Foto Fantasy Circuit</b><br><small style="color:var(--muted)">Foto Fantasy Circuit 2026 (3 salons, India)</small></td><td class="hide-sm">FIAP+PSA+FIP+WPAI</td><td>2026-12-22 <span class="">(in 21 days)</span></td><td class="num">3</td><td class="num">16</td>
+      <td class="hide-sm"><div class="bar" title="0 accepted, 0 not accepted, 16 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:0%;background:#C9BFBB"></span></div></td></tr><tr><td><b>San Francisco CPS</b><br><small style="color:var(--muted)">San Francisco CPS 2026 (USA)</small></td><td class="hide-sm">FIAP+PSA+PAA</td><td>2026-12-25 <span class="">(in 24 days)</span></td><td class="num">1</td><td class="num">24</td>
+      <td class="hide-sm"><div class="bar" title="0 accepted, 0 not accepted, 24 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:0%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Olympic Circuit</b><br><small style="color:var(--muted)">14th Olympic Photo Circuit 2026 (4 salons, Greece)</small></td><td class="hide-sm">FIAP+PSA+GPU</td><td>2026-12-27 <span class="">(in 26 days)</span></td><td class="num">4</td><td class="num">16</td>
+      <td class="hide-sm"><div class="bar" title="0 accepted, 0 not accepted, 16 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:0%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Dionysus Circuit</b><br><small style="color:var(--muted)">Dionysus Circuit 2026 (6 salons, India)</small></td><td class="hide-sm">PSA+IIG</td><td>2027-01-04 <span class="">(in 34 days)</span></td><td class="num">6</td><td class="num">16</td>
       <td class="hide-sm"><div class="bar" title="0 accepted, 0 not accepted, 16 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:0%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Deep Focus</b><br><small style="color:var(--muted)">10th Deep Focus International Salon 2026 (India)</small></td><td class="hide-sm">FIAP+PSA+FIP</td><td>not published</td><td class="num">1</td><td class="num">16</td>
-      <td class="hide-sm"><div class="bar" title="0 accepted, 0 not accepted, 16 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:0%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Pétange</b><br><small style="color:var(--muted)">39th International Youth Photo Contest 2026 (Photo-Club Pétange)</small></td><td class="hide-sm">FIAP+FLPA</td><td>Final</td><td class="num">1</td><td class="num">4</td>
-      <td class="hide-sm"><div class="bar" title="1 accepted, 3 not accepted, 0 pending"><span style="width:25%;background:#7FBF86"></span><span style="width:75%;background:#C9BFBB"></span></div></td></tr>
+      <td class="hide-sm"><div class="bar" title="0 accepted, 0 not accepted, 16 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:0%;background:#C9BFBB"></span></div></td></tr>
   </tbody></table>
+  <details class="group"><summary><h2>Positive contests (3)</h2></summary><table><thead><tr><th>Contest</th><th class="hide-sm">Counts for</th><th>Results</th><th class="num">Salons</th><th class="num">Photos</th><th class="hide-sm">Status</th></tr></thead><tbody>
+  <tr><td><b>Pétange</b><br><small style="color:var(--muted)">39th International Youth Photo Contest 2026 (Photo-Club Pétange)</small></td><td class="hide-sm">FIAP+FLPA</td><td>Final</td><td class="num">1</td><td class="num">4</td>
+      <td class="hide-sm"><div class="bar" title="1 accepted, 3 not accepted, 0 pending"><span style="width:25%;background:#7FBF86"></span><span style="width:75%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Crisscross Circuit</b><br><small style="color:var(--muted)">Crisscross Circuit 2026 (5 salons, India)</small></td><td class="hide-sm">PSA</td><td>Final <small style="color:var(--muted)">(2026-11-29)</small></td><td class="num">5</td><td class="num">16</td>
+      <td class="hide-sm"><div class="bar" title="2 accepted, 14 not accepted, 0 pending"><span style="width:12.5%;background:#7FBF86"></span><span style="width:87.5%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Campina</b><br><small style="color:var(--muted)">Campina International Exhibition of Photography 2026 (Romania)</small></td><td class="hide-sm">PSA+GPU+IIG</td><td>Final <small style="color:var(--muted)">(2026-11-28)</small></td><td class="num">1</td><td class="num">20</td>
+      <td class="hide-sm"><div class="bar" title="3 accepted, 17 not accepted, 0 pending"><span style="width:15%;background:#7FBF86"></span><span style="width:85%;background:#C9BFBB"></span></div></td></tr>
+  </tbody></table></details>
+  <details class="group"><summary><h2>Negative contests (5)</h2></summary><table><thead><tr><th>Contest</th><th class="hide-sm">Counts for</th><th>Results</th><th class="num">Salons</th><th class="num">Photos</th><th class="hide-sm">Status</th></tr></thead><tbody>
+  <tr><td><b>EPS</b><br><small style="color:var(--muted)">5th EPS International Digital Salon 2026 (Edinburgh, Scotland)</small></td><td class="hide-sm">PSA+FIAP+GPU+APS</td><td>Final <small style="color:var(--muted)">(2026-11-29)</small></td><td class="num">1</td><td class="num">16</td>
+      <td class="hide-sm"><div class="bar" title="0 accepted, 16 not accepted, 0 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:100%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Chittagong Express</b><br><small style="color:var(--muted)">Chittagong Photo Express 2026 (Bangladesh)</small></td><td class="hide-sm">FIAP+BPS+IIG+InnerEye</td><td>Final <small style="color:var(--muted)">(2026-11-24)</small></td><td class="num">1</td><td class="num">16</td>
+      <td class="hide-sm"><div class="bar" title="0 accepted, 16 not accepted, 0 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:100%;background:#C9BFBB"></span></div></td></tr><tr><td><b>AURA</b><br><small style="color:var(--muted)">AURA Salon 2026 (Budge Budge, India)</small></td><td class="hide-sm">PSA</td><td>Final <small style="color:var(--muted)">(2026-11-21)</small></td><td class="num">1</td><td class="num">24</td>
+      <td class="hide-sm"><div class="bar" title="0 accepted, 24 not accepted, 0 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:100%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Orhan Holding</b><br><small style="color:var(--muted)">22nd Orhan Holding International Photography Contest 2026 (Türkiye)</small></td><td class="hide-sm">FIAP+TFSF</td><td>Final <small style="color:var(--muted)">(2026-11-18)</small></td><td class="num">1</td><td class="num">8</td>
+      <td class="hide-sm"><div class="bar" title="0 accepted, 8 not accepted, 0 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:100%;background:#C9BFBB"></span></div></td></tr><tr><td><b>FOTONEX</b><br><small style="color:var(--muted)">FOTONEX Salon 2026 (Panchkula, India)</small></td><td class="hide-sm">PSA</td><td>Final <small style="color:var(--muted)">(2026-11-11)</small></td><td class="num">1</td><td class="num">20</td>
+      <td class="hide-sm"><div class="bar" title="0 accepted, 20 not accepted, 0 pending"><span style="width:0%;background:#7FBF86"></span><span style="width:100%;background:#C9BFBB"></span></div></td></tr>
+  </tbody></table></details>
 
   <h2>Youth contests</h2>
   <p class="key">From Mira's “Zoe Photo Contest” sheet. Entered from her email, so the photos and dates aren't in these records.</p>
   <table><thead><tr><th>Contest</th><th>Category</th><th>Result</th><th class="hide-sm">Notes</th></tr></thead><tbody>
-  <tr><td><b><a href="https://www.tpoty.com/">Travel Photographer of the Year</a></b></td><td>Portfolio</td><td>Kom Ombo Smile shortlisted (People collection)</td><td class="hide-sm">TPOTY 2025</td></tr><tr><td><b><a href="https://www.junior-photographers.com/competitions/i-spy-something-color-national-photography-competition-for-kids/">Junior Photographers</a></b></td><td>Colour</td><td><span style="color:var(--muted)">Not known yet</span></td><td class="hide-sm">I Spy Something Color</td></tr><tr><td><b><a href="https://www.nhm.ac.uk/">Young Wildlife Photographer of the Year</a></b></td><td>Wildlife</td><td><span style="color:var(--muted)">Not known yet</span></td><td class="hide-sm">Ages 11-14</td></tr><tr><td><b><a href="https://naturephotographeroftheyear.com/">Nature Photographer of the Year</a></b></td><td>Nature</td><td><span style="color:var(--muted)">Not known yet</span></td><td class="hide-sm">Ages 10-17</td></tr><tr><td><b><a href="https://www.tpoty.com/information-for-finalists/">Travel Photographer of the Year 2026</a></b></td><td>14 yrs &amp; under - Discovering the World</td><td>Finalist (shortlisted 2026-11-17); winners announced January 2027</td><td class="hide-sm">Image not named in email (see My Shortlisted Entries at competition.tpoty.com). RAW/original + highest-res file, captions and signed finalist declaration due 2026-12-04; reply to confirm receipt</td></tr><tr><td><b><a href="https://www.artandwriting.org/awards/how-to-enter/calendar/">Scholastic Art &amp; Writing Awards 2027</a></b></td><td>Photography (individual entries; up to 16 at $15 each)</td><td><span style="color:var(--muted)">Not known yet</span></td><td class="hide-sm">Region-at-Large California Art (confirmed via Region Finder with school zip). Regional art deadline 2026-12-03 (Thu); regional results 2027-01-27; national 2027-03-31. Portfolio ($40) is seniors only. Similar images from one series discouraged.</td></tr>
+  <tr><td><b><a href="https://www.tpoty.com/">Travel Photographer of the Year</a></b></td><td>Portfolio</td><td>Kom Ombo Smile shortlisted (People collection)</td><td class="hide-sm">TPOTY 2025</td></tr><tr><td><b><a href="https://www.junior-photographers.com/competitions/i-spy-something-color-national-photography-competition-for-kids/">Junior Photographers</a></b></td><td>Colour</td><td><span style="color:var(--muted)">Not known yet</span></td><td class="hide-sm">I Spy Something Color</td></tr><tr><td><b><a href="https://www.nhm.ac.uk/wildlife-photographer-of-the-year/competition.html">Young Wildlife Photographer of the Year 2027</a></b></td><td>Wildlife</td><td><span style="color:var(--muted)">Not known yet</span></td><td class="hide-sm">Ages 11-14, up to 10 photos, free. Closes 2026-12-03 11:30 GMT (3:30 AM PT). First-round results 2027-01-22, final 2027-03-12. Shortlisted photos need the camera original (.ARW); converted DNGs not accepted. Entry page: ~/Desktop/contest-submissions/wpy-2027/index.html</td></tr><tr><td><b><a href="https://naturephotographeroftheyear.com/">Nature Photographer of the Year</a></b></td><td>Nature</td><td><span style="color:var(--muted)">Not known yet</span></td><td class="hide-sm">Ages 10-17</td></tr><tr><td><b><a href="https://www.tpoty.com/information-for-finalists/">Travel Photographer of the Year 2026</a></b></td><td>14 yrs &amp; under - Discovering the World</td><td>Finalist (shortlisted 2026-11-17); winners announced January 2027</td><td class="hide-sm">Image not named in email (see My Shortlisted Entries at competition.tpoty.com). RAW/original + highest-res file, captions and signed finalist declaration due 2026-12-04; reply to confirm receipt</td></tr><tr><td><b><a href="https://www.artandwriting.org/awards/how-to-enter/calendar/">Scholastic Art &amp; Writing Awards 2027</a></b></td><td>Photography (individual entries; up to 16 at $15 each)</td><td><span style="color:var(--muted)">Not known yet</span></td><td class="hide-sm">Submitted and paid 2026-11-29: the 14 photos in ~/Desktop/scholastic2027 (Standing Tall left out). Region-at-Large California Art (confirmed via Region Finder with school zip). Regional art deadline 2026-12-03 (Thu); regional results 2027-01-27; national 2027-03-31. Portfolio ($40) is seniors only. Similar images from one series discouraged.</td></tr><tr><td><b><a href="https://www.birdpoty.com/categories">Young Bird Photographer of the Year 2027</a></b></td><td>Birds; age groups 11 and under / 12-14 / 15-17</td><td><span style="color:var(--muted)">Not known yet</span></td><td class="hide-sm">Mira preparing the entry (2026-11-30). 17 or under on 13 Dec 2026, Zoe in 12-14 group. Free, up to 10 images (categories page). Birds only: penguins, Bay Area birds. JPEG entry; raw/original needed if shortlisted; no cloning except dust, no AI except denoise/sharpen. Close 23:59 GMT. Checked 2026-11-30 (birdpoty.com/rules; PetaPixel Oct 2026).</td></tr><tr><td><b><a href="https://www.worldphoto.org/sony-world-photography-awards/youth">Sony World Photography Awards 2027 Youth</a></b></td><td>Single theme (see site)</td><td><span style="color:var(--muted)">Not known yet</span></td><td class="hide-sm">19 or under on closing date. Free, up to 3 images. Photos apparently must be taken 1 Jan 2026 - 5 Jan 2027 (so Feb 2026 Bay shots qualify, Chile/Egypt 2025 do not; confirm). Editing must be described; original may be requested. Close 16:00 GMT. Checked 2026-11-30.</td></tr><tr><td><b><a href="https://www.coastal.ca.gov/publiced/contests.html">California Coastal Art &amp; Poetry Contest 2027</a></b></td><td>Coastal art, grades K-12, California</td><td><span style="color:var(--muted)">Not known yet</span></td><td class="hide-sm">Free. Not verified whether photographs are accepted; 2027 deadline not verified (end of January in past years).</td></tr><tr><td><b><a href="https://www.audubon.org/photoawards">Audubon Photography Awards 2027 Youth</a></b></td><td>Birds (US/Canada species likely)</td><td><span style="color:var(--muted)">Not known yet</span></td><td class="hide-sm">Ages 13-17 at submission. Free for youth. 2026 ran 15 Jan - 4 Mar (noon ET); 2027 dates not verified.</td></tr><tr><td><b><a href="https://www.nwf.org/National-Wildlife-Photo-Contest-Rules">National Wildlife Photo Contest 2027 (NWF) Young Nature Photographers</a></b></td><td>Wildlife, birds, landscapes, people in nature</td><td><span style="color:var(--muted)">Not known yet</span></td><td class="hide-sm">Ages 13-17. Paid: $15/1, $20/10, $25/15 images. Youth 1st $500, 2nd $250. Basic adjustments only; HDR/stacking if disclosed. 2026 ran 14 Jan - 22 Mar 23:59 EDT; 2027 not verified.</td></tr><tr><td><b><a href="https://www.comedywildlifephoto.com/">Nikon Comedy Wildlife Awards 2027 Junior</a></b></td><td>Funny wildlife</td><td><span style="color:var(--muted)">Not known yet</span></td><td class="hide-sm">16 or under (sources conflict). 2026 closed 30 Jun 23:59 BST; 2027 not verified.</td></tr><tr><td><b><a href="https://www.oceanographicmagazine.com/entry-rules/">Ocean Photographer of the Year 2027 Young</a></b></td><td>Ocean and coast</td><td><span style="color:var(--muted)">Not known yet</span></td><td class="hide-sm">25 or under at close. 2026 closed 30 Jun 23:59 GMT; 2027 and fee not verified.</td></tr><tr><td><b><a href="https://www.cupoty.com/">Young Close-up Photographer of the Year (CUPOTY 9)</a></b></td><td>Close-ups: insects, plants, small animals</td><td><span style="color:var(--muted)">Not known yet</span></td><td class="hide-sm">17 or under on closing date. Opens May 2027; 2026 closed 12-13 Jul BST; 2027 not verified.</td></tr><tr><td><b><a href="https://www.igpoty.com/">Young Garden Photographer of the Year 2027 (IGPOTY)</a></b></td><td>Gardens and plants</td><td><span style="color:var(--muted)">Not known yet</span></td><td class="hide-sm">17 or under. Main entries close 31 Oct 12:00 GMT; youth opening date not verified.</td></tr><tr><td><b><a href="https://www.pta.org/home/programs/reflections">National PTA Reflections 2027-28 Photography (Middle School)</a></b></td><td>Photography, set theme</td><td><span style="color:var(--muted)">Not known yet</span></td><td class="hide-sm">Grades 6-8 via her school PTA; free, 1 entry. 2026-27 school deadlines (Oct-Nov) likely passed; ask the school chair about 2027-28.</td></tr><tr><td><b><a href="https://npg.si.edu/learn/teens">National Portrait Gallery Teen Portrait Competition</a></b></td><td>Photographic portraits</td><td><span style="color:var(--muted)">Not known yet</span></td><td class="hide-sm">Ages 13-17, US residents, free, 1 entry, photos only (editing allowed). 2025 edition ran 15 Sep - 23 Dec 2024; past rounds 2012, 2016, 2022, 2025; follows the triennial Outwin, so next likely ~2028 (inference). Check npg.si.edu/learn/teens each September.</td></tr>
   </tbody></table>
 
   <h2>How close each photo came</h2>
   <p class="key">Points short of the acceptance score in each scored judging, ranked by the average. Negative means over the cutoff. Spread is the standard deviation across results, in points (shown once a photo has 2 or more). Accepted counts FIAP and PSA acceptances only. A near-miss is a non-accepted result within 2 points. Est. chance is the estimated chance of acceptance in one judging: the photo's own average gap, with a spread that starts from the spread across all photos and moves toward the photo's own as results come in.</p>
-  <p class="key"><b>Expected acceptances from the 276 judgings still to report: about 7.8</b>.</p>
+  <p class="key"><b>Expected acceptances from the 372 judgings still to report: about 11.5</b> (from the 360 judgings of photos with scores so far; the rest have no estimate yet).</p>
   <p class="key">Calibrated on 181 past judgings: 6 accepted; the model now predicts 6.1 (25.3 before calibration). A photo needs about 1.8 points more than its average gap.</p>
   <table><thead><tr><th>Photo</th><th class="num">Scored</th><th class="num">Avg pts short</th><th class="num">Spread (±pts)</th><th class="num">Est. chance</th><th>Closest</th><th class="num">Accepted</th><th class="num">Near-misses</th><th class="hide-sm">Each result</th></tr></thead><tbody>
   <tr><td><b>Two Penguins</b></td><td class="num">5</td><td class="num">1.2</td><td class="num">1.8</td><td class="num">11%</td>
@@ -147,7 +155,46 @@
   </div>
   <p class="key">Each chip is one entry: contest and section code. Circuits show ×N salons until results arrive, then accepted/salons. Hover for the full contest name.</p>
   <div class="grid">
-  <article class="card" data-states="rejected pending">
+  <article class="card" data-states="rejected pending accepted">
+    <img src="thumbs/portfolio-77.jpg" alt="" loading="lazy">
+    <div class="body"><h3>Two Penguins</h3>
+    <p class="stats">16 entries · 2 accepted · 9 pending · photo 77</p>
+    <ul class="chips"><li class="chip rejected" data-state="rejected" title="Crisscross Circuit 2026 (5 salons, India) · Nature (ND) · 5 salons, 5 reported, 0 accepted">
+      <b>Crisscross Circuit</b><span>ND</span><em>0/5</em></li><li class="chip rejected" data-state="rejected" title="5th EPS International Digital Salon 2026 (Edinburgh, Scotland) · Nature General (ND)">
+      <b>EPS</b><span>ND</span></li><li class="chip pending" data-state="pending" title="One Perfect Click 2026 (Sri Lanka) · Nature General (ND)">
+      <b>One Perfect Click</b><span>ND</span></li><li class="chip pending" data-state="pending" title="10th Deep Focus International Salon 2026 (India) · Nature (ND)">
+      <b>Deep Focus</b><span>ND</span></li><li class="chip pending" data-state="pending" title="14th Olympic Photo Circuit 2026 (4 salons, Greece) · Nature General (ND) · 4 salons, 0 reported, 0 accepted">
+      <b>Olympic Circuit</b><span>ND</span><em>×4</em></li><li class="chip pending" data-state="pending" title="San Francisco CPS 2026 (USA) · Birds (ND)">
+      <b>San Francisco CPS</b><span>ND</span></li><li class="chip accepted" data-state="accepted" title="Campina International Exhibition of Photography 2026 (Romania) · Nature General (ND)">
+      <b>Campina</b><span>ND</span></li><li class="chip pending" data-state="pending" title="Expression 2026 (Kolkata, India) · Nature General (ND)">
+      <b>Expression</b><span>ND</span></li><li class="chip accepted" data-state="accepted" title="39th International Youth Photo Contest 2026 (Photo-Club Pétange) · Group A (16 and under)">
+      <b>Pétange</b><span>Group A (16 and under)</span></li><li class="chip pending" data-state="pending" title="Sphere Circuit 2026 (4 salons, India) · Nature General (ND) · 4 salons, 0 reported, 0 accepted">
+      <b>Sphere Circuit</b><span>ND</span><em>×4</em></li><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · General Nature (ND)">
+      <b>AURA</b><span>ND</span></li><li class="chip pending" data-state="pending" title="9th Zhuhai International Exhibition of Photography 2026 (China) · Open Color (PIDC)">
+      <b>Zhuhai</b><span>PIDC</span></li><li class="chip rejected" data-state="rejected" title="Chittagong Photo Express 2026 (Bangladesh) · Open Color">
+      <b>Chittagong Express</b><span>Open Color</span></li><li class="chip rejected" data-state="rejected" title="22nd Orhan Holding International Photography Contest 2026 (Türkiye) · Open Colour">
+      <b>Orhan Holding</b><span>Open Colour</span></li><li class="chip pending" data-state="pending" title="Foto Fantasy Circuit 2026 (3 salons, India) · Open Colour (PIDC) · 3 salons, 0 reported, 0 accepted">
+      <b>Foto Fantasy Circuit</b><span>PIDC</span><em>×3</em></li><li class="chip pending" data-state="pending" title="Dionysus Circuit 2026 (6 salons, India) · Nature General (ND) · 6 salons, 0 reported, 0 accepted">
+      <b>Dionysus Circuit</b><span>ND</span><em>×6</em></li></ul></div></article><article class="card" data-states="rejected pending">
+    <img src="thumbs/portfolio-65.jpg" alt="" loading="lazy">
+    <div class="body"><h3>Elder of Gozor Awad</h3>
+    <p class="stats">15 entries · 0 accepted · 8 pending · photo 65</p>
+    <ul class="chips"><li class="chip rejected" data-state="rejected" title="Crisscross Circuit 2026 (5 salons, India) · Open Color (PIDC) · 5 salons, 5 reported, 0 accepted">
+      <b>Crisscross Circuit</b><span>PIDC</span><em>0/5</em></li><li class="chip rejected" data-state="rejected" title="5th EPS International Digital Salon 2026 (Edinburgh, Scotland) · People (PIDC)">
+      <b>EPS</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="One Perfect Click 2026 (Sri Lanka) · World in Focus (PTDW)">
+      <b>One Perfect Click</b><span>PTDW</span></li><li class="chip pending" data-state="pending" title="10th Deep Focus International Salon 2026 (India) · People (PIDC)">
+      <b>Deep Focus</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="14th Olympic Photo Circuit 2026 (4 salons, Greece) · Open Colour (PIDC) · 4 salons, 0 reported, 0 accepted">
+      <b>Olympic Circuit</b><span>PIDC</span><em>×4</em></li><li class="chip pending" data-state="pending" title="San Francisco CPS 2026 (USA) · World in Focus (PTDW)">
+      <b>San Francisco CPS</b><span>PTDW</span></li><li class="chip rejected" data-state="rejected" title="Campina International Exhibition of Photography 2026 (Romania) · Photo Travel World in Focus (PTDW)">
+      <b>Campina</b><span>PTDW</span></li><li class="chip rejected" data-state="rejected" title="FOTONEX Salon 2026 (Panchkula, India) · People (PIDC)">
+      <b>FOTONEX</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="Expression 2026 (Kolkata, India) · People (PIDC)">
+      <b>Expression</b><span>PIDC</span></li><li class="chip rejected" data-state="rejected" title="39th International Youth Photo Contest 2026 (Photo-Club Pétange) · Group A (16 and under)">
+      <b>Pétange</b><span>Group A (16 and under)</span></li><li class="chip pending" data-state="pending" title="Sphere Circuit 2026 (4 salons, India) · Photo Travel World in Focus (PTDW) · 4 salons, 0 reported, 0 accepted">
+      <b>Sphere Circuit</b><span>PTDW</span><em>×4</em></li><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · Photo Travel World in Focus (PTDW)">
+      <b>AURA</b><span>PTDW</span></li><li class="chip rejected" data-state="rejected" title="Chittagong Photo Express 2026 (Bangladesh) · Portrait">
+      <b>Chittagong Express</b><span>Portrait</span></li><li class="chip pending" data-state="pending" title="Foto Fantasy Circuit 2026 (3 salons, India) · People (PIDC) · 3 salons, 0 reported, 0 accepted">
+      <b>Foto Fantasy Circuit</b><span>PIDC</span><em>×3</em></li><li class="chip pending" data-state="pending" title="Dionysus Circuit 2026 (6 salons, India) · Photo Travel World in Focus (PTDW) · 6 salons, 0 reported, 0 accepted">
+      <b>Dionysus Circuit</b><span>PTDW</span><em>×6</em></li></ul></div></article><article class="card" data-states="rejected pending">
     <img src="thumbs/portfolio-35.jpg" alt="" loading="lazy">
     <div class="body"><h3>GEM Shade</h3>
     <p class="stats">15 entries · 0 accepted · 8 pending · photo 35</p>
@@ -204,26 +251,7 @@
       <b>Zhuhai</b><span>PIDM</span></li><li class="chip rejected" data-state="rejected" title="Chittagong Photo Express 2026 (Bangladesh) · Open Monochrome">
       <b>Chittagong Express</b><span>Open Monochrome</span></li><li class="chip rejected" data-state="rejected" title="22nd Orhan Holding International Photography Contest 2026 (Türkiye) · Open Monochrome">
       <b>Orhan Holding</b><span>Open Monochrome</span></li><li class="chip pending" data-state="pending" title="Foto Fantasy Circuit 2026 (3 salons, India) · Open Monochrome (PIDM) · 3 salons, 0 reported, 0 accepted">
-      <b>Foto Fantasy Circuit</b><span>PIDM</span><em>×3</em></li></ul></div></article><article class="card" data-states="rejected pending accepted">
-    <img src="thumbs/portfolio-77.jpg" alt="" loading="lazy">
-    <div class="body"><h3>Two Penguins</h3>
-    <p class="stats">15 entries · 2 accepted · 8 pending · photo 77</p>
-    <ul class="chips"><li class="chip rejected" data-state="rejected" title="Crisscross Circuit 2026 (5 salons, India) · Nature (ND) · 5 salons, 5 reported, 0 accepted">
-      <b>Crisscross Circuit</b><span>ND</span><em>0/5</em></li><li class="chip rejected" data-state="rejected" title="5th EPS International Digital Salon 2026 (Edinburgh, Scotland) · Nature General (ND)">
-      <b>EPS</b><span>ND</span></li><li class="chip pending" data-state="pending" title="One Perfect Click 2026 (Sri Lanka) · Nature General (ND)">
-      <b>One Perfect Click</b><span>ND</span></li><li class="chip pending" data-state="pending" title="10th Deep Focus International Salon 2026 (India) · Nature (ND)">
-      <b>Deep Focus</b><span>ND</span></li><li class="chip pending" data-state="pending" title="14th Olympic Photo Circuit 2026 (4 salons, Greece) · Nature General (ND) · 4 salons, 0 reported, 0 accepted">
-      <b>Olympic Circuit</b><span>ND</span><em>×4</em></li><li class="chip pending" data-state="pending" title="San Francisco CPS 2026 (USA) · Birds (ND)">
-      <b>San Francisco CPS</b><span>ND</span></li><li class="chip accepted" data-state="accepted" title="Campina International Exhibition of Photography 2026 (Romania) · Nature General (ND)">
-      <b>Campina</b><span>ND</span></li><li class="chip pending" data-state="pending" title="Expression 2026 (Kolkata, India) · Nature General (ND)">
-      <b>Expression</b><span>ND</span></li><li class="chip accepted" data-state="accepted" title="39th International Youth Photo Contest 2026 (Photo-Club Pétange) · Group A (16 and under)">
-      <b>Pétange</b><span>Group A (16 and under)</span></li><li class="chip pending" data-state="pending" title="Sphere Circuit 2026 (4 salons, India) · Nature General (ND) · 4 salons, 0 reported, 0 accepted">
-      <b>Sphere Circuit</b><span>ND</span><em>×4</em></li><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · General Nature (ND)">
-      <b>AURA</b><span>ND</span></li><li class="chip pending" data-state="pending" title="9th Zhuhai International Exhibition of Photography 2026 (China) · Open Color (PIDC)">
-      <b>Zhuhai</b><span>PIDC</span></li><li class="chip rejected" data-state="rejected" title="Chittagong Photo Express 2026 (Bangladesh) · Open Color">
-      <b>Chittagong Express</b><span>Open Color</span></li><li class="chip rejected" data-state="rejected" title="22nd Orhan Holding International Photography Contest 2026 (Türkiye) · Open Colour">
-      <b>Orhan Holding</b><span>Open Colour</span></li><li class="chip pending" data-state="pending" title="Foto Fantasy Circuit 2026 (3 salons, India) · Open Colour (PIDC) · 3 salons, 0 reported, 0 accepted">
-      <b>Foto Fantasy Circuit</b><span>PIDC</span><em>×3</em></li></ul></div></article><article class="card" data-states="rejected pending">
+      <b>Foto Fantasy Circuit</b><span>PIDM</span><em>×3</em></li></ul></div></article><article class="card" data-states="rejected pending">
     <img src="thumbs/portfolio-12.jpg" alt="" loading="lazy">
     <div class="body"><h3>Waning Ice Fall</h3>
     <p class="stats">15 entries · 0 accepted · 8 pending · photo 12</p>
@@ -242,25 +270,44 @@
       <b>Zhuhai</b><span>PIDM</span></li><li class="chip rejected" data-state="rejected" title="Chittagong Photo Express 2026 (Bangladesh) · Open Monochrome">
       <b>Chittagong Express</b><span>Open Monochrome</span></li><li class="chip rejected" data-state="rejected" title="22nd Orhan Holding International Photography Contest 2026 (Türkiye) · Open Monochrome">
       <b>Orhan Holding</b><span>Open Monochrome</span></li><li class="chip pending" data-state="pending" title="Foto Fantasy Circuit 2026 (3 salons, India) · Open Monochrome (PIDM) · 3 salons, 0 reported, 0 accepted">
-      <b>Foto Fantasy Circuit</b><span>PIDM</span><em>×3</em></li></ul></div></article><article class="card" data-states="rejected pending">
-    <img src="thumbs/portfolio-65.jpg" alt="" loading="lazy">
-    <div class="body"><h3>Elder of Gozor Awad</h3>
-    <p class="stats">14 entries · 0 accepted · 7 pending · photo 65</p>
-    <ul class="chips"><li class="chip rejected" data-state="rejected" title="Crisscross Circuit 2026 (5 salons, India) · Open Color (PIDC) · 5 salons, 5 reported, 0 accepted">
-      <b>Crisscross Circuit</b><span>PIDC</span><em>0/5</em></li><li class="chip rejected" data-state="rejected" title="5th EPS International Digital Salon 2026 (Edinburgh, Scotland) · People (PIDC)">
+      <b>Foto Fantasy Circuit</b><span>PIDM</span><em>×3</em></li></ul></div></article><article class="card" data-states="accepted rejected pending">
+    <img src="thumbs/portfolio-72.jpg" alt="" loading="lazy">
+    <div class="body"><h3>Woman in Red</h3>
+    <p class="stats">15 entries · 1 accepted · 9 pending · photo 72</p>
+    <ul class="chips"><li class="chip accepted" data-state="accepted" title="Crisscross Circuit 2026 (5 salons, India) · Photo Travel World in Focus (PTDW) · 5 salons, 5 reported, 1 accepted">
+      <b>Crisscross Circuit</b><span>PTDW</span><em>1/5</em></li><li class="chip rejected" data-state="rejected" title="5th EPS International Digital Salon 2026 (Edinburgh, Scotland) · People (PIDC)">
       <b>EPS</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="One Perfect Click 2026 (Sri Lanka) · World in Focus (PTDW)">
       <b>One Perfect Click</b><span>PTDW</span></li><li class="chip pending" data-state="pending" title="10th Deep Focus International Salon 2026 (India) · People (PIDC)">
-      <b>Deep Focus</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="14th Olympic Photo Circuit 2026 (4 salons, Greece) · Open Colour (PIDC) · 4 salons, 0 reported, 0 accepted">
-      <b>Olympic Circuit</b><span>PIDC</span><em>×4</em></li><li class="chip pending" data-state="pending" title="San Francisco CPS 2026 (USA) · World in Focus (PTDW)">
-      <b>San Francisco CPS</b><span>PTDW</span></li><li class="chip rejected" data-state="rejected" title="Campina International Exhibition of Photography 2026 (Romania) · Photo Travel World in Focus (PTDW)">
-      <b>Campina</b><span>PTDW</span></li><li class="chip rejected" data-state="rejected" title="FOTONEX Salon 2026 (Panchkula, India) · People (PIDC)">
-      <b>FOTONEX</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="Expression 2026 (Kolkata, India) · People (PIDC)">
-      <b>Expression</b><span>PIDC</span></li><li class="chip rejected" data-state="rejected" title="39th International Youth Photo Contest 2026 (Photo-Club Pétange) · Group A (16 and under)">
-      <b>Pétange</b><span>Group A (16 and under)</span></li><li class="chip pending" data-state="pending" title="Sphere Circuit 2026 (4 salons, India) · Photo Travel World in Focus (PTDW) · 4 salons, 0 reported, 0 accepted">
-      <b>Sphere Circuit</b><span>PTDW</span><em>×4</em></li><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · Photo Travel World in Focus (PTDW)">
-      <b>AURA</b><span>PTDW</span></li><li class="chip rejected" data-state="rejected" title="Chittagong Photo Express 2026 (Bangladesh) · Portrait">
-      <b>Chittagong Express</b><span>Portrait</span></li><li class="chip pending" data-state="pending" title="Foto Fantasy Circuit 2026 (3 salons, India) · People (PIDC) · 3 salons, 0 reported, 0 accepted">
-      <b>Foto Fantasy Circuit</b><span>PIDC</span><em>×3</em></li></ul></div></article><article class="card" data-states="rejected pending">
+      <b>Deep Focus</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="14th Olympic Photo Circuit 2026 (4 salons, Greece) · Photojournalism (PJD) · 4 salons, 0 reported, 0 accepted">
+      <b>Olympic Circuit</b><span>PJD</span><em>×4</em></li><li class="chip pending" data-state="pending" title="San Francisco CPS 2026 (USA) · World in Focus (PTDW)">
+      <b>San Francisco CPS</b><span>PTDW</span></li><li class="chip rejected" data-state="rejected" title="Campina International Exhibition of Photography 2026 (Romania) · Photojournalism General (PJD)">
+      <b>Campina</b><span>PJD</span></li><li class="chip rejected" data-state="rejected" title="FOTONEX Salon 2026 (Panchkula, India) · People (PIDC)">
+      <b>FOTONEX</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="Expression 2026 (Kolkata, India) · Open Color (PIDC)">
+      <b>Expression</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="Sphere Circuit 2026 (4 salons, India) · Photo Travel World in Focus (PTDW) · 4 salons, 0 reported, 0 accepted">
+      <b>Sphere Circuit</b><span>PTDW</span><em>×4</em></li><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · Open Colour (PIDC)">
+      <b>AURA</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="9th Zhuhai International Exhibition of Photography 2026 (China) · Open Color (PIDC)">
+      <b>Zhuhai</b><span>PIDC</span></li><li class="chip rejected" data-state="rejected" title="Chittagong Photo Express 2026 (Bangladesh) · Open Color">
+      <b>Chittagong Express</b><span>Open Color</span></li><li class="chip pending" data-state="pending" title="Foto Fantasy Circuit 2026 (3 salons, India) · Open Colour (PIDC) · 3 salons, 0 reported, 0 accepted">
+      <b>Foto Fantasy Circuit</b><span>PIDC</span><em>×3</em></li><li class="chip pending" data-state="pending" title="Dionysus Circuit 2026 (6 salons, India) · Photo Travel World in Focus (PTDW) · 6 salons, 0 reported, 0 accepted">
+      <b>Dionysus Circuit</b><span>PTDW</span><em>×6</em></li></ul></div></article><article class="card" data-states="rejected pending">
+    <img src="thumbs/portfolio-42.jpg" alt="" loading="lazy">
+    <div class="body"><h3>Cinderello</h3>
+    <p class="stats">14 entries · 0 accepted · 8 pending · photo 42</p>
+    <ul class="chips"><li class="chip rejected" data-state="rejected" title="Crisscross Circuit 2026 (5 salons, India) · Photo Travel Documentary (PTDD) · 5 salons, 5 reported, 0 accepted">
+      <b>Crisscross Circuit</b><span>PTDD</span><em>0/5</em></li><li class="chip rejected" data-state="rejected" title="5th EPS International Digital Salon 2026 (Edinburgh, Scotland) · People (PIDC)">
+      <b>EPS</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="One Perfect Click 2026 (Sri Lanka) · World in Focus (PTDW)">
+      <b>One Perfect Click</b><span>PTDW</span></li><li class="chip pending" data-state="pending" title="10th Deep Focus International Salon 2026 (India) · People (PIDC)">
+      <b>Deep Focus</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="14th Olympic Photo Circuit 2026 (4 salons, Greece) · Photojournalism (PJD) · 4 salons, 0 reported, 0 accepted">
+      <b>Olympic Circuit</b><span>PJD</span><em>×4</em></li><li class="chip pending" data-state="pending" title="San Francisco CPS 2026 (USA) · World in Focus (PTDW)">
+      <b>San Francisco CPS</b><span>PTDW</span></li><li class="chip rejected" data-state="rejected" title="Campina International Exhibition of Photography 2026 (Romania) · Photojournalism General (PJD)">
+      <b>Campina</b><span>PJD</span></li><li class="chip rejected" data-state="rejected" title="FOTONEX Salon 2026 (Panchkula, India) · Photo Travel World in Focus (PTDW)">
+      <b>FOTONEX</b><span>PTDW</span></li><li class="chip pending" data-state="pending" title="Expression 2026 (Kolkata, India) · People (PIDC)">
+      <b>Expression</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="Sphere Circuit 2026 (4 salons, India) · Photojournalism General (PJD) · 4 salons, 0 reported, 0 accepted">
+      <b>Sphere Circuit</b><span>PJD</span><em>×4</em></li><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · Photo Travel Documentary (PTDD)">
+      <b>AURA</b><span>PTDD</span></li><li class="chip rejected" data-state="rejected" title="Chittagong Photo Express 2026 (Bangladesh) · World in Focus">
+      <b>Chittagong Express</b><span>World in Focus</span></li><li class="chip pending" data-state="pending" title="Foto Fantasy Circuit 2026 (3 salons, India) · World in Focus (PTDW) · 3 salons, 0 reported, 0 accepted">
+      <b>Foto Fantasy Circuit</b><span>PTDW</span><em>×3</em></li><li class="chip pending" data-state="pending" title="Dionysus Circuit 2026 (6 salons, India) · Open Color (PIDC) · 6 salons, 0 reported, 0 accepted">
+      <b>Dionysus Circuit</b><span>PIDC</span><em>×6</em></li></ul></div></article><article class="card" data-states="rejected pending">
     <img src="thumbs/portfolio-62.jpg" alt="" loading="lazy">
     <div class="body"><h3>Nubian Greeting</h3>
     <p class="stats">14 entries · 0 accepted · 7 pending · photo 62</p>
@@ -296,41 +343,6 @@
       <b>AURA</b><span>PTDW</span></li><li class="chip pending" data-state="pending" title="9th Zhuhai International Exhibition of Photography 2026 (China) · Open Color (PIDC)">
       <b>Zhuhai</b><span>PIDC</span></li><li class="chip rejected" data-state="rejected" title="Chittagong Photo Express 2026 (Bangladesh) · World in Focus">
       <b>Chittagong Express</b><span>World in Focus</span></li><li class="chip pending" data-state="pending" title="Foto Fantasy Circuit 2026 (3 salons, India) · World in Focus (PTDW) · 3 salons, 0 reported, 0 accepted">
-      <b>Foto Fantasy Circuit</b><span>PTDW</span><em>×3</em></li></ul></div></article><article class="card" data-states="accepted rejected pending">
-    <img src="thumbs/portfolio-72.jpg" alt="" loading="lazy">
-    <div class="body"><h3>Woman in Red</h3>
-    <p class="stats">14 entries · 1 accepted · 8 pending · photo 72</p>
-    <ul class="chips"><li class="chip accepted" data-state="accepted" title="Crisscross Circuit 2026 (5 salons, India) · Photo Travel World in Focus (PTDW) · 5 salons, 5 reported, 1 accepted">
-      <b>Crisscross Circuit</b><span>PTDW</span><em>1/5</em></li><li class="chip rejected" data-state="rejected" title="5th EPS International Digital Salon 2026 (Edinburgh, Scotland) · People (PIDC)">
-      <b>EPS</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="One Perfect Click 2026 (Sri Lanka) · World in Focus (PTDW)">
-      <b>One Perfect Click</b><span>PTDW</span></li><li class="chip pending" data-state="pending" title="10th Deep Focus International Salon 2026 (India) · People (PIDC)">
-      <b>Deep Focus</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="14th Olympic Photo Circuit 2026 (4 salons, Greece) · Photojournalism (PJD) · 4 salons, 0 reported, 0 accepted">
-      <b>Olympic Circuit</b><span>PJD</span><em>×4</em></li><li class="chip pending" data-state="pending" title="San Francisco CPS 2026 (USA) · World in Focus (PTDW)">
-      <b>San Francisco CPS</b><span>PTDW</span></li><li class="chip rejected" data-state="rejected" title="Campina International Exhibition of Photography 2026 (Romania) · Photojournalism General (PJD)">
-      <b>Campina</b><span>PJD</span></li><li class="chip rejected" data-state="rejected" title="FOTONEX Salon 2026 (Panchkula, India) · People (PIDC)">
-      <b>FOTONEX</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="Expression 2026 (Kolkata, India) · Open Color (PIDC)">
-      <b>Expression</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="Sphere Circuit 2026 (4 salons, India) · Photo Travel World in Focus (PTDW) · 4 salons, 0 reported, 0 accepted">
-      <b>Sphere Circuit</b><span>PTDW</span><em>×4</em></li><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · Open Colour (PIDC)">
-      <b>AURA</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="9th Zhuhai International Exhibition of Photography 2026 (China) · Open Color (PIDC)">
-      <b>Zhuhai</b><span>PIDC</span></li><li class="chip rejected" data-state="rejected" title="Chittagong Photo Express 2026 (Bangladesh) · Open Color">
-      <b>Chittagong Express</b><span>Open Color</span></li><li class="chip pending" data-state="pending" title="Foto Fantasy Circuit 2026 (3 salons, India) · Open Colour (PIDC) · 3 salons, 0 reported, 0 accepted">
-      <b>Foto Fantasy Circuit</b><span>PIDC</span><em>×3</em></li></ul></div></article><article class="card" data-states="rejected pending">
-    <img src="thumbs/portfolio-42.jpg" alt="" loading="lazy">
-    <div class="body"><h3>Cinderello</h3>
-    <p class="stats">13 entries · 0 accepted · 7 pending · photo 42</p>
-    <ul class="chips"><li class="chip rejected" data-state="rejected" title="Crisscross Circuit 2026 (5 salons, India) · Photo Travel Documentary (PTDD) · 5 salons, 5 reported, 0 accepted">
-      <b>Crisscross Circuit</b><span>PTDD</span><em>0/5</em></li><li class="chip rejected" data-state="rejected" title="5th EPS International Digital Salon 2026 (Edinburgh, Scotland) · People (PIDC)">
-      <b>EPS</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="One Perfect Click 2026 (Sri Lanka) · World in Focus (PTDW)">
-      <b>One Perfect Click</b><span>PTDW</span></li><li class="chip pending" data-state="pending" title="10th Deep Focus International Salon 2026 (India) · People (PIDC)">
-      <b>Deep Focus</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="14th Olympic Photo Circuit 2026 (4 salons, Greece) · Photojournalism (PJD) · 4 salons, 0 reported, 0 accepted">
-      <b>Olympic Circuit</b><span>PJD</span><em>×4</em></li><li class="chip pending" data-state="pending" title="San Francisco CPS 2026 (USA) · World in Focus (PTDW)">
-      <b>San Francisco CPS</b><span>PTDW</span></li><li class="chip rejected" data-state="rejected" title="Campina International Exhibition of Photography 2026 (Romania) · Photojournalism General (PJD)">
-      <b>Campina</b><span>PJD</span></li><li class="chip rejected" data-state="rejected" title="FOTONEX Salon 2026 (Panchkula, India) · Photo Travel World in Focus (PTDW)">
-      <b>FOTONEX</b><span>PTDW</span></li><li class="chip pending" data-state="pending" title="Expression 2026 (Kolkata, India) · People (PIDC)">
-      <b>Expression</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="Sphere Circuit 2026 (4 salons, India) · Photojournalism General (PJD) · 4 salons, 0 reported, 0 accepted">
-      <b>Sphere Circuit</b><span>PJD</span><em>×4</em></li><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · Photo Travel Documentary (PTDD)">
-      <b>AURA</b><span>PTDD</span></li><li class="chip rejected" data-state="rejected" title="Chittagong Photo Express 2026 (Bangladesh) · World in Focus">
-      <b>Chittagong Express</b><span>World in Focus</span></li><li class="chip pending" data-state="pending" title="Foto Fantasy Circuit 2026 (3 salons, India) · World in Focus (PTDW) · 3 salons, 0 reported, 0 accepted">
       <b>Foto Fantasy Circuit</b><span>PTDW</span><em>×3</em></li></ul></div></article><article class="card" data-states="rejected pending">
     <img src="thumbs/portfolio-9.jpg" alt="" loading="lazy">
     <div class="body"><h3>Cuernos del Paine</h3>
@@ -347,7 +359,22 @@
       <b>Expression</b><span>PIDC</span></li><li class="chip rejected" data-state="rejected" title="39th International Youth Photo Contest 2026 (Photo-Club Pétange) · Group A (16 and under)">
       <b>Pétange</b><span>Group A (16 and under)</span></li><li class="chip pending" data-state="pending" title="Sphere Circuit 2026 (4 salons, India) · Nature General (ND) · 4 salons, 0 reported, 0 accepted">
       <b>Sphere Circuit</b><span>ND</span><em>×4</em></li><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · General Nature (ND)">
-      <b>AURA</b><span>ND</span></li></ul></div></article><article class="card" data-states="rejected pending">
+      <b>AURA</b><span>ND</span></li></ul></div></article><article class="card" data-states="rejected pending accepted">
+    <img src="thumbs/portfolio-32.jpg" alt="" loading="lazy">
+    <div class="body"><h3>The Sphinx and the Pyramid</h3>
+    <p class="stats">11 entries · 1 accepted · 6 pending · photo 32</p>
+    <ul class="chips"><li class="chip rejected" data-state="rejected" title="Crisscross Circuit 2026 (5 salons, India) · Open Color (PIDC) · 5 salons, 5 reported, 0 accepted">
+      <b>Crisscross Circuit</b><span>PIDC</span><em>0/5</em></li><li class="chip rejected" data-state="rejected" title="5th EPS International Digital Salon 2026 (Edinburgh, Scotland) · Open Colour (PIDC)">
+      <b>EPS</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="One Perfect Click 2026 (Sri Lanka) · Open Colour (PIDC)">
+      <b>One Perfect Click</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="10th Deep Focus International Salon 2026 (India) · Open Colour (PIDC)">
+      <b>Deep Focus</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="14th Olympic Photo Circuit 2026 (4 salons, Greece) · Open Colour (PIDC) · 4 salons, 0 reported, 0 accepted">
+      <b>Olympic Circuit</b><span>PIDC</span><em>×4</em></li><li class="chip pending" data-state="pending" title="San Francisco CPS 2026 (USA) · Open Colour (PIDC)">
+      <b>San Francisco CPS</b><span>PIDC</span></li><li class="chip accepted" data-state="accepted" title="Campina International Exhibition of Photography 2026 (Romania) · Photo Travel World in Focus (PTDW)">
+      <b>Campina</b><span>PTDW</span></li><li class="chip rejected" data-state="rejected" title="FOTONEX Salon 2026 (Panchkula, India) · Photo Travel World in Focus (PTDW)">
+      <b>FOTONEX</b><span>PTDW</span></li><li class="chip pending" data-state="pending" title="Expression 2026 (Kolkata, India) · Photo Travel World in Focus (PTDW)">
+      <b>Expression</b><span>PTDW</span></li><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · Photo Travel World in Focus (PTDW)">
+      <b>AURA</b><span>PTDW</span></li><li class="chip pending" data-state="pending" title="Dionysus Circuit 2026 (6 salons, India) · Photo Travel World in Focus (PTDW) · 6 salons, 0 reported, 0 accepted">
+      <b>Dionysus Circuit</b><span>PTDW</span><em>×6</em></li></ul></div></article><article class="card" data-states="rejected pending">
     <img src="thumbs/portfolio-54.jpg" alt="" loading="lazy">
     <div class="body"><h3>West Khazan Work</h3>
     <p class="stats">11 entries · 0 accepted · 6 pending · photo 54</p>
@@ -376,24 +403,10 @@
       <b>Campina</b><span>PIDC</span></li><li class="chip rejected" data-state="rejected" title="FOTONEX Salon 2026 (Panchkula, India) · Open Color (PIDC)">
       <b>FOTONEX</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="Sphere Circuit 2026 (4 salons, India) · Open Colour (PIDC) · 4 salons, 0 reported, 0 accepted">
       <b>Sphere Circuit</b><span>PIDC</span><em>×4</em></li><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · Open Colour (PIDC)">
-      <b>AURA</b><span>PIDC</span></li></ul></div></article><article class="card" data-states="rejected pending accepted">
-    <img src="thumbs/portfolio-32.jpg" alt="" loading="lazy">
-    <div class="body"><h3>The Sphinx and the Pyramid</h3>
-    <p class="stats">10 entries · 1 accepted · 5 pending · photo 32</p>
-    <ul class="chips"><li class="chip rejected" data-state="rejected" title="Crisscross Circuit 2026 (5 salons, India) · Open Color (PIDC) · 5 salons, 5 reported, 0 accepted">
-      <b>Crisscross Circuit</b><span>PIDC</span><em>0/5</em></li><li class="chip rejected" data-state="rejected" title="5th EPS International Digital Salon 2026 (Edinburgh, Scotland) · Open Colour (PIDC)">
-      <b>EPS</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="One Perfect Click 2026 (Sri Lanka) · Open Colour (PIDC)">
-      <b>One Perfect Click</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="10th Deep Focus International Salon 2026 (India) · Open Colour (PIDC)">
-      <b>Deep Focus</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="14th Olympic Photo Circuit 2026 (4 salons, Greece) · Open Colour (PIDC) · 4 salons, 0 reported, 0 accepted">
-      <b>Olympic Circuit</b><span>PIDC</span><em>×4</em></li><li class="chip pending" data-state="pending" title="San Francisco CPS 2026 (USA) · Open Colour (PIDC)">
-      <b>San Francisco CPS</b><span>PIDC</span></li><li class="chip accepted" data-state="accepted" title="Campina International Exhibition of Photography 2026 (Romania) · Photo Travel World in Focus (PTDW)">
-      <b>Campina</b><span>PTDW</span></li><li class="chip rejected" data-state="rejected" title="FOTONEX Salon 2026 (Panchkula, India) · Photo Travel World in Focus (PTDW)">
-      <b>FOTONEX</b><span>PTDW</span></li><li class="chip pending" data-state="pending" title="Expression 2026 (Kolkata, India) · Photo Travel World in Focus (PTDW)">
-      <b>Expression</b><span>PTDW</span></li><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · Photo Travel World in Focus (PTDW)">
-      <b>AURA</b><span>PTDW</span></li></ul></div></article><article class="card" data-states="pending rejected">
+      <b>AURA</b><span>PIDC</span></li></ul></div></article><article class="card" data-states="pending rejected">
     <img src="thumbs/portfolio-98.jpg" alt="" loading="lazy">
     <div class="body"><h3>Mysterious Spirits</h3>
-    <p class="stats">8 entries · 0 accepted · 4 pending · photo 98</p>
+    <p class="stats">9 entries · 0 accepted · 5 pending · photo 98</p>
     <ul class="chips"><li class="chip pending" data-state="pending" title="San Francisco CPS 2026 (USA) · Open Colour (PIDC)">
       <b>San Francisco CPS</b><span>PIDC</span></li><li class="chip rejected" data-state="rejected" title="Campina International Exhibition of Photography 2026 (Romania) · Photo Travel World in Focus (PTDW)">
       <b>Campina</b><span>PTDW</span></li><li class="chip rejected" data-state="rejected" title="FOTONEX Salon 2026 (Panchkula, India) · People (PIDC)">
@@ -402,7 +415,8 @@
       <b>Sphere Circuit</b><span>PJD</span><em>×4</em></li><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · Photojournalism General (PJD)">
       <b>AURA</b><span>PJD</span></li><li class="chip rejected" data-state="rejected" title="Chittagong Photo Express 2026 (Bangladesh) · Open Color">
       <b>Chittagong Express</b><span>Open Color</span></li><li class="chip pending" data-state="pending" title="Foto Fantasy Circuit 2026 (3 salons, India) · Open Colour (PIDC) · 3 salons, 0 reported, 0 accepted">
-      <b>Foto Fantasy Circuit</b><span>PIDC</span><em>×3</em></li></ul></div></article><article class="card" data-states="rejected pending">
+      <b>Foto Fantasy Circuit</b><span>PIDC</span><em>×3</em></li><li class="chip pending" data-state="pending" title="Dionysus Circuit 2026 (6 salons, India) · Open Color (PIDC) · 6 salons, 0 reported, 0 accepted">
+      <b>Dionysus Circuit</b><span>PIDC</span><em>×6</em></li></ul></div></article><article class="card" data-states="rejected pending">
     <img src="thumbs/portfolio-19.jpg" alt="" loading="lazy">
     <div class="body"><h3>Bathing Trio</h3>
     <p class="stats">7 entries · 0 accepted · 4 pending · photo 19</p>
@@ -427,23 +441,34 @@
       <b>FOTONEX</b><span>ND</span></li></ul></div></article><article class="card" data-states="pending rejected">
     <img src="thumbs/portfolio-70.jpg" alt="" loading="lazy">
     <div class="body"><h3>Kom Ombo Smile</h3>
-    <p class="stats">6 entries · 0 accepted · 3 pending · photo 70</p>
+    <p class="stats">7 entries · 0 accepted · 4 pending · photo 70</p>
     <ul class="chips"><li class="chip pending" data-state="pending" title="Expression 2026 (Kolkata, India) · People (PIDC)">
       <b>Expression</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="Sphere Circuit 2026 (4 salons, India) · Open Colour (PIDC) · 4 salons, 0 reported, 0 accepted">
       <b>Sphere Circuit</b><span>PIDC</span><em>×4</em></li><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · Open Colour (PIDC)">
       <b>AURA</b><span>PIDC</span></li><li class="chip rejected" data-state="rejected" title="Chittagong Photo Express 2026 (Bangladesh) · Portrait">
       <b>Chittagong Express</b><span>Portrait</span></li><li class="chip rejected" data-state="rejected" title="22nd Orhan Holding International Photography Contest 2026 (Türkiye) · Open Colour">
       <b>Orhan Holding</b><span>Open Colour</span></li><li class="chip pending" data-state="pending" title="Foto Fantasy Circuit 2026 (3 salons, India) · People (PIDC) · 3 salons, 0 reported, 0 accepted">
-      <b>Foto Fantasy Circuit</b><span>PIDC</span><em>×3</em></li></ul></div></article><article class="card" data-states="pending rejected">
+      <b>Foto Fantasy Circuit</b><span>PIDC</span><em>×3</em></li><li class="chip pending" data-state="pending" title="Dionysus Circuit 2026 (6 salons, India) · Open Monochrome (PIDM) · 6 salons, 0 reported, 0 accepted">
+      <b>Dionysus Circuit</b><span>PIDM</span><em>×6</em></li></ul></div></article><article class="card" data-states="pending rejected">
     <img src="thumbs/portfolio-124.jpg" alt="" loading="lazy">
     <div class="body"><h3>Cathedral of Redwoods</h3>
-    <p class="stats">5 entries · 0 accepted · 3 pending · photo 124</p>
+    <p class="stats">6 entries · 0 accepted · 4 pending · photo 124</p>
     <ul class="chips"><li class="chip pending" data-state="pending" title="San Francisco CPS 2026 (USA) · Landscape (PIDC)">
       <b>San Francisco CPS</b><span>PIDC</span></li><li class="chip rejected" data-state="rejected" title="Campina International Exhibition of Photography 2026 (Romania) · Color Open (PIDC)">
       <b>Campina</b><span>PIDC</span></li><li class="chip rejected" data-state="rejected" title="FOTONEX Salon 2026 (Panchkula, India) · Open Color (PIDC)">
       <b>FOTONEX</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="Expression 2026 (Kolkata, India) · Photo Travel World in Focus (PTDW)">
       <b>Expression</b><span>PTDW</span></li><li class="chip pending" data-state="pending" title="Sphere Circuit 2026 (4 salons, India) · Open Colour (PIDC) · 4 salons, 0 reported, 0 accepted">
-      <b>Sphere Circuit</b><span>PIDC</span><em>×4</em></li></ul></div></article><article class="card" data-states="rejected pending">
+      <b>Sphere Circuit</b><span>PIDC</span><em>×4</em></li><li class="chip pending" data-state="pending" title="Dionysus Circuit 2026 (6 salons, India) · Open Color (PIDC) · 6 salons, 0 reported, 0 accepted">
+      <b>Dionysus Circuit</b><span>PIDC</span><em>×6</em></li></ul></div></article><article class="card" data-states="rejected pending">
+    <img src="thumbs/portfolio-59.jpg" alt="" loading="lazy">
+    <div class="body"><h3>Keeper of Philae</h3>
+    <p class="stats">5 entries · 0 accepted · 2 pending · photo 59</p>
+    <ul class="chips"><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · Photo Travel Documentary (PTDD)">
+      <b>AURA</b><span>PTDD</span></li><li class="chip rejected" data-state="rejected" title="Chittagong Photo Express 2026 (Bangladesh) · Portrait">
+      <b>Chittagong Express</b><span>Portrait</span></li><li class="chip rejected" data-state="rejected" title="22nd Orhan Holding International Photography Contest 2026 (Türkiye) · Open Colour">
+      <b>Orhan Holding</b><span>Open Colour</span></li><li class="chip pending" data-state="pending" title="Foto Fantasy Circuit 2026 (3 salons, India) · People (PIDC) · 3 salons, 0 reported, 0 accepted">
+      <b>Foto Fantasy Circuit</b><span>PIDC</span><em>×3</em></li><li class="chip pending" data-state="pending" title="Dionysus Circuit 2026 (6 salons, India) · Open Monochrome (PIDM) · 6 salons, 0 reported, 0 accepted">
+      <b>Dionysus Circuit</b><span>PIDM</span><em>×6</em></li></ul></div></article><article class="card" data-states="rejected pending">
     <img src="thumbs/portfolio-63.jpg" alt="" loading="lazy">
     <div class="body"><h3>Nubian Woman</h3>
     <p class="stats">5 entries · 0 accepted · 2 pending · photo 63</p>
@@ -452,7 +477,25 @@
       <b>Sphere Circuit</b><span>PTDW</span><em>×4</em></li><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · Photo Travel World in Focus (PTDW)">
       <b>AURA</b><span>PTDW</span></li><li class="chip rejected" data-state="rejected" title="Chittagong Photo Express 2026 (Bangladesh) · Portrait">
       <b>Chittagong Express</b><span>Portrait</span></li><li class="chip pending" data-state="pending" title="Foto Fantasy Circuit 2026 (3 salons, India) · People (PIDC) · 3 salons, 0 reported, 0 accepted">
-      <b>Foto Fantasy Circuit</b><span>PIDC</span><em>×3</em></li></ul></div></article><article class="card" data-states="pending rejected">
+      <b>Foto Fantasy Circuit</b><span>PIDC</span><em>×3</em></li></ul></div></article><article class="card" data-states="pending accepted rejected">
+    <img src="thumbs/portfolio-81.jpg" alt="" loading="lazy">
+    <div class="body"><h3>Paine Overlook</h3>
+    <p class="stats">5 entries · 1 accepted · 3 pending · photo 81</p>
+    <ul class="chips"><li class="chip pending" data-state="pending" title="San Francisco CPS 2026 (USA) · Landscape (PIDC)">
+      <b>San Francisco CPS</b><span>PIDC</span></li><li class="chip accepted" data-state="accepted" title="Campina International Exhibition of Photography 2026 (Romania) · Color Open (PIDC)">
+      <b>Campina</b><span>PIDC</span></li><li class="chip rejected" data-state="rejected" title="FOTONEX Salon 2026 (Panchkula, India) · Open Color (PIDC)">
+      <b>FOTONEX</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="Expression 2026 (Kolkata, India) · Photo Travel World in Focus (PTDW)">
+      <b>Expression</b><span>PTDW</span></li><li class="chip pending" data-state="pending" title="Dionysus Circuit 2026 (6 salons, India) · Open Color (PIDC) · 6 salons, 0 reported, 0 accepted">
+      <b>Dionysus Circuit</b><span>PIDC</span><em>×6</em></li></ul></div></article><article class="card" data-states="rejected pending">
+    <img src="thumbs/Smoke_Break.jpg" alt="" loading="lazy">
+    <div class="body"><h3>Smoke Break</h3>
+    <p class="stats">5 entries · 0 accepted · 3 pending</p>
+    <ul class="chips"><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · Photojournalism General (PJD)">
+      <b>AURA</b><span>PJD</span></li><li class="chip pending" data-state="pending" title="9th Zhuhai International Exhibition of Photography 2026 (China) · Open Color (PIDC)">
+      <b>Zhuhai</b><span>PIDC</span></li><li class="chip rejected" data-state="rejected" title="Chittagong Photo Express 2026 (Bangladesh) · World in Focus">
+      <b>Chittagong Express</b><span>World in Focus</span></li><li class="chip pending" data-state="pending" title="Foto Fantasy Circuit 2026 (3 salons, India) · World in Focus (PTDW) · 3 salons, 0 reported, 0 accepted">
+      <b>Foto Fantasy Circuit</b><span>PTDW</span><em>×3</em></li><li class="chip pending" data-state="pending" title="Dionysus Circuit 2026 (6 salons, India) · Photo Travel World in Focus (PTDW) · 6 salons, 0 reported, 0 accepted">
+      <b>Dionysus Circuit</b><span>PTDW</span><em>×6</em></li></ul></div></article><article class="card" data-states="pending rejected">
     <img src="thumbs/portfolio-85.jpg" alt="" loading="lazy">
     <div class="body"><h3>Strike a Pose</h3>
     <p class="stats">5 entries · 0 accepted · 3 pending · photo 85</p>
@@ -461,38 +504,15 @@
       <b>Campina</b><span>ND</span></li><li class="chip pending" data-state="pending" title="Expression 2026 (Kolkata, India) · Nature General (ND)">
       <b>Expression</b><span>ND</span></li><li class="chip pending" data-state="pending" title="Sphere Circuit 2026 (4 salons, India) · Open Colour (PIDC) · 4 salons, 0 reported, 0 accepted">
       <b>Sphere Circuit</b><span>PIDC</span><em>×4</em></li><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · Open Colour (PIDC)">
-      <b>AURA</b><span>PIDC</span></li></ul></div></article><article class="card" data-states="rejected pending">
-    <img src="thumbs/portfolio-59.jpg" alt="" loading="lazy">
-    <div class="body"><h3>Keeper of Philae</h3>
-    <p class="stats">4 entries · 0 accepted · 1 pending · photo 59</p>
-    <ul class="chips"><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · Photo Travel Documentary (PTDD)">
-      <b>AURA</b><span>PTDD</span></li><li class="chip rejected" data-state="rejected" title="Chittagong Photo Express 2026 (Bangladesh) · Portrait">
-      <b>Chittagong Express</b><span>Portrait</span></li><li class="chip rejected" data-state="rejected" title="22nd Orhan Holding International Photography Contest 2026 (Türkiye) · Open Colour">
-      <b>Orhan Holding</b><span>Open Colour</span></li><li class="chip pending" data-state="pending" title="Foto Fantasy Circuit 2026 (3 salons, India) · People (PIDC) · 3 salons, 0 reported, 0 accepted">
-      <b>Foto Fantasy Circuit</b><span>PIDC</span><em>×3</em></li></ul></div></article><article class="card" data-states="pending accepted rejected">
-    <img src="thumbs/portfolio-81.jpg" alt="" loading="lazy">
-    <div class="body"><h3>Paine Overlook</h3>
-    <p class="stats">4 entries · 1 accepted · 2 pending · photo 81</p>
-    <ul class="chips"><li class="chip pending" data-state="pending" title="San Francisco CPS 2026 (USA) · Landscape (PIDC)">
-      <b>San Francisco CPS</b><span>PIDC</span></li><li class="chip accepted" data-state="accepted" title="Campina International Exhibition of Photography 2026 (Romania) · Color Open (PIDC)">
-      <b>Campina</b><span>PIDC</span></li><li class="chip rejected" data-state="rejected" title="FOTONEX Salon 2026 (Panchkula, India) · Open Color (PIDC)">
-      <b>FOTONEX</b><span>PIDC</span></li><li class="chip pending" data-state="pending" title="Expression 2026 (Kolkata, India) · Photo Travel World in Focus (PTDW)">
-      <b>Expression</b><span>PTDW</span></li></ul></div></article><article class="card" data-states="rejected pending">
-    <img src="thumbs/Smoke_Break.jpg" alt="" loading="lazy">
-    <div class="body"><h3>Smoke Break</h3>
-    <p class="stats">4 entries · 0 accepted · 2 pending</p>
-    <ul class="chips"><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · Photojournalism General (PJD)">
-      <b>AURA</b><span>PJD</span></li><li class="chip pending" data-state="pending" title="9th Zhuhai International Exhibition of Photography 2026 (China) · Open Color (PIDC)">
-      <b>Zhuhai</b><span>PIDC</span></li><li class="chip rejected" data-state="rejected" title="Chittagong Photo Express 2026 (Bangladesh) · World in Focus">
-      <b>Chittagong Express</b><span>World in Focus</span></li><li class="chip pending" data-state="pending" title="Foto Fantasy Circuit 2026 (3 salons, India) · World in Focus (PTDW) · 3 salons, 0 reported, 0 accepted">
-      <b>Foto Fantasy Circuit</b><span>PTDW</span><em>×3</em></li></ul></div></article><article class="card" data-states="pending rejected">
+      <b>AURA</b><span>PIDC</span></li></ul></div></article><article class="card" data-states="pending rejected">
     <img src="thumbs/portfolio-80.jpg" alt="" loading="lazy">
     <div class="body"><h3>Beyond the Mountains</h3>
-    <p class="stats">3 entries · 0 accepted · 2 pending · photo 80</p>
+    <p class="stats">4 entries · 0 accepted · 3 pending · photo 80</p>
     <ul class="chips"><li class="chip pending" data-state="pending" title="San Francisco CPS 2026 (USA) · Nature (ND)">
       <b>San Francisco CPS</b><span>ND</span></li><li class="chip rejected" data-state="rejected" title="Campina International Exhibition of Photography 2026 (Romania) · Nature General (ND)">
       <b>Campina</b><span>ND</span></li><li class="chip pending" data-state="pending" title="Expression 2026 (Kolkata, India) · Nature General (ND)">
-      <b>Expression</b><span>ND</span></li></ul></div></article><article class="card" data-states="pending rejected">
+      <b>Expression</b><span>ND</span></li><li class="chip pending" data-state="pending" title="Dionysus Circuit 2026 (6 salons, India) · Nature General (ND) · 6 salons, 0 reported, 0 accepted">
+      <b>Dionysus Circuit</b><span>ND</span><em>×6</em></li></ul></div></article><article class="card" data-states="pending rejected">
     <img src="thumbs/portfolio-125.jpg" alt="" loading="lazy">
     <div class="body"><h3>Hollow Giant</h3>
     <p class="stats">3 entries · 0 accepted · 2 pending · photo 125</p>
@@ -514,23 +534,35 @@
       <b>AURA</b><span>PJD</span></li><li class="chip rejected" data-state="rejected" title="Chittagong Photo Express 2026 (Bangladesh) · Open Color">
       <b>Chittagong Express</b><span>Open Color</span></li><li class="chip pending" data-state="pending" title="Foto Fantasy Circuit 2026 (3 salons, India) · Open Colour (PIDC) · 3 salons, 0 reported, 0 accepted">
       <b>Foto Fantasy Circuit</b><span>PIDC</span><em>×3</em></li></ul></div></article><article class="card" data-states="pending rejected">
+    <img src="thumbs/portfolio-16.jpg" alt="" loading="lazy">
+    <div class="body"><h3>Tierra del Fuego Stromatolites</h3>
+    <p class="stats">3 entries · 0 accepted · 2 pending · photo 16</p>
+    <ul class="chips"><li class="chip pending" data-state="pending" title="Sphere Circuit 2026 (4 salons, India) · Nature General (ND) · 4 salons, 0 reported, 0 accepted">
+      <b>Sphere Circuit</b><span>ND</span><em>×4</em></li><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · General Nature (ND)">
+      <b>AURA</b><span>ND</span></li><li class="chip pending" data-state="pending" title="Dionysus Circuit 2026 (6 salons, India) · Nature General (ND) · 6 salons, 0 reported, 0 accepted">
+      <b>Dionysus Circuit</b><span>ND</span><em>×6</em></li></ul></div></article><article class="card" data-states="rejected pending">
+    <img src="thumbs/Birds_in_Flight_over_Pacifica.jpg" alt="" loading="lazy">
+    <div class="body"><h3>Birds in Flight over Pacifica</h3>
+    <p class="stats">2 entries · 0 accepted · 1 pending</p>
+    <ul class="chips"><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · General Nature (ND)">
+      <b>AURA</b><span>ND</span></li><li class="chip pending" data-state="pending" title="Dionysus Circuit 2026 (6 salons, India) · Nature General (ND) · 6 salons, 0 reported, 0 accepted">
+      <b>Dionysus Circuit</b><span>ND</span><em>×6</em></li></ul></div></article><article class="card" data-states="pending rejected">
     <img src="thumbs/portfolio-86.jpg" alt="" loading="lazy">
     <div class="body"><h3>Standing Tall</h3>
     <p class="stats">2 entries · 0 accepted · 1 pending · photo 86</p>
     <ul class="chips"><li class="chip pending" data-state="pending" title="San Francisco CPS 2026 (USA) · Nature (ND)">
       <b>San Francisco CPS</b><span>ND</span></li><li class="chip rejected" data-state="rejected" title="FOTONEX Salon 2026 (Panchkula, India) · Nature General (ND)">
-      <b>FOTONEX</b><span>ND</span></li></ul></div></article><article class="card" data-states="pending rejected">
-    <img src="thumbs/portfolio-16.jpg" alt="" loading="lazy">
-    <div class="body"><h3>Tierra del Fuego Stromatolites</h3>
-    <p class="stats">2 entries · 0 accepted · 1 pending · photo 16</p>
-    <ul class="chips"><li class="chip pending" data-state="pending" title="Sphere Circuit 2026 (4 salons, India) · Nature General (ND) · 4 salons, 0 reported, 0 accepted">
-      <b>Sphere Circuit</b><span>ND</span><em>×4</em></li><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · General Nature (ND)">
-      <b>AURA</b><span>ND</span></li></ul></div></article><article class="card" data-states="rejected">
-    <img src="thumbs/Birds_in_Flight_over_Pacifica.jpg" alt="" loading="lazy">
-    <div class="body"><h3>Birds in Flight over Pacifica</h3>
-    <p class="stats">1 entry · 0 accepted · 0 pending</p>
-    <ul class="chips"><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · General Nature (ND)">
-      <b>AURA</b><span>ND</span></li></ul></div></article><article class="card" data-states="rejected">
+      <b>FOTONEX</b><span>ND</span></li></ul></div></article><article class="card" data-states="pending">
+    <img src="thumbs/Gray_Day_on_the_Bay.jpg" alt="" loading="lazy">
+    <div class="body"><h3>Gray Day on the Bay</h3>
+    <p class="stats">1 entry · 0 accepted · 1 pending</p>
+    <ul class="chips"><li class="chip pending" data-state="pending" title="Dionysus Circuit 2026 (6 salons, India) · Open Monochrome (PIDM) · 6 salons, 0 reported, 0 accepted">
+      <b>Dionysus Circuit</b><span>PIDM</span><em>×6</em></li></ul></div></article><article class="card" data-states="pending">
+    <img src="thumbs/Minarets_over_Old_Cairo.jpg" alt="" loading="lazy">
+    <div class="body"><h3>Minarets over Old Cairo</h3>
+    <p class="stats">1 entry · 0 accepted · 1 pending</p>
+    <ul class="chips"><li class="chip pending" data-state="pending" title="Dionysus Circuit 2026 (6 salons, India) · Open Monochrome (PIDM) · 6 salons, 0 reported, 0 accepted">
+      <b>Dionysus Circuit</b><span>PIDM</span><em>×6</em></li></ul></div></article><article class="card" data-states="rejected">
     <img src="thumbs/portfolio-117.jpg" alt="" loading="lazy">
     <div class="body"><h3>Pacifica Surf</h3>
     <p class="stats">1 entry · 0 accepted · 0 pending · photo 117</p>
