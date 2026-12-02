@@ -25,6 +25,10 @@
   .chip.pending { background:var(--pend); color:var(--pend-ink); } .chip.accepted { background:var(--ok); color:var(--ok-ink); } .chip.rejected { background:var(--no); color:var(--no-ink); text-decoration:line-through; }
   .key { display:flex; gap:8px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin:0 0 12px; }
   .hide { display:none !important; }
+  .progress { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px; } .progress section { background:var(--paper); border:1px solid var(--hair); border-radius:12px; padding:14px 16px; }
+  .progress h3 { margin:0 0 10px; font-size:16px; } .progress h4 { margin:12px 0 6px; font-size:14px; color:var(--muted); font-weight:600; }
+  .meter { display:grid; grid-template-columns:150px 1fr 64px; align-items:center; gap:10px; font-size:14px; margin:5px 0; } .meter-num { text-align:right; font-variant-numeric:tabular-nums; }
+  .meter-track { height:10px; border-radius:5px; background:var(--no); overflow:hidden; } .meter-track span { display:block; height:100%; background:#7FBF86; }
   details.group > summary { cursor:pointer; list-style-position:outside; margin-left:18px; } details.group > summary h2 { display:inline; } details.group { margin:30px 0 0; } details.group > table { margin-top:12px; }
   @media (max-width:560px) { header, main { padding:16px; } .hide-sm { display:none; } }
 </style></head><body>
@@ -43,6 +47,14 @@
   </ul>
 </header>
 <main>
+  <h2>Progress</h2>
+  <div class="progress">
+    <section><h3>FIAP · NFIAP</h3>
+      <div class="meter"><span class="meter-label">Acceptances</span><span class="meter-track"><span style="width:4%"></span></span><span class="meter-num">1 / 25</span></div><div class="meter"><span class="meter-label">Different photos</span><span class="meter-track"><span style="width:10%"></span></span><span class="meter-num">1 / 10</span></div><div class="meter"><span class="meter-label">Countries</span><span class="meter-track"><span style="width:20%"></span></span><span class="meter-num">1 / 5</span></div><div class="meter"><span class="meter-label">Photos accepted 2+ times</span><span class="meter-track"><span style="width:0%"></span></span><span class="meter-num">0 / 5</span></div>
+    </section>
+    <section><h3>PSA star paths · QPSA needs ★1 on three paths</h3><h4>PID Color · toward 1★</h4><div class="meter"><span class="meter-label">Acceptances</span><span class="meter-track"><span style="width:6%"></span></span><span class="meter-num">1 / 18</span></div><div class="meter"><span class="meter-label">Different photos</span><span class="meter-track"><span style="width:17%"></span></span><span class="meter-num">1 / 6</span></div><h4>PID Mono · toward 1★</h4><div class="meter"><span class="meter-label">Acceptances</span><span class="meter-track"><span style="width:0%"></span></span><span class="meter-num">0 / 18</span></div><div class="meter"><span class="meter-label">Different photos</span><span class="meter-track"><span style="width:0%"></span></span><span class="meter-num">0 / 6</span></div><h4>Nature · toward 1★</h4><div class="meter"><span class="meter-label">Acceptances</span><span class="meter-track"><span style="width:11%"></span></span><span class="meter-num">2 / 18</span></div><div class="meter"><span class="meter-label">Different photos</span><span class="meter-track"><span style="width:33%"></span></span><span class="meter-num">2 / 6</span></div><h4>Photo Travel · toward 1★</h4><div class="meter"><span class="meter-label">Acceptances</span><span class="meter-track"><span style="width:11%"></span></span><span class="meter-num">2 / 18</span></div><div class="meter"><span class="meter-label">Different photos</span><span class="meter-track"><span style="width:33%"></span></span><span class="meter-num">2 / 6</span></div><h4>Photojournalism · toward 1★</h4><div class="meter"><span class="meter-label">Acceptances</span><span class="meter-track"><span style="width:0%"></span></span><span class="meter-num">0 / 18</span></div><div class="meter"><span class="meter-label">Different photos</span><span class="meter-track"><span style="width:0%"></span></span><span class="meter-num">0 / 6</span></div></section>
+  </div>
+
   <h2>Outstanding contests (12)</h2>
   <table><thead><tr><th>Contest</th><th class="hide-sm">Counts for</th><th>Results</th><th class="num">Salons</th><th class="num">Photos</th><th class="hide-sm">Status</th></tr></thead><tbody>
   <tr><td><b>Expression</b><br><small style="color:var(--muted)">Expression 2026 (Kolkata, India)</small></td><td class="hide-sm">PSA+IIG</td><td>2026-12-07 <span class="soon">(in 5 days)</span></td><td class="num">1</td><td class="num">20</td>
