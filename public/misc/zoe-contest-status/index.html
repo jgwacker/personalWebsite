@@ -7,6 +7,11 @@
   header, main { max-width:1200px; margin:0 auto; padding:24px; }
   h1 { margin:0; font-size:30px; color:var(--rose); } .sub { color:var(--muted); margin:4px 0 0; }
   .totals { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 0; padding:0; list-style:none; }
+  .sums { display:grid; gap:10px; margin:18px 0 0; }
+  .sum { display:flex; flex-wrap:wrap; align-items:center; gap:8px; background:var(--paper); border:1px solid var(--hair); border-radius:10px; padding:10px 14px; }
+  .sum .term { padding:4px 10px; border-radius:8px; } .sum .term b { display:block; font-size:22px; }
+  .sum .term.total { font-weight:600; } .sum .term.pend { background:var(--pend); color:var(--pend-ink); } .sum .term.ok { background:var(--ok); color:var(--ok-ink); } .sum .term.no { background:var(--no); color:var(--no-ink); }
+  .sum .op { font-size:22px; opacity:.6; } .sum-note { flex-basis:100%; margin:4px 0 0; font-size:13px; opacity:.75; }
   .totals li { background:var(--paper); border:1px solid var(--hair); border-radius:10px; padding:10px 16px; } .totals b { display:block; font-size:24px; }
   h2 { font-size:20px; margin:30px 0 12px; color:var(--rose); }
   table { width:100%; border-collapse:collapse; background:var(--paper); border-radius:10px; overflow:hidden; font-size:15px; }
@@ -35,13 +40,11 @@
 <header>
   <h1>Zoe's contest entries</h1>
   <p class="sub">Updated 2026-12-02. Rerun <code>node tools/status-page.mjs</code> after logging results.</p>
+  <div class="sums">
+  <div class="sum"><span class="term total"><b>324</b>Entries</span><span class="op">=</span><span class="term pend"><b>200</b>pending</span><span class="op">+</span><span class="term ok"><b>6</b>accepted</span><span class="op">+</span><span class="term no"><b>118</b>not accepted</span><p class="sum-note">An entry is one photo in one section of one contest. It counts as accepted once any salon accepts it, and as not accepted only after every salon has said no.</p></div>
+  <div class="sum"><span class="term total"><b>792</b>Judgings</span><span class="op">=</span><span class="term pend"><b>604</b>still to judge</span><span class="op">+</span><span class="term ok"><b>6</b>accepted</span><span class="op">+</span><span class="term no"><b>182</b>not accepted</span><p class="sum-note">A circuit judges each entry once in each salon, so one entry in a 6-salon circuit is 6 judgings.</p></div>
+</div>
   <ul class="totals">
-    <li><b>324</b>entries</li>
-    <li><b>792</b>judging chances</li>
-    <li><b>604</b>still to judge</li>
-    <li><b>200</b>pending</li>
-    <li><b>6</b>accepted</li>
-    <li><b>118</b>not accepted</li>
     <li><b>34</b>photos</li>
     <li><b>37</b>contests</li>
   </ul>
