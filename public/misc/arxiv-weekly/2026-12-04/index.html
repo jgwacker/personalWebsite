@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>arXiv weekly</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap");
+  :root{
+    color-scheme:light dark;
+    --bg:#f4f5f1; --paper:#fbfbf8; --ink:#1b2130; --muted:#5b6474; --line:#d6d9d2;
+    --accent:#1e4e9c; --teal:#1e9c94; --sand:#c79a4a; --hi:#f3e8cf; --warn:#b4452c;
+    --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+    --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+    --bg:#141821; --paper:#1b2029; --ink:#e8e9e4; --muted:#9aa3b2; --line:#2c3340;
+    --accent:#7ea6e8; --teal:#4fc6bd; --sand:#d8b06a; --hi:#3f392a; --warn:#e48a72; color-scheme:dark}}
+  :root[data-theme="dark"]{
+    --bg:#141821; --paper:#1b2029; --ink:#e8e9e4; --muted:#9aa3b2; --line:#2c3340;
+    --accent:#7ea6e8; --teal:#4fc6bd; --sand:#d8b06a; --hi:#3f392a; --warn:#e48a72; color-scheme:dark}
+  *{box-sizing:border-box}
+  html{background:var(--bg)}
+  body{margin:0 auto;max-width:44rem;padding:0 16px;background:var(--bg);color:var(--ink);
+    font:1.0625rem/1.55 var(--body);overflow-wrap:break-word}
+  header{padding:2.5rem 0 1rem;border-bottom:1px solid var(--line)}
+  h1{font:700 2rem/1.1 var(--display);margin:0 0 .35rem;letter-spacing:-.01em}
+  h2{font:500 1.15rem/1.3 var(--display);margin:0}
+  a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+  .range,.note{color:var(--muted);margin:0}
+  .note{font-size:.95rem;margin-top:.35rem}
+  article{padding:1.4rem 0;border-bottom:1px solid var(--line)}
+  article h2{font:600 1.15rem/1.35 var(--body)}
+  article h2 a{color:var(--ink);text-decoration-color:var(--line)}
+  article h2 a:hover{color:var(--accent);text-decoration-color:currentColor}
+  .authors{margin:.35rem 0 0;font-size:.95rem}
+  .cats{margin:.15rem 0 0;font:.78rem/1.5 var(--mono);color:var(--muted)}
+  mark{background:var(--hi);color:inherit;padding:0 .15em;border-radius:2px}
+  .why{margin:.5rem 0 0;font-style:italic}
+  .assess{margin:.6rem 0 0;font-size:.9rem;line-height:1.5}
+  .assess .basis{color:var(--muted);font-size:.85rem}
+  details{margin-top:.5rem}
+  summary{cursor:pointer;color:var(--muted);font-size:.95rem}
+  details p{margin:.5rem 0 0;font-size:.95rem}
+  .quiet{padding:1.4rem 0;color:var(--muted);font-style:italic}
+  section{padding:1.4rem 0;border-bottom:1px solid var(--line)}
+  section>details{margin:0}
+  section>details>summary{font:500 1.15rem/1.3 var(--display);color:var(--ink)}
+  ul{list-style:none;padding:0;margin:.5rem 0 0}
+  .more li{padding:.7rem 0;border-top:1px solid var(--line)}
+  .more li:first-child{border-top:0}
+  .more .authors,.more .why{font-size:.9rem;margin-top:.15rem}
+  .archive li{padding:.2rem 0}
+  .archive .n{color:var(--muted)}
+  footer{padding:1.5rem 0 3rem;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+<h1>arXiv weekly</h1>
+<p class="range">Nov 21 to Dec 4, 2026 · 15 papers</p>
+</header>
+<main>
+<p class="note">Archived week. <a href="../">See the latest page.</a></p>
+<article>
+  <h2><a href="https://arxiv.org/abs/2611.41424">Cosmological Polytopes and the Emergence of Time(s)</a></h2>
+  <p class="authors"><mark>Arkani-Hamed, Nima</mark>, Figueiredo, Carolina, Glew, Ross, Vazão, Francisco</p>
+  <p class="cats">2611.41424 · hep-th · gr-qc</p>
+  <p class="why">Arkani-Hamed co-author; cosmological polytopes and the emergence of time.</p>
+  <p class="assess">The paper claims that the cosmological polytope&#x27;s canonical form, written as a Laplace transform over the dual cone, yields the usual bulk time-integral representation when the edge variables are integrated out. Integrating out the vertex variables instead gives the graph-associahedron representation. This is a neat, short unification of three existing pictures for toy conformally coupled scalars. But it is mostly a change of variables, and &quot;emergence of time&quot; is rhetorical: the time ordering comes from the Θ-function constraints that define the dual cone. The large-n chain asymptotics, kinematic flow, correlators and cosmohedron points are only sketched, and nothing here touches realistic cosmology or non-toy interactions.</p>
+  <details><summary>Abstract</summary><p>The late-time cosmological wavefunction is usually computed perturbatively via explicit time evolution, with the contribution from any graph given in terms of time integrals over the bulk vertex interactions. A radically different picture for the wavefunction of simple toy scalar models is given by the canonical form of a positive geometry - the &quot;cosmological polytope&quot;. But how can the conventional picture of time evolution be seen to emerge from the positive geometry? In this letter we show that &quot;time integrals&quot; arise in the most direct possible way, from the simplest representation of the canonical form as a dual volume. This is conveniently computed by the Laplace-transform over the dual cone of the cosmological polytope, expressing the wavefunction as an integral over both edge- and vertex-variables of the graph. Integrating over the edge variables precisely recovers the usual bulk time integral representation. Dually, integrating out the vertex variables gives rise to a new representation with a different notion of &quot;time&quot; associated with edges, connecting to the formulation of wavefunctions in terms of graph associahedra.</p></details>
+</article>
+<article>
+  <h2><a href="https://arxiv.org/abs/2611.35086">The low energy limit of black holes coupled to a conformal field theory</a></h2>
+  <p class="authors"><mark>Almheiri, Ahmed</mark>, Lao, Bingxin, <mark>Maldacena, Juan</mark></p>
+  <p class="cats">2611.35086 · hep-th</p>
+  <p class="why">Almheiri and Maldacena; near-extremal black holes coupled to a CFT, with an SM tabletop angle.</p>
+  <p class="assess">The paper conjectures that a near-extremal black hole coupled to a 2D CFT flows in the IR to a boundary CFT with Affleck-Ludwig boundary entropy S_0, and it checks this only in JT gravity plus a transparent-bath toy model at low orders in the topological expansion. The core mechanism is simple and plausible: at low energy the CFT-induced term (∝c) swamps the Schwarzian, so T = T̄ and the hole acts as an energy mirror. The Standard Model magnetic black hole application is the oversold part. It ignores the electroweak corona and magnetic-catalysis mass generation, so the &quot;tabletop quantum gravity&quot; claim rests on a 10 kg back-of-envelope estimate. The BCFT identification itself is a neat idea, but the evidence for it is thin.</p>
+  <details><summary>Abstract</summary><p>We consider the low energy limit of near extremal black holes interacting with a CFT. We conjecture that the low energy limit can be described in terms of a boundary CFT, or BCFT, whose Affleck-Ludwig boundary entropy is set by the black hole entropy $S_0$. We present some evidence for this picture by considering a toy model of JT gravity coupled to a CFT and performing several explicit computations at the lowest orders in the topological expansion. We also explain how this toy model applies to the description of near extremal magnetic black holes in the Standard Model, in a regime where they could lead to a tabletop test of quantum gravity.</p></details>
+</article>
+<article>
+  <h2><a href="https://arxiv.org/abs/2612.02582">Transient Cosmic Strings</a></h2>
+  <p class="authors">Gorghetto, Marco, Natale, Riccardo, <mark>Servant, Geraldine</mark></p>
+  <p class="cats">2612.02582 · hep-ph · astro-ph.CO · hep-th</p>
+  <p class="why">Servant on PQ field parametric resonance, transient strings, axion DM; squarely early-universe/DM</p>
+  <p class="assess">The paper claims that a Peccei–Quinn field starting far out at φ_i ≫ f_a fragments through parametric resonance. Its 3D lattice runs (φ_i/f_a up to ~500) show string loops forming in bursts each time the mean field crosses zero. The field then settles on one side of the vacuum manifold, so the network is biased and decays quickly, which undercuts the earlier non-thermal symmetry-restoration picture. The lattice evidence for that negative result looks solid, and the axion yield comes out at 0.6–0.7 of the naive estimate. But the yield was tested only up to φ_i/f_a ≈ 50, and the claim that strings die before nucleosynthesis rests on extrapolating power-law fits. The phenomenology (dark matter, domain walls, gravitational waves) is all deferred to companion papers, so this is a useful correction for preheating and axion specialists rather than a field-moving result.</p>
+  <details><summary>Abstract</summary><p>Long-lived cosmic strings from a global $U(1)$ symmetry, such as the Peccei--Quinn (PQ) symmetry, are expected if the symmetry breaks after inflation. We study instead a PQ field that starts with an almost homogeneous radial displacement much larger than its vacuum expectation value, as can result from inflationary fluctuations or from a coupling to the inflaton or to curvature. When the field oscillates in its quartic potential, parametric resonance amplifies its fluctuations until it is fully fragmented. Combining analytic estimates with 3D lattice simulations, we show that string loops are then produced in periodic bursts, each time the average field crosses the origin. Once the oscillations end, the field settles on one side of the vacuum manifold, so that the resulting transient string network is biased and decays shortly afterwards; only for a small set of initial displacements is the network weakly biased and long-lived. Our results therefore do not support the expectation that parametric resonance leads to symmetry restoration and to a long-lived string network. We also compute the spectrum and abundance of the axions produced. Observational implications for axion dark matter, domain walls and gravitational waves are discussed in companion papers.</p></details>
+</article>
+<article>
+  <h2><a href="https://arxiv.org/abs/2612.00662">Many backreacted bouncing geodesics in JT gravity</a></h2>
+  <p class="authors"><mark>Almheiri, Ahmed</mark>, Liu, Yuhang</p>
+  <p class="cats">2612.00662 · hep-th · gr-qc</p>
+  <p class="why">Almheiri on JT gravity bouncing geodesics; big-name formal hep-th</p>
+  <p class="assess">Almheiri and Liu continue the JT gravity disk two-point function to negative Euclidean time separation and find a series of non-perturbative terms. They match these terms to complexified multi-boundary black hole geometries connected through the inner horizon, with the matter geodesic approaching a null bouncing trajectory. The claim that backreaction smooths the bouncing singularity rests on finiteness of each term in the UV limit, but the paper leaves a remnant coincident-singularity divergence unresolved. It also finds only a natural boundary for the infinite sum, not a resolution. This is a technically careful extension of the known inner-horizon and bouncing-geodesic story in an exactly solvable toy model, and it won&#x27;t change how anyone thinks about real black hole interiors or Schwarzschild singularities.</p>
+  <details><summary>Abstract</summary><p>We study the analytic extension of the thermal two-point function in JT gravity at finite $G_N$ on the disk. We show that continuing Euclidean time separation to negative values generates a sequence of non-perturbative terms that can be matched onto solutions of JT gravity. These describe complexified black hole spacetimes with a number of asymptotic boundaries connected through the inner horizon region. The path of the matter particle introduced by the correlator enters this region and, in the UV limit, approaches a null bouncing geodesic. Up to a remnant divergence from the coincident singularity, all of the non-perturbative corrections are finite in this limit, showing that backreaction can smooth out the bouncing singularity. We find that the infinite sum generates a natural boundary that bounds the analytic extension of the correlator.</p></details>
+</article>
+<article>
+  <h2><a href="https://arxiv.org/abs/2612.00152">Bootstrapping the N-Point String Amplitude</a></h2>
+  <p class="authors">Remmen, Grant N., <mark>Strominger, Andrew</mark></p>
+  <p class="cats">2612.00152 · hep-th · hep-ph</p>
+  <p class="why">Strominger bootstrapping N-point open string amplitude; big-name formal hep-th</p>
+  <p class="assess">The paper claims that three assumptions uniquely fix the N-point open-string amplitude: gauge-invariance zeros, complete monotonicity in planar kinematics, and maximal exponential softness at four points. It does so by induction, with the recursion showing the Koba-Nielsen measure emerges from the u-equations. The all-multiplicity extension of the earlier four- and five-point bootstraps is real progress, and the induction looks clean. But the assumptions are tailored closely to the string&#x27;s known structure, and the zeros and monotonicity conditions are doing much of the work. I could only see the proof&#x27;s final step, not the four-point derivation, so I can&#x27;t judge how much is put in by hand. It also says nothing about closed strings or deformations.</p>
+  <details><summary>Abstract</summary><p>We find a small set of bootstrap assumptions that uniquely output the N-point tree-level scattering amplitudes of open string theory. The assumptions are a set of zeros of the amplitude connected to gauge invariance, a monotonicity condition in terms of the planar kinematics, and maximal exponential softness for four-point scattering consistent with EFT considerations as naturally expressed in the celestial basis. From these requirements, the full structure of the Koba-Nielsen integral defining the amplitude emerges at arbitrary multiplicity.</p></details>
+</article>
+<article>
+  <h2><a href="https://arxiv.org/abs/2611.35098">Chiral gauge theory on a computer</a></h2>
+  <p class="authors"><mark>Cohen, Timothy</mark>, Farnsworth, Kara, Houtz, Rachel, Ingoldby, James, <mark>Luty, Markus A.</mark></p>
+  <p class="cats">2611.35098 · hep-th · hep-lat</p>
+  <p class="why">Luty and Cohen chiral gauge theory Hamiltonian truncation; big-name model-building-adjacent</p>
+  <p class="assess">The paper gives a gauge-fixed Hamiltonian for anomaly-free U(1) chiral gauge theories on a circle and diagonalizes the Schwinger and 345 models by Hamiltonian truncation in the fermionic description. The spectra match bosonization. That is a sound check, but both models are exactly solvable, so it shows the formalism works and not that the method reaches anything new. The cleaner conceptual points are that θ̄ is a parameter of the theory and that anomalies appear as consistency conditions on large residual gauge transformations. &quot;Significant step&quot; for chiral gauge theories is oversold: nothing is shown for non-Abelian or 3+1 dimensional theories, where the authors admit extra nonlocal counterterms arise.</p>
+  <details><summary>Abstract</summary><p>We give a completely gauge-fixed Hamiltonian formulation of a general anomaly-free 1+1 dimensional $U(1)$ chiral gauge theory on $S^1 \times \mathbb{R}$ and use it to obtain numerical results for the spectrum of the Schwinger model and the &#x27;345 model&#x27; using Hamiltonian truncation. The Hamiltonian describes fermions interacting through a Coulomb term and coupled to a dynamical gauge zero mode. We give an explicit description of the physical states and formulas for the matrix elements of the Hamiltonian and other gauge invariant operators. The gauge anomalies of the theory appear as consistency conditions on the formulation, and the &#x27;t Hooft anomalies are reproduced. Our construction makes clear that $\barθ$ is a parameter of the quantum theory rather than a state-dependent quantity. The numerical results obtained in the fermionic description (obtained on a laptop) agree accurately with the bosonized solution, which we review.</p></details>
+</article>
+<article>
+  <h2><a href="https://arxiv.org/abs/2612.02571">Micro-Hz Gravitational wave Interferometric Sensor ($μ$GIS)</a></h2>
+  <p class="authors">Ebadi, Reza, <mark>Rajendran, Surjeet</mark></p>
+  <p class="cats">2612.02571 · gr-qc · astro-ph.CO · hep-ph · hep-th · quant-ph</p>
+  <p class="why">Rajendran proposes atom-optical interferometer for uHz gravitational waves</p>
+  <p class="assess">The paper proposes a satellite pair about 10^6 km apart, where an optical interferometer measures the distance between two test masses and a local cold-atom interferometer supplies each one&#x27;s inertial reference. Its one concrete result is a three-loop π/2–π–π–π–π/2 atom sequence that cancels the coupling of initial position and velocity jitter to the satellite&#x27;s gravity gradient. That cancellation is plain algebra, so the claim that it is &quot;mathematically guaranteed&quot; is unremarkable, and it fits in a roughly 10 m region. The intro and conclusion contain no sensitivity curve, no full noise budget and no comparison with μAres, so &quot;highly viable&quot; is asserted rather than shown. This is a modest incremental refinement of an earlier hybrid concept, of little interest to your dark-matter and collider interests.</p>
+  <details><summary>Abstract</summary><p>The $μ$Hz--mHz gravitational wave band represents a critical observational gap where the primary experimental hurdle is the extreme environmental isolation of test masses over long wave periods, rather than intrinsic sensor shot noise. In this paper, we propose a hybrid atom-optical interferometric satellite architecture to detect gravitational waves in this low-frequency regime. The mission concept utilizes an optical interferometer to measure the distance between two macroscopic test masses that are housed inside two satellites which are separated by a $\sim 10^6$ km baseline. The inertial reference for each test mass is provided by a local ultra-cold atom interferometer. A central metrological challenge in this setup is the background noise generated by the coupling of the satellite&#x27;s gravity gradient to the initial position and velocity jitter of the atom cloud. To mitigate this, we develop asymmetric multi-loop atom interferometer sequences---specifically a three-loop $π/2 - π- π- π- π/2$ sequence---that perfectly cancel this linear coupling while preserving the low-frequency gravitational wave signal. We demonstrate that these kinematic cancellations are mathematically guaranteed and physically realizable within the compact geometric constraints of a $\sim 10$-meter interferometer operation region, offering a highly viable, single-baseline pathway for space-based low-frequency gravitational wave astronomy using demonstrated and near-term atom-optic technology.</p></details>
+</article>
+<article>
+  <h2><a href="https://arxiv.org/abs/2611.38144">Gravitational-Wave Fingerprints of White Dwarfs Ignited by Primordial Black Holes</a></h2>
+  <p class="authors">Del Grosso, Loris, Kusenko, Alexander, Leung, Shing-Chi, <mark>Rajendran, Surjeet</mark></p>
+  <p class="cats">2611.38144 · gr-qc · astro-ph.CO · astro-ph.HE · hep-ph</p>
+  <p class="why">Rajendran: PBH-ignited white dwarfs, GW signatures, PBH dark matter</p>
+  <p class="assess">The paper claims that an asteroid-mass PBH igniting a white dwarf off-center produces a gravitational-wave memory about 18 times larger than a centrally ignited single-degenerate explosion (d_L Δh ≈ 22 cm). DECIGO could detect it to about 280 kpc, while the stochastic background is hopelessly small (Ω_GW ≲ 10⁻¹⁹). The evidence is one 2D axisymmetric simulation of a single 1.08 M☉ model with a hand-placed ignition point, so the &quot;factor 18&quot; and the &quot;all of the dark matter&quot; inference are far more fragile than they sound. It&#x27;s a niche, signature-pinning extension of the authors&#x27; earlier PBH-ignition work. The 3D asymmetry, the impact-parameter dependence, and a realistic event rate are all missing, and no one has built DECIGO.</p>
+  <details><summary>Abstract</summary><p>An asteroid-mass primordial black hole (PBH) transiting a white dwarf can ignite a thermonuclear runaway, leading to a Type Ia supernova. We show that gravitational waves (GWs) can distinguish this channel from the standard astrophysical ones: a double-degenerate merger is preceded by a milli- to decihertz inspiral, while a single-degenerate explosion, ignited near the center, leaves only a weak GW memory. Using hydrodynamical simulations, we find that a white dwarf ignited off-center by an asteroid-mass PBH produces a GW memory $\sim$ ten times larger than in the single-degenerate channel, detectable by DECIGO out to $\simeq 280$ kpc, which covers the Galactic halo and its satellite galaxies. Should such an event be observed, it would point to asteroid-mass PBHs as constituting all of the dark matter. By contrast, we find that the stochastic GW background is undetectable, even assuming that the entire cosmological population of Type Ia supernovae is PBH-triggered.</p></details>
+</article>
+<article>
+  <h2><a href="https://arxiv.org/abs/2611.35090">From CFT Data to Thermal Observables and Back Again in 3d Ising</a></h2>
+  <p class="authors"><mark>Fitzpatrick, A. Liam</mark>, Ring, Noah</p>
+  <p class="cats">2611.35090 · hep-th · cond-mat.stat-mech</p>
+  <p class="why">Fitzpatrick on thermal observables and CFT data in 3d Ising</p>
+  <p class="assess">This paper uses fuzzy-sphere numerics to get 319 primaries of the 3d Ising CFT (Δ&lt;15, J≤4), then checks ETH for the diagonal ε OPE coefficients. It finds thermal behavior from Δ≳9, and it extracts the free-energy coefficient f and thermal vev b_ε from Boltzmann sums, which agree with earlier estimates. The new spectrum and a closed-form primary-state density are the useful parts. Agreement with known f and b_ε is a consistency check rather than a precision determination, and the paper gives no error control or sharp test of ETH corrections. It&#x27;s a solid but incremental CFT-bootstrap and thermal paper, far from Jay&#x27;s usual topics.</p>
+  <details><summary>Abstract</summary><p>We investigate the relationship between thermal observables and new results for Conformal Field Theory (CFT) data in the 3d Ising CFT. On one hand, we explore the Eigenstate Thermalization Hypothesis (ETH) with subleading corrections and its relation to the low-dimension diagonal OPE coefficients of $ε$, and compare to data for primaries with $Δ&lt; 15$ and $J\leq 4$. We also compare the actual counts of primary states with various spins to predictions from a high-temperature analysis. On the other hand, we explicitly perform Boltzmann sums over CFT data to construct thermal CFT observables on $S^2$, in particular the partition function and the thermal one-point function of $ε$ on the sphere. By taking the high-temperature limit, we extract predictions for the thermal CFT parameters $f$ and $b_ε$.</p></details>
+</article>
+<article>
+  <h2><a href="https://arxiv.org/abs/2611.39186">Entanglement Across A Conformal Interface Is Bounded Below By Energy Transmission</a></h2>
+  <p class="authors">Gramaglia, Elisa, <mark>Karch, Andreas</mark>, <mark>Ooguri, Hirosi</mark>, Wang, Mianqi</p>
+  <p class="cats">2611.39186 · hep-th</p>
+  <p class="why">Karch and Ooguri; entanglement and energy transmission across conformal interfaces.</p>
+  <p class="assess">The paper proves the conjectured bound c_LR ≤ c_eff ≤ min(c_L, c_R) for 2D conformal interfaces. It relates c_LR to the second derivative of the entanglement entropy at the symmetric interval, then uses strong subadditivity to show the entropy is convex in the log cross-ratio. The argument looks clean and credible, and it settles a conjecture from the authors&#x27; earlier paper, though it relies on an extra regulator-removal assumption that is only motivated by vacuum dominance. It is a neat, narrow result in 2D CFT interfaces, far from Jay&#x27;s core interests, and it doesn&#x27;t say when the bound saturates.</p>
+  <details><summary>Abstract</summary><p>We prove the inequality $c_{LR}\leq c_{\mathrm{eff}}$ for generic conformal interfaces in any compact unitary conformal field theory in two dimensions. It relates the energy transmission coefficient $c_{LR}$ and the effective central charge $c_{\mathrm{eff}}$, which measures the entanglement across an interface. With a known upper bound for $c_{\mathrm{eff}}$, it gives $c_{LR}\leq c_{\mathrm{eff}}\leq\min(c_L,c_R)$, where $c_L$ and $c_R$ are the central charges on either side. The key step is relating $c_{LR}$ to the mixed second derivative of the entanglement entropy with respect to the endpoints of intervals symmetric about the interface, and applying strong subadditivity.</p></details>
+</article>
+<article>
+  <h2><a href="https://arxiv.org/abs/2612.04224">More on the handle-disk wormhole</a></h2>
+  <p class="authors"><mark>Stanford, Douglas</mark>, Yang, Zhenbin</p>
+  <p class="cats">2612.04224 · hep-th</p>
+  <p class="why">Stanford; handle-disk wormhole and firewall tunneling in JT gravity.</p>
+  <p class="assess">This paper recasts Saad&#x27;s JT-gravity handle-disk contribution to late-time correlators as a classical double-cone gluing of conical defects. That lets the ramp be derived beyond JT and lets matter loops be read as ETH corrections. The more interesting part is the firewall section. It argues that the Penington-Witten min-cut slice doesn&#x27;t tunnel to a firewall at leading handle-disk order, so the earlier tunneling claim depends on how the infaller is defined. The paper is mostly conceptual, with no controlled computation behind the firewall conclusions, and it ends by saying the infaller problem &quot;remains open&quot;. The generalization beyond JT is a modest advance, and the firewall result is a caveat on earlier work, not a resolution.</p>
+  <details><summary>Abstract</summary><p>The handle-disk is a 2d topology of genus one with a single $S^1$ boundary. It has had two applications in quantum black hole physics. First, Saad showed that it gives a non-decaying contribution to late time thermal correlation functions in JT gravity. Second, it was proposed to mediate a process in which a smooth horizon can tunnel to a firewall. In this paper we comment on both applications. We explain the classical solution underlying Saad&#x27;s computation, which makes it possible to generalize beyond JT and to explore corrections due to matter fluctuations. We interpret these as corrections to the eigenstate thermalization hypothesis. We discuss subtleties with the firewall tunneling interpretation. In particular, we show that the spatial slice picked out by the Penington-Witten min-cut prescription does not tunnel to a firewall. We make some further comments on min-cut and on the challenge of defining the infalling observer.</p></details>
+</article>
+<article>
+  <h2><a href="https://arxiv.org/abs/2612.04526">Orbifolds and Non-perturbative Symmetry Points</a></h2>
+  <p class="authors">Castellano, Alberto, Chen, Shi, <mark>Vafa, Cumrun</mark></p>
+  <p class="cats">2612.04526 · hep-th</p>
+  <p class="why">Vafa; orbifolds and non-perturbative symmetry points, string model-building flavor.</p>
+  <p class="assess">The paper argues that when you orbifold a string or M-theory compactification, a subgroup of the parent&#x27;s duality group survives. It then uses this to predict new isolated symmetry points, and thus critical points of the quantum-corrected potential, with 32 down to 0 supercharges, including Riemann-flat M-theory compactifications. The group-theory argument is neat and checked against known examples, but it is a symmetry-based prediction. The paper never computes a potential or shows a vacuum, so it does not show that any of these points is a stable dS vacuum. For Jay&#x27;s dS and moduli-stabilization interests it is a modest extension of earlier work, and whether the symmetry is Higgsed in non-freely-acting orbifolds is left open.</p>
+  <details><summary>Abstract</summary><p>We identify discrete gauge symmetries inherited by orbifold theories. Applying this to duality symmetries leads to a prediction for an inherited subgroup of the duality group of the quotient theory. This results in novel non-perturbative predictions for symmetry points of the moduli space and, in cases where a potential is generated, an identification of a subset of the critical points of the quantum-corrected potential. We test this idea against known examples and predict new critical points in string and M-theory constructions, including four-dimensional $\mathcal{N}=1$ supersymmetric theories and non-supersymmetric compactifications on Riemann-flat manifolds in diverse dimensions.</p></details>
+</article>
+<article>
+  <h2><a href="https://arxiv.org/abs/2612.04184">A Single-Term Recursion for MHV Gravity Amplitudes</a></h2>
+  <p class="authors"><mark>Cachazo, Freddy</mark>, Day, Hannah</p>
+  <p class="cats">2612.04184 · hep-th</p>
+  <p class="why">Cachazo; single-term recursion for MHV gravity amplitudes.</p>
+  <p class="assess">The paper gives a single-term recursion for tree-level MHV graviton amplitudes: an antiholomorphic BCFW-like shift makes the deformation a row operation on Hodges&#x27; matrix, so one step is Gaussian elimination. The shift is chosen by hand to make this work, and the result is a repackaging of Hodges&#x27; determinant rather than new physics. The family of differential operators annihilating MHV amplitudes is the more novel piece, though the abstract doesn&#x27;t say what it is good for. The non-MHV extension, the on-shell diagram vertex and the Einstein–Yang–Mills case are left open or only sketched, so this is a formal curiosity for amplitudes specialists, not for you.</p>
+  <details><summary>Abstract</summary><p>We present a single-term recursion relation for tree-level MHV graviton amplitudes. It is obtained from a BCFW-like deformation, analogous to the one that constructs MHV Yang--Mills amplitudes from inverse-soft factors, in which the antiholomorphic spinors of all remaining particles are shifted along a direction that tames the large $z$ behavior. The direction is chosen so that the deformation acts on Hodges&#x27; matrix as a row operation, and the recursion is one step of Gaussian elimination. Comparing the exponentiated soft operator associated with this recursion with the one associated with Hodges&#x27; earlier recursion, we find an infinite family of differential operators, the central moments of the soft shift operators, that annihilate MHV amplitudes. We also apply the construction to single-trace Einstein--Yang--Mills amplitudes.</p></details>
+</article>
+<article>
+  <h2><a href="https://arxiv.org/abs/2612.02578">Unveiling the Dark Ages: A New Pathway Using Tomographical 21cm-CMB Cross-correlations</a></h2>
+  <p class="authors">Hibbard, Joshua J., <mark>Silk, Joseph</mark></p>
+  <p class="cats">2612.02578 · astro-ph.CO</p>
+  <p class="why">Silk; Dark Ages 21cm-CMB cross-correlation, early-universe cosmology.</p>
+  <p class="assess">The paper claims that cross-correlating foreground-contaminated Dark Ages 21cm maps (z~40–200) with the CMB cancels the foreground mean, leaves a variance term that averages down with mode count, and cuts the cross-correlation variance by orders of magnitude. The evidence is a 21cmFAST simulation against a mock Planck CMB map. That checks the estimator&#x27;s statistics but not realistic foreground complexity, instrument chromaticity, or noise. The idea is sensible: foregrounds are independent of the CMB, so they drop out of the expectation value. It is also fairly obvious, and the &quot;several orders of magnitude&quot; gain is a mode-counting statement, not a demonstrated detection forecast. The f_NL ≲ 0.01 claim is asserted in the conclusion and not derived, and the case rests on lunar far-side arrays that don&#x27;t yet exist.</p>
+  <details><summary>Abstract</summary><p>The cosmic Dark Ages are comovingly adjacent to the last-scattering surface, and this proximity, in conjunction with the spectral redness of the primordial potential, makes the CMB and the Dark Ages measurably correlated on the largest scales. We present simulated all-sky 21 cm maps of the associated density fluctuations in the Dark Ages at $z &lt; 200$ and provide tomographical deconstructions of (foreground-contaminated) 21cm fluctuation maps that we correlate with mock CMB maps of primordial temperature fluctuations. We find that utilizing all tomographic information of a Dark Ages survey allows us to improve the variance of the 21 cm--CMB cross-correlation by several orders of magnitude over the case of 21 cm auto-correlations with foregrounds. Inclusion of cross-correlations suppresses the foreground mean and transforms the contaminating foreground into a variance term that averages down with mode count. Our results pioneer a pathway towards ultrahigh precision cosmology of the Dark Ages via low-frequency lunar far-side radio arrays.</p></details>
+</article>
+<article>
+  <h2><a href="https://arxiv.org/abs/2612.00271">The single-trace BPS cohomology in 4d and 3d</a></h2>
+  <p class="authors">Behan, Connor, <mark>Gaiotto, Davide</mark></p>
+  <p class="cats">2612.00271 · hep-th · math-ph · math.MP</p>
+  <p class="why">Gaiotto on twisted holography and BPS cohomology; big-name formal hep-th</p>
+  <p class="assess">The paper computes tree-level single-trace BPS cohomology for D-brane quiver theories (N=4, the Z2 orbifold, Leigh-Strassler, conifold, ABJM), organizing the calculation with B-model twisted holography. The results match known supergravity spectra, and ABJM matches the graviton partition function exactly. That is a solid consistency check, but it mostly refines known index and KK-spectrum matches, and it is a technical advance rather than new physics. The suggestion that single-trace classes are protected against planar corrections rests on two examples. The paper gives no mechanism or proof, and it leaves the 3d sugra comparison and the planar-correction analysis for future work.</p>
+  <details><summary>Abstract</summary><p>We apply ideas from twisted holography to organize and simplify the calculation of spaces of BPS states in several 4d ${\cal N}=1$ and 3d ${\cal N}=2$ gauge theories. At large $N$ and tree level, single-trace BPS operators match B-model closed strings, and superpotential and Chern-Simons couplings match deformations of the B-model background. Our results agree with the supergravity BPS spectra of the Leigh-Strassler, conifold and ABJM theories.</p></details>
+</article>
+<section class="more">
+<details>
+<summary>Also this week (32)</summary>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.00145">A deep learning measurement of self-interacting dark matter in the massive galaxy cluster A2744</a><p class="authors">Harvey, David, Nejjar, Ismail, Tregidga, Ethan, Vecchi, Felix, Schaller, Matthieu, <mark>Schaye, Joop</mark>, Fink, Olga</p><p class="why">Deep-learning SIDM constraint from cluster A2744, about 1.7σ preference over CDM.</p></li>
+<li><a href="https://arxiv.org/abs/2611.38373">Energy injection versus scaling symmetry as solutions to the Hubble tension after ACT DR6 and DESI DR2</a><p class="authors">Cooray, Asantha, <mark>Melchiorri, Alessandro</mark></p><p class="why">Hubble tension fits with a mirror dark sector and early dark energy.</p></li>
+<li><a href="https://arxiv.org/abs/2611.35263">Axion Minihalo Disruption in the Milky Way: Effects of Disk and Bulge Gravity</a><p class="authors">Gordon, Chris, <mark>Kamionkowski, Marc</mark></p><p class="why">Kamionkowski on axion minihalo disruption; axion DM</p></li>
+<li><a href="https://arxiv.org/abs/2611.35100">Blue-tilted primordial gravitational waves: model landscape and CMB forecasts</a><p class="authors">Di Nella, Francesca, <mark>Melchiorri, Alessandro</mark></p><p class="why">Blue-tilted primordial gravitational waves and inflation models, with CMB forecasts.</p></li>
+<li><a href="https://arxiv.org/abs/2611.35108">Revisiting String Theory on $AdS_3\times S^3\times K3$</a><p class="authors"><mark>Sen, Ashoke</mark></p><p class="why">Sen; string theory on AdS3×S3×K3 partition function ambiguity.</p></li>
+<li><a href="https://arxiv.org/abs/2611.38131">Gotta Catch &#x27;Em All: Uncovered LHC signatures</a><p class="authors">Niedziela, Jeremi</p><p class="why">Census of uncovered LHC signatures; search strategy</p></li>
+<li><a href="https://arxiv.org/abs/2611.38143">Higher logarithmic accuracy with disordered parton showers</a><p class="authors">van Beekveld, Melissa, Ferrario Ravasio, Silvia, Hamilton, Keith, Karlberg, Alexander, <mark>Salam, Gavin P.</mark>, Scyboz, Ludovic, <mark>Soyez, Gregory</mark></p><p class="why">Salam and Soyez parton shower NNLL accuracy; collider technical</p></li>
+<li><a href="https://arxiv.org/abs/2612.06117">Construction and integration of two-loop local subtraction counterterms for $q\bar{q}\to γ^*γ^*$</a><p class="authors"><mark>Campbell, John M.</mark>, <mark>Ellis, R. Keith</mark>, Haindl, Rayan</p><p class="why">Campbell and Ellis; two-loop subtraction technical work, off-topic.</p></li>
+<li><a href="https://arxiv.org/abs/2612.05376">Heavy charm quark production in deep-inelastic scattering of atmospheric neutrinos</a><p class="authors"><mark>Krauss, Frank</mark>, Reichelt, Daniel</p><p class="why">Krauss event generation for atmospheric neutrino charm; off-topic</p></li>
+<li><a href="https://arxiv.org/abs/2612.05800">Hot-dust obscuration after all: MIRI reveals the nature of the Little Red Dot A2744-20698 at Cosmic Noon</a><p class="authors">Catone, Michele, Rinaldi, Pierluigi, Iani, Edoardo, Maiolino, Roberto, <mark>Madau, Piero</mark>, Carniani, Stefano, Rodighiero, Giulia, Almeida, Cristina Ramos, et al. (34 authors)</p><p class="why">Madau; Little Red Dot hot-dust result, astrophysics.</p></li>
+<li><a href="https://arxiv.org/abs/2612.05251">Evolution and Equilibration of Heavy Quarks in QGP Beyond the Non-Relativistic Limit</a><p class="authors"><mark>Rajagopal, Krishna</mark>, Scheihing-Hitschfeld, Bruno, Wiedemann, Urs Achim</p><p class="why">Rajagopal; heavy-quark equilibration in N=4 SYM, proceedings.</p></li>
+<li><a href="https://arxiv.org/abs/2612.04515">Machine learning for polarisation tagging of hadronic boosted bosons: a community roadmap</a><p class="authors">Allene, Tom, Bachmann, Erik, Baioletti, Marco, Bal, Aritra, Makou, Maryam Bayat, Bhattacharya, Saptaparna, Binder, Michael, Buhring, Maren, <mark>Re, Emanuele</mark>, et al. (35 authors)</p><p class="why">Roadmap on hadronic boosted boson polarisation tagging; review</p></li>
+<li><a href="https://arxiv.org/abs/2612.03836">Multichannel ringdown spectroscopy with greybody factors</a><p class="authors">Rosato, Romeo Felice, <mark>Pani, Paolo</mark></p><p class="why">Pani ringdown spectroscopy; off-topic gravitational waves</p></li>
+<li><a href="https://arxiv.org/abs/2612.02660">Finite-temperature effects on the mass, radius, and love of neutron stars</a><p class="authors">Burbridge, Brook, Legred, Isaac, Conde-Ocazionez, Carlos, Noronha-Hostler, Jacquelyn, <mark>Yunes, Nicolás</mark></p><p class="why">Yunes; finite-temperature neutron star structure, off-topic.</p></li>
+<li><a href="https://arxiv.org/abs/2611.41301">Atomic clocks, free-fall tests, and the relativistic galaxy dipole as probes of quintessence coupled to photons and dark matter</a><p class="authors"><mark>Melchiorri, Alessandro</mark></p><p class="why">Melchiorri on quintessence coupled to photons and DM; off-core</p></li>
+<li><a href="https://arxiv.org/abs/2611.41668">Automatic amplitude generation with DiaGen</a><p class="authors"><mark>Czakon, Michał</mark>, Niggetiedt, Marco, Usovitsch, Johann</p><p class="why">Czakon DiaGen amplitude generation tool</p></li>
+<li><a href="https://arxiv.org/abs/2612.00345">Two-loop space-like splitting amplitudes from SCET</a><p class="authors">Becher, Thomas, Hager, Patrick, <mark>Neubert, Matthias</mark>, Schwienbacher, Dominik</p><p class="why">Neubert two-loop splitting amplitudes in SCET</p></li>
+<li><a href="https://arxiv.org/abs/2611.41832">Phantom crossing and cosmological constraints in a Hu-Sawicki-inspired f(Q) model</a><p class="authors">Tuccio, Giovanni, Montani, Giovanni, <mark>Melchiorri, Alessandro</mark></p><p class="why">f(Q) gravity dark energy fit, modified-gravity phenomenology.</p></li>
+<li><a href="https://arxiv.org/abs/2611.40495">Implications of the X-ray radiation from the hydrogen-poor SLSN 2018bsz in the context of shock-driven emission</a><p class="authors">Pedrami, Sarah, Margutti, Raffaella, Wiston, Eli, Drout, Maria R., Matthews, Daisy, Chomiuk, Laura, Chornock, Ryan, Jacobson-Galán, Wynn V., <mark>Metzger, Brian D.</mark>, et al. (14 authors)</p><p class="why">Metzger; X-rays from a superluminous supernova, off-topic.</p></li>
+<li><a href="https://arxiv.org/abs/2611.39615">Pushing Feynman integrals to higher loops via direct parametric integration</a><p class="authors">Cesinger, Lucas, Kardos, Adam, Klann, Marco, <mark>Moch, Sven-Olaf</mark>, Schnetz, Oliver</p><p class="why">Moch Feynman integral computation; formal but technical</p></li>
+<li><a href="https://arxiv.org/abs/2611.39300">Charged Soliton/Black Hole Phase Transitions in Higher-Order Lovelock Gravities</a><p class="authors">Sajadi, Seyed Naseh, <mark>Mann, Robert B.</mark>, Boonserm, Petarpa</p><p class="why">Mann; Lovelock black hole and soliton phase transitions, niche.</p></li>
+<li><a href="https://arxiv.org/abs/2611.38173">Spectral-Distortion Anisotropies: Gauge-Covariant Formulation and Physical Interpretation</a><p class="authors"><mark>Hu, Wayne</mark>, Chluba, Jens, Zegeye, David</p><p class="why">Hu CMB spectral distortions with decaying DM; technical cosmology</p></li>
+<li><a href="https://arxiv.org/abs/2611.37790">Excess Broadband Lyman-Series Opacity in Deep JWST/NIRCam Imaging: Constraints on Galaxy-associated HI Absorption</a><p class="authors">Zhu, Yongda, Egami, Eiichi, Rieke, Marcia J., Keating, Laura C., Cain, Christopher, Fan, Xiaohui, Becker, George D., Bunker, Andrew J., <mark>Eisenstein, Daniel J.</mark>, et al. (29 authors)</p><p class="why">Eisenstein JWST Lyman-series opacity; off-topic</p></li>
+<li><a href="https://arxiv.org/abs/2611.37852">From A to B: Amplitudes for Bound Observables</a><p class="authors">Khalaf, Majed, <mark>Kosower, David A.</mark>, O&#x27;Connell, Donal, Telem, Ofri, Yan, Shen</p><p class="why">Kosower; classical bound-state amplitudes, off Jay&#x27;s core interests.</p></li>
+<li><a href="https://arxiv.org/abs/2611.37542">Reflection Matrices by Contraction and Reduction</a><p class="authors"><mark>Beisert, Niklas</mark>, Lučić, Danilo</p><p class="why">Beisert; integrable reflection matrices, far from Jay&#x27;s interests.</p></li>
+<li><a href="https://arxiv.org/abs/2611.38158">Models of the declining ionizing emissivity near the end of reionization</a><p class="authors">D&#x27;Aloisio, Anson, Camalon, Nayan A., Yung, L.Y. Aaron, <mark>Somerville, Rachel S.</mark>, Cain, Christopher, Gangolli, Nakul</p><p class="why">Somerville; reionization emissivity models, astrophysics.</p></li>
+<li><a href="https://arxiv.org/abs/2611.38191">Charmed Baryon Flow in the Hybrid Model</a><p class="authors">Beraudo, Andrea, Du Plessis, Jean F., Pablos, Daniel, <mark>Rajagopal, Krishna</mark></p><p class="why">Rajagopal; charmed baryon flow in the Hybrid Model, off-topic.</p></li>
+<li><a href="https://arxiv.org/abs/2611.38140">The Cosmic Himalayas Extended Field (CHEF). I. A Multiwavelength Master Catalog Centered on an Extreme Quasar Concentration and Its Extended Environment</a><p class="authors">Liang, Yongming, Ouchi, Masami, Cantalupo, Sebastiano, Fan, Xiaohui, Cai, Zheng, Li, Mingyu, Kashikawa, Nobunari, Tanaka, Masayuki, <mark>Steidel, Charles</mark>, et al. (46 authors)</p><p class="why">Steidel; quasar overdensity catalog, off-topic.</p></li>
+<li><a href="https://arxiv.org/abs/2611.38161">The Cosmic Himalayas Extended Field (CHEF). II. H$α$ Kinematics of the Densest Quasar Overdensity at $z=2.2$: Two Cold Velocity Groups Separated by 2000 km s$^{-1}$</a><p class="authors">Liang, Yongming, Ouchi, Masami, Cantalupo, Sebastiano, Reddy, Naveen, <mark>Steidel, Charles</mark>, Nagamine, Kentaro, Kuwayama, Yuto, Yajima, Hidenobu, et al. (21 authors)</p><p class="why">Steidel; Hα kinematics of a quasar overdensity, off-topic.</p></li>
+<li><a href="https://arxiv.org/abs/2611.36703">The shapes and dynamical states of dark matter halos across the full mass spectrum in $Λ$CDM</a><p class="authors">Yang, Hang, Gao, Liang, Guo, Qi, Li, Ming, Liu, Yizhou, Wang, Jie, Wang, Qiao, <mark>White, Simon D.M.</mark></p><p class="why">White on DM halo shapes down to WIMP free-streaming scale</p></li>
+<li><a href="https://arxiv.org/abs/2611.36574">Unraveling Jet-Medium Interactions with Energy Correlators in Relativistic Oxygen Collisions</a><p class="authors">Kudinoor, Arjun Srinivasan, Lin, Arthur Yi-Ting, Pablos, Daniel, <mark>Rajagopal, Krishna</mark></p><p class="why">Rajagopal; jet energy correlators in OO collisions, proceedings, off-topic.</p></li>
+<li><a href="https://arxiv.org/abs/2611.36569">A Breath of Fresh Air for Molière: Elastic Scatterings in OO Collisions</a><p class="authors">Kudinoor, Arjun Srinivasan, Lin, Arthur Yi-Ting, Pablos, Daniel, <mark>Rajagopal, Krishna</mark></p><p class="why">Rajagopal; Molière scattering in OO collisions, proceedings, off-topic.</p></li>
+</ul>
+</details>
+</section>
+<section class="archive">
+<h2>Earlier weeks</h2>
+<ul>
+<li><a href="../2026-11-27/">Week ending Nov 27, 2026</a> <span class="n">· 15 papers</span></li>
+<li><a href="../2026-11-20/">Week ending Nov 20, 2026</a> <span class="n">· 6 papers</span></li>
+<li><a href="../2026-11-13/">Week ending Nov 13, 2026</a> <span class="n">· 15 papers</span></li>
+</ul>
+</section>
+</main>
+<footer>hep-ph, hep-th, astro-ph and hep-ex from INSPIRE, ranked by Claude.<br><span class="gen">Generated 2026-12-06</span></footer>
+</body>
+</html>
