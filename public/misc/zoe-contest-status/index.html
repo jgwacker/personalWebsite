@@ -2,7 +2,7 @@
 <title>Entry Status</title>
 <style>
   :root { --cream:#FBF3EA; --paper:#FFFBF6; --blush:#F8EBE7; --ink:#2A1E1E; --muted:#6F675F; --hair:rgba(42,30,30,.14);
-    --rose:#87314D; --pend:#F3E3C7; --pend-ink:#7A5410; --ok:#DDEFD9; --ok-ink:#25602C; --no:#ECE6E3; --no-ink:#6F675F; --gold:#8E6210; --gold-bg:#8A5E0C; }
+    --rose:#87314D; --pend:#F3E3C7; --pend-ink:#7A5410; --ok:#DDEFD9; --ok-ink:#25602C; --no:#ECE6E3; --no-ink:#6F675F; --gold:#8E6210; }
   * { box-sizing: border-box; } body { margin:0; background:var(--cream); color:var(--ink); font:16px/1.5 -apple-system, system-ui, sans-serif; }
   header, main { max-width:1200px; margin:0 auto; padding:24px; }
   h1 { margin:0; font-size:30px; color:var(--rose); } .sub { color:var(--muted); margin:4px 0 0; }
@@ -30,15 +30,6 @@
   .chip.pending { background:var(--pend); color:var(--pend-ink); } .chip.accepted { background:var(--ok); color:var(--ok-ink); } .chip.rejected { background:var(--no); color:var(--no-ink); text-decoration:line-through; }
   .key { display:flex; gap:8px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin:0 0 12px; }
   .hide { display:none !important; }
-  .chip.award { background:var(--gold-bg); color:#fff; box-shadow:0 0 0 2px var(--gold-bg); } .chip.award i { color:#fff; }
-  .awards { margin:18px 0 0; background:linear-gradient(135deg,#FFF4D6,#FBE3A8); border:2px solid var(--gold-bg); border-radius:12px; padding:14px 18px; }
-  .awards h2 { margin:0 0 10px; font-size:13px; text-transform:uppercase; letter-spacing:.12em; color:var(--gold); }
-  .awards ul { list-style:none; margin:0; padding:0; display:grid; gap:12px; } .awards li { display:flex; gap:14px; align-items:center; }
-  .awards img { width:132px; height:88px; object-fit:cover; border-radius:8px; flex:none; }
-  .awards b { display:block; font-size:24px; line-height:1.15; color:#6B4706; } .awards span { display:block; font-size:18px; font-weight:600; } .awards small { color:var(--muted); }
-  .won { display:inline-block; margin-top:4px; padding:2px 8px; border-radius:6px; background:var(--gold-bg); color:#fff; font-size:13px; font-weight:700; }
-  .card { position:relative; } .card.has-award { outline:3px solid var(--gold-bg); }
-  .ribbon { position:absolute; top:10px; left:0; margin:0; padding:5px 12px 5px 10px; background:var(--gold-bg); color:#fff; font-size:14px; font-weight:700; border-radius:0 8px 8px 0; box-shadow:0 2px 6px rgba(0,0,0,.25); }
   .progress { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px; } .progress section { background:var(--paper); border:1px solid var(--hair); border-radius:12px; padding:14px 16px; }
   .progress h3 { margin:0 0 10px; font-size:16px; } .progress h4 { margin:12px 0 6px; font-size:14px; color:var(--muted); font-weight:600; }
   .meter { display:grid; grid-template-columns:150px 1fr 64px; align-items:center; gap:10px; font-size:14px; margin:5px 0; } .meter-num { text-align:right; font-variant-numeric:tabular-nums; }
@@ -49,9 +40,6 @@
 <header>
   <h1>Zoe's contest entries</h1>
   <p class="sub">Updated 2026-12-11. Rerun <code>node tools/status-page.mjs</code> after logging results.</p>
-  <section class="awards" aria-label="Awards"><h2>Awards</h2><ul>
-  <li><img src="thumbs/portfolio-98.jpg" alt=""><div><b>★ Honorable Mention</b><span>Mysterious Spirits</span><small>Sphere Circuit 2026 (4 salons, India) · Photojournalism General (PJD)</small></div></li>
-  </ul></section>
   <div class="sums">
   <div class="sum"><span class="term total"><b>323</b>Entries</span><span class="op">=</span><span class="term pend"><b>160</b>pending</span><span class="op">+</span><span class="term ok"><b>7</b>accepted</span><span class="op">+</span><span class="term no"><b>156</b>not accepted</span><p class="sum-note">An entry is one photo in one section of one contest. It counts as accepted once any salon accepts it, and as not accepted only after every salon has said no.</p></div>
   <div class="sum"><span class="term total"><b>788</b>Judgings</span><span class="op">=</span><span class="term pend"><b>504</b>still to judge</span><span class="op">+</span><span class="term ok"><b>7</b>accepted</span><span class="op">+</span><span class="term no"><b>277</b>not accepted</span><p class="sum-note">A circuit judges each entry once in each salon, so one entry in a 6-salon circuit is 6 judgings.</p></div>
@@ -86,7 +74,7 @@
   </tbody></table>
   <details class="group"><summary><h2>Positive contests (4)</h2></summary><table><thead><tr><th>Contest</th><th class="hide-sm">Counts for</th><th>Results</th><th class="num">Salons</th><th class="num">Photos</th><th class="hide-sm">Status</th></tr></thead><tbody>
   <tr><td><b>Pétange</b><br><small style="color:var(--muted)">39th International Youth Photo Contest 2026 (Photo-Club Pétange)</small></td><td class="hide-sm">FIAP+FLPA</td><td>Final</td><td class="num">1</td><td class="num">4</td>
-      <td class="hide-sm"><div class="bar" title="1 accepted, 3 not accepted, 0 pending"><span style="width:25%;background:#7FBF86"></span><span style="width:75%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Sphere Circuit</b><br><small style="color:var(--muted)">Sphere Circuit 2026 (4 salons, India)</small><br><span class="won">★ Honorable Mention · Mysterious Spirits</span></td><td class="hide-sm">PSA+IIG</td><td>Final <small style="color:var(--muted)">(2026-12-11)</small></td><td class="num">4</td><td class="num">19</td>
+      <td class="hide-sm"><div class="bar" title="1 accepted, 3 not accepted, 0 pending"><span style="width:25%;background:#7FBF86"></span><span style="width:75%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Sphere Circuit</b><br><small style="color:var(--muted)">Sphere Circuit 2026 (4 salons, India)</small></td><td class="hide-sm">PSA+IIG</td><td>Final <small style="color:var(--muted)">(2026-12-11)</small></td><td class="num">4</td><td class="num">19</td>
       <td class="hide-sm"><div class="bar" title="1 accepted, 18 not accepted, 0 pending"><span style="width:5.263157894736842%;background:#7FBF86"></span><span style="width:94.73684210526315%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Crisscross Circuit</b><br><small style="color:var(--muted)">Crisscross Circuit 2026 (5 salons, India)</small></td><td class="hide-sm">PSA</td><td>Final <small style="color:var(--muted)">(2026-11-29)</small></td><td class="num">5</td><td class="num">16</td>
       <td class="hide-sm"><div class="bar" title="2 accepted, 14 not accepted, 0 pending"><span style="width:12.5%;background:#7FBF86"></span><span style="width:87.5%;background:#C9BFBB"></span></div></td></tr><tr><td><b>Campina</b><br><small style="color:var(--muted)">Campina International Exhibition of Photography 2026 (Romania)</small></td><td class="hide-sm">PSA+GPU+IIG</td><td>Final <small style="color:var(--muted)">(2026-11-28)</small></td><td class="num">1</td><td class="num">20</td>
       <td class="hide-sm"><div class="bar" title="3 accepted, 17 not accepted, 0 pending"><span style="width:15%;background:#7FBF86"></span><span style="width:85%;background:#C9BFBB"></span></div></td></tr>
@@ -185,16 +173,16 @@
   </div>
   <p class="key">Each chip is one entry: contest and section code. Circuits show ×N salons until results arrive, then accepted/salons. Hover for the full contest name. Photos are sorted by estimated chance of acceptance in one judging (from “How close each photo came”); photos with no scored results yet come last.</p>
   <div class="grid">
-  <article class="card has-award" data-states="pending rejected accepted">
-    <p class="ribbon">★ Honorable Mention</p><img src="thumbs/portfolio-98.jpg" alt="" loading="lazy">
+  <article class="card" data-states="pending rejected accepted">
+    <img src="thumbs/portfolio-98.jpg" alt="" loading="lazy">
     <div class="body"><h3>Mysterious Spirits</h3>
     <p class="stats"><b>18%</b> est. chance · 12 entries · 1 accepted · 6 pending · photo 98</p>
     <ul class="chips"><li class="chip pending" data-state="pending" title="San Francisco CPS 2026 (USA) · Open Colour (PIDC)">
       <b>San Francisco CPS</b><span>PIDC</span></li><li class="chip rejected" data-state="rejected" title="Campina International Exhibition of Photography 2026 (Romania) · Photo Travel World in Focus (PTDW)">
       <b>Campina</b><span>PTDW</span></li><li class="chip rejected" data-state="rejected" title="FOTONEX Salon 2026 (Panchkula, India) · People (PIDC)">
       <b>FOTONEX</b><span>PIDC</span></li><li class="chip rejected" data-state="rejected" title="Expression 2026 (Kolkata, India) · Open Color (PIDC)">
-      <b>Expression</b><span>PIDC</span></li><li class="chip accepted award" data-state="accepted" title="Sphere Circuit 2026 (4 salons, India) · Photojournalism General (PJD) · 4 salons, 4 reported, 1 accepted">
-      <b>Sphere Circuit</b><span>PJD</span><em>1/4</em><i>★ Honorable Mention</i></li><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · Photojournalism General (PJD)">
+      <b>Expression</b><span>PIDC</span></li><li class="chip accepted" data-state="accepted" title="Sphere Circuit 2026 (4 salons, India) · Photojournalism General (PJD) · 4 salons, 4 reported, 1 accepted">
+      <b>Sphere Circuit</b><span>PJD</span><em>1/4</em><i>Honorable Mention</i></li><li class="chip rejected" data-state="rejected" title="AURA Salon 2026 (Budge Budge, India) · Photojournalism General (PJD)">
       <b>AURA</b><span>PJD</span></li><li class="chip rejected" data-state="rejected" title="Chittagong Photo Express 2026 (Bangladesh) · Open Color">
       <b>Chittagong Express</b><span>Open Color</span></li><li class="chip pending" data-state="pending" title="Foto Fantasy Circuit 2026 (3 salons, India) · Open Colour (PIDC) · 3 salons, 0 reported, 0 accepted">
       <b>Foto Fantasy Circuit</b><span>PIDC</span><em>×3</em></li><li class="chip pending" data-state="pending" title="Dionysus Circuit 2026 (6 salons, India) · Open Color (PIDC) · 6 salons, 0 reported, 0 accepted">
