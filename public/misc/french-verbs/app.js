@@ -3,7 +3,7 @@
 const { TIERS, VERBS, fr, en, checkFr, checkEn } = window.FV;
 const TENSE = ["présent", "passé composé"];
 const DIR = ["English → French", "French → English"];
-const LEVEL = ["not tried", "tried", "passed", "passed twice"];
+const SESSION = 12;
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
@@ -12,19 +12,35 @@ const el = (tag, cls, text) => {
   return n;
 };
 
-// ---------- progress: one byte per verb, four 2-bit levels (slot = tense * 2 + direction) ----------
+// ---------- progress ----------
+// Four drills per verb (slot = tense * 2 + direction). Each drill keeps six bits, one per person,
+// set when that form was last answered correctly. Stored as one base-64 character per drill.
 const CK = "fvp";
-const prog = new Uint8Array(VERBS.length);
-const lvl = (vi, s) => (prog[vi] >> (s * 2)) & 3;
-const setLvl = (vi, s, l) => { prog[vi] = (prog[vi] & ~(3 << (s * 2))) | (l << (s * 2)); };
-const encode = () => "1." + Array.from(prog, b => b.toString(16).padStart(2, "0")).join("");
+const B64 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_";
+const prog = new Uint8Array(VERBS.length * 4);
+const full = v => (v.only3 ? 4 : 63);
+const mask = (vi, s) => prog[vi * 4 + s] & full(VERBS[vi]);
+const isSet = (vi, s, p) => !!(prog[vi * 4 + s] & (1 << p));
+const setBit = (vi, s, p, on) => { if (on) prog[vi * 4 + s] |= 1 << p; else prog[vi * 4 + s] &= ~(1 << p); };
+const bits = m => { let n = 0; for (; m; m >>= 1) n += m & 1; return n; };
+const encode = () => "2." + Array.from(prog, b => B64[b]).join("");
 function decode(str) {
-  if (!str || str.slice(0, 2) !== "1.") return false;
-  const h = str.slice(2).trim().toLowerCase();
-  if (!/^([0-9a-f]{2})+$/.test(h)) return false;
-  prog.fill(0);
-  for (let i = 0; i < prog.length && i * 2 < h.length; i++) prog[i] = parseInt(h.substr(i * 2, 2), 16);
-  return true;
+  if (!str) return false;
+  str = str.trim();
+  if (str.slice(0, 2) === "2." && /^[0-9a-zA-Z_-]+$/.test(str.slice(2))) {
+    prog.fill(0);
+    for (let i = 0; i < prog.length && i + 2 < str.length; i++) prog[i] = B64.indexOf(str[i + 2]);
+    return true;
+  }
+  if (str.slice(0, 2) === "1." && /^([0-9a-f]{2})+$/.test(str.slice(2))) { // first version: a 0-3 level per drill
+    prog.fill(0);
+    for (let vi = 0; vi < VERBS.length && vi * 2 + 2 < str.length; vi++) {
+      const b = parseInt(str.substr(2 + vi * 2, 2), 16);
+      for (let s = 0; s < 4; s++) if (((b >> (s * 2)) & 3) >= 2) prog[vi * 4 + s] = full(VERBS[vi]);
+    }
+    return true;
+  }
+  return false;
 }
 function save() {
   const v = encode();
@@ -70,28 +86,31 @@ TIERS.forEach(tier => {
   $("tiers").append(sec);
 });
 
+const slotText = (vi, s) => bits(mask(vi, s)) + " of " + bits(full(VERBS[vi])) + " right";
+
 function refresh() {
   let all = 0, got = 0, done = 0;
   TIERS.forEach(tier => {
-    let n = 0, k = 0;
+    let n = 0, k = 0, forms = 0, formsGot = 0;
     tier.groups.forEach(g => g.verbs.forEach(v => {
       let c = 0;
       const label = [];
       for (let s = 0; s < 4; s++) {
-        const l = lvl(v.id, s);
-        dots[v.id][s].className = "l" + l;
-        label.push(TENSE[s >> 1] + " " + DIR[s & 1] + ": " + LEVEL[l]);
-        if (l >= 2) c++;
+        const m = mask(v.id, s), f = full(v);
+        dots[v.id][s].className = m === 0 ? "" : m === f ? "l2" : "l1";
+        label.push(TENSE[s >> 1] + " " + DIR[s & 1] + ": " + slotText(v.id, s));
+        if (m === f) c++;
+        forms += bits(f); formsGot += bits(m);
       }
       dots[v.id][0].parentNode.setAttribute("aria-label", label.join(", "));
       n += 4; k += c;
       if (c === 4) done++;
     }));
-    tier.countEl.textContent = k + " of " + n + " drills passed";
-    tier.bar.style.width = (100 * k / n) + "%";
+    tier.countEl.textContent = k + " of " + n + " drills complete";
+    tier.bar.style.width = (100 * formsGot / forms) + "%";
     all += n; got += k;
   });
-  $("total").textContent = got + " of " + all + " drills passed · " + done + " of " + VERBS.length + " verbs complete";
+  $("total").textContent = got + " of " + all + " drills complete · " + done + " of " + VERBS.length + " verbs complete";
   $("code").value = encode();
 }
 
@@ -108,7 +127,7 @@ function openVerb(vi) {
   $("vdGloss").textContent = v.gloss + (v.etre || v.refl ? " · passé composé with être" : "");
   const rows = $("vdRows");
   rows.replaceChildren();
-  (v.only3 ? [2] : [0, 1, 2, 3, 4, 5]).forEach(p => {
+  persons(v).forEach(p => {
     const tr = el("tr");
     tr.append(el("td", null, fr(v, 0, p, "x").show), el("td", null, fr(v, 1, p, "x").show));
     rows.append(tr);
@@ -118,8 +137,8 @@ function openVerb(vi) {
   [0, 1].forEach(t => [0, 1].forEach(d => {
     const b = el("button", "drill");
     b.type = "button";
-    b.append(el("span", null, TENSE[t] + " · " + DIR[d]), el("small", null, LEVEL[lvl(vi, t * 2 + d)]));
-    b.onclick = () => { $("vd").close(); startRound(vi, t, d); };
+    b.append(el("span", null, TENSE[t] + " · " + DIR[d]), el("small", null, slotText(vi, t * 2 + d)));
+    b.onclick = () => { $("vd").close(); startRound(persons(v).map(p => ({ vi, t, d, p }))); };
     host.append(b);
   }));
   $("vd").showModal();
@@ -129,6 +148,7 @@ $("vdClose").onclick = () => $("vd").close();
 // ---------- quiz ----------
 let round = null, phase = "", current = null;
 
+function persons(v) { return v.only3 ? [2] : [0, 1, 2, 3, 4, 5]; }
 function shuffle(a) {
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -137,51 +157,56 @@ function shuffle(a) {
   return a;
 }
 
-function pickNext(avoid) {
+// A mixed session: random forms (verb, tense, direction, person) not yet answered correctly.
+function pickSession() {
   const tierSel = $("selTier").value;
   const ts = $("selTense").value === "b" ? [0, 1] : [+$("selTense").value];
   const ds = $("selDir").value === "b" ? [0, 1] : [+$("selDir").value];
-  const slots = tier => {
+  const items = (tier, todoOnly) => {
     const out = [];
     VERBS.forEach((v, vi) => {
       if (tier !== null && v.tier !== tier) return;
-      ts.forEach(t => ds.forEach(d => out.push({ vi, t, d, l: lvl(vi, t * 2 + d) })));
+      ts.forEach(t => ds.forEach(d => persons(v).forEach(p => {
+        if (!todoOnly || !isSet(vi, t * 2 + d, p)) out.push({ vi, t, d, p });
+      })));
     });
     return out;
   };
   let c = [];
   if (tierSel === "auto") {
-    for (const k of [0, 1, 2]) { c = slots(k).filter(s => s.l < 2); if (c.length) break; }
-    if (!c.length) c = slots(null);
-  } else c = slots(tierSel === "all" ? null : +tierSel);
-  const min = Math.min.apply(null, c.map(s => s.l));
-  let pool = c.filter(s => s.l === min);
-  if (avoid && pool.length > 1) pool = pool.filter(s => !(s.vi === avoid.vi && s.t === avoid.t && s.d === avoid.d));
-  return pool[Math.floor(Math.random() * pool.length)];
+    for (const k of [0, 1, 2]) { c = items(k, true); if (c.length) break; }
+    if (!c.length) c = items(null, false);
+  } else {
+    const tier = tierSel === "all" ? null : +tierSel;
+    c = items(tier, true);
+    if (!c.length) c = items(tier, false);
+  }
+  return shuffle(c).slice(0, SESSION);
 }
 
-function startRound(vi, t, d) {
-  const v = VERBS[vi];
-  round = {
-    vi, t, d, i: 0, miss: [],
-    qs: (v.only3 ? [2] : shuffle([0, 1, 2, 3, 4, 5])).map(p => ({ p, g: Math.random() < 0.5 ? "m" : "f" }))
-  };
+function startRound(items) {
+  round = { i: 0, miss: [], qs: shuffle(items.map(q => Object.assign({}, q, { g: Math.random() < 0.5 ? "m" : "f" }))) };
   $("qCard").hidden = false;
   $("qSummary").hidden = true;
-  $("qMeta").textContent = DIR[d];
-  $("accents").hidden = d !== 0;
-  $("qIn").lang = d === 0 ? "fr" : "en";
   show("quiz");
   ask();
 }
 
 function ask() {
-  const { vi, t, d } = round, q = round.qs[round.i], v = VERBS[vi];
+  const q = round.qs[round.i], v = VERBS[q.vi], { t, d } = q;
   const F = fr(v, t, q.p, q.g), E = en(v, t, q.p, q.g);
   const tag = $("qTag");
   tag.hidden = true;
+  $("qMeta").textContent = DIR[d];
+  $("accents").hidden = d !== 0;
+  $("qIn").lang = d === 0 ? "fr" : "en";
   if (d === 0) {
-    current = { prompt: E.show + (v.hint ? " (" + v.hint + ")" : ""), answer: F };
+    // With the French verb hidden, a synonym from the list is also right (aimer for "love", connaître for "know").
+    let accept = F.accept;
+    if (!$("optInf").checked) VERBS.forEach(o => {
+      if (o !== v && o.only3 === v.only3 && o.en.includes(v.en[0])) accept = accept.concat(fr(o, t, q.p, q.g).accept);
+    });
+    current = { prompt: E.show + (v.hint ? " (" + v.hint + ")" : ""), answer: { show: F.show, accept }, own: F.accept };
     $("qSub").textContent = ($("optInf").checked ? v.name + " · " : "") + TENSE[t];
     const who = v.only3 ? "it = il" : q.p === 1 ? "you = tu" : q.p === 4 ? "you = vous"
       : q.p === 5 ? "they = " + (q.g === "f" ? "elles" : "ils") : "";
@@ -206,33 +231,32 @@ function ask() {
 function check() {
   const input = $("qIn"), val = input.value.trim();
   if (!val) return;
+  const q = round.qs[round.i];
   let ok, note = "";
-  if (round.d === 0) {
+  if (q.d === 0) {
     const r = checkFr(val, current.answer.accept);
     ok = r === "ok" || (r === "accent" && $("optAccent").checked);
     if (r === "accent") note = ok ? "Watch the accents: " : "Only the accents are off. ";
+    else if (ok && checkFr(val, current.own) === "no") note = "The verb we had in mind: ";
   } else ok = checkEn(val, current.answer.accept);
   const fb = $("qFb");
   fb.className = ok ? "good" : "bad";
   fb.replaceChildren();
   if (ok && !note) fb.append(el("b", null, "Correct"));
   else fb.append(ok ? "Correct. " + note : note || "Not quite. ", el("br"), el("b", null, current.answer.show));
-  if (!ok) round.miss.push({ prompt: current.prompt, answer: current.answer.show, yours: val });
+  if (!ok) round.miss.push({ q, prompt: current.prompt, answer: current.answer.show, yours: val });
+  setBit(q.vi, q.t * 2 + q.d, q.p, ok);
+  save();
+  refresh();
   input.readOnly = true;
   $("qBtn").textContent = round.i + 1 < round.qs.length ? "Next" : "See results";
   phase = "fb";
 }
 
 function finish() {
-  const { vi, t, d } = round, s = t * 2 + d, n = round.qs.length, m = round.miss.length, old = lvl(vi, s);
-  const now = m === 0 ? (old < 2 ? 2 : 3) : m >= 2 ? Math.max(1, old - 1) : Math.max(1, old);
-  setLvl(vi, s, now);
-  save();
-  refresh();
+  const n = round.qs.length, m = round.miss.length;
   $("sScore").textContent = (n - m) + " of " + n;
-  $("sNote").textContent = VERBS[vi].name + " · " + TENSE[t] + " · " + DIR[d] + ". " +
-    (m === 0 ? (now === 3 ? "Passed twice." : "Clean round: this drill is passed.")
-             : "A round with no mistakes passes this drill.");
+  $("sNote").textContent = m === 0 ? "No mistakes." : "The ones to look at again:";
   const list = $("sMiss");
   list.replaceChildren();
   round.miss.forEach(x => {
@@ -240,6 +264,7 @@ function finish() {
     li.append(x.prompt + " → ", el("b", null, x.answer), el("br"), "You wrote: ", el("s", null, x.yours));
     list.append(li);
   });
+  $("sAgain").hidden = m === 0;
   $("qCard").hidden = true;
   $("qSummary").hidden = false;
   phase = "done";
@@ -269,13 +294,9 @@ $("qForm").addEventListener("submit", e => {
   $("accents").append(b);
 });
 
-function next(avoid) {
-  const s = pickNext(avoid);
-  startRound(s.vi, s.t, s.d);
-}
-$("practice").addEventListener("submit", e => { e.preventDefault(); next(null); });
-$("sNext").onclick = () => next(round);
-$("sAgain").onclick = () => startRound(round.vi, round.t, round.d);
+$("practice").addEventListener("submit", e => { e.preventDefault(); startRound(pickSession()); });
+$("sNext").onclick = () => startRound(pickSession());
+$("sAgain").onclick = () => startRound(round.miss.map(x => x.q));
 $("sBack").onclick = $("qQuit").onclick = () => show("home");
 
 // ---------- backup and reset ----------
@@ -287,7 +308,7 @@ $("copy").onclick = () => {
 };
 $("loadCode").onclick = () => {
   const keep = encode();
-  if (decode($("code").value.trim())) { save(); refresh(); say("Progress loaded."); }
+  if (decode($("code").value)) { save(); refresh(); say("Progress loaded."); }
   else { decode(keep); refresh(); say("That code is not valid."); }
 };
 $("reset").onclick = () => {

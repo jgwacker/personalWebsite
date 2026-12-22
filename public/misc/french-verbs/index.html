@@ -103,7 +103,7 @@
 <main>
   <div id="home">
     <h1>French verbs: the 200 to know</h1>
-    <p class="lede">A target list for the end of second-year French, in three tiers. Each verb has four drills. Pass a drill by getting all six persons right in one round.</p>
+    <p class="lede">A target list for the end of second-year French, in three tiers. Practice mixes verbs, tenses and persons. Each verb has four drills, and a drill is complete once all six persons have been answered correctly.</p>
 
     <form class="panel" id="practice">
       <div class="total" id="total"></div>
@@ -134,13 +134,13 @@
         <button class="primary" type="submit">Start practice</button>
       </div>
       <div class="opts">
-        <label><input type="checkbox" id="optInf" checked> Show the French verb on English → French questions</label>
+        <label><input type="checkbox" id="optInf"> Show the French verb as a hint on English → French questions</label>
         <label><input type="checkbox" id="optAccent"> Count missing accents as correct</label>
       </div>
     </form>
 
     <p class="legend">Dots, left to right: présent English → French, présent French → English, then the same two for passé composé.
-      <i></i>not tried <i class="l1"></i>tried <i class="l2"></i>passed <i class="l3"></i>passed twice. Click a verb to see its forms or drill it.</p>
+      <i></i>not started <i class="l1"></i>some persons right <i class="l2"></i>all six right. Click a verb to see its forms or drill just that verb.</p>
 
     <div id="tiers"></div>
 
@@ -182,8 +182,8 @@
       <p id="sNote"></p>
       <ul id="sMiss"></ul>
       <div class="srow">
-        <button class="primary" type="button" id="sNext">Next drill</button>
-        <button class="plain" type="button" id="sAgain">Try this one again</button>
+        <button class="primary" type="button" id="sNext">Keep going</button>
+        <button class="plain" type="button" id="sAgain">Retry the ones I missed</button>
         <button class="plain" type="button" id="sBack">Back to the list</button>
       </div>
     </div>
