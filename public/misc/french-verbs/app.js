@@ -3,7 +3,6 @@
 const { TIERS, VERBS, fr, en, checkFr, checkEn } = window.FV;
 const TENSE = ["présent", "passé composé"];
 const DIR = ["English → French", "French → English"];
-const SESSION = 12;
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
@@ -163,7 +162,7 @@ function shuffle(a) {
   return a;
 }
 
-// A mixed session: random forms (verb, tense, direction, person) not yet answered correctly.
+// A mixed session: every form (verb, tense, direction, person) not yet answered correctly, in random order.
 function pickSession() {
   const ts = $("selTense").value === "b" ? [0, 1] : [+$("selTense").value];
   const ds = $("selDir").value === "b" ? [0, 1] : [+$("selDir").value];
@@ -192,7 +191,7 @@ function scoped(items) {
     c = items(tier, true);
     if (!c.length) c = items(tier, false);
   }
-  return shuffle(c).slice(0, SESSION);
+  return shuffle(c);
 }
 function pickVocab() {
   return scoped((tier, todoOnly) => VERBS
@@ -201,7 +200,7 @@ function pickVocab() {
 }
 
 function startRound(items) {
-  round = { i: 0, miss: [], qs: shuffle(items.map(q => Object.assign({}, q, { g: Math.random() < 0.5 ? "m" : "f" }))) };
+  round = { i: 0, done: 0, miss: [], qs: shuffle(items.map(q => Object.assign({}, q, { g: Math.random() < 0.5 ? "m" : "f" }))) };
   $("qCard").hidden = false;
   $("qSummary").hidden = true;
   show("quiz");
@@ -290,6 +289,7 @@ function choose(btn, ok, text) {
   if (ok) fb.append(el("b", null, "Correct"));
   else fb.append("Not quite. " + current.prompt + " means ", el("b", null, current.answer.show));
   vocab[q.vi] = ok ? 1 : 0;
+  round.done++;
   save();
   refresh();
   const nx = $("qNext");
@@ -321,6 +321,7 @@ function check() {
   if (ok && !note) fb.append(el("b", null, "Correct"));
   else fb.append(ok ? "Correct. " + note : note || "Not quite. ", el("br"), el("b", null, current.answer.show));
   if (!ok) round.miss.push({ q, prompt: current.prompt, answer: current.answer.show, yours: val });
+  round.done++;
   setBit(q.vi, q.t * 2 + q.d, q.p, ok);
   save();
   refresh();
@@ -330,9 +331,9 @@ function check() {
 }
 
 function finish() {
-  const n = round.qs.length, m = round.miss.length;
+  const n = round.done, m = round.miss.length, left = round.qs.length - n;
   $("sScore").textContent = (n - m) + " of " + n;
-  $("sNote").textContent = m === 0 ? "No mistakes." : "The ones to look at again:";
+  $("sNote").textContent = (left ? "Stopped with " + left + " still to go. " : "") + (m === 0 ? "No mistakes." : "The ones to look at again:");
   const list = $("sMiss");
   list.replaceChildren();
   round.miss.forEach(x => {
@@ -377,7 +378,8 @@ $("practice").addEventListener("submit", e => { e.preventDefault(); startRound(p
 $("vocabBtn").onclick = () => startRound(pickVocab());
 $("sNext").onclick = () => startRound(round.qs[0].vocab ? pickVocab() : pickSession());
 $("sAgain").onclick = () => startRound(round.miss.map(x => x.q));
-$("sBack").onclick = $("qQuit").onclick = () => show("home");
+$("sBack").onclick = () => show("home");
+$("qQuit").onclick = () => { if (round && round.done && phase !== "done") finish(); else show("home"); };
 
 // ---------- backup and reset ----------
 const say = t => { $("codeMsg").textContent = t; };
