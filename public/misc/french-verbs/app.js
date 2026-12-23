@@ -98,8 +98,7 @@ TIERS.forEach(tier => {
     if (g.title) sec.append(el("h3", null, g.title));
     const wrap = el("div", "chips");
     g.verbs.forEach(v => {
-      const b = el("button", "chip");
-      b.type = "button";
+      const b = el("div", "chip");
       const top = el("span");
       top.append(el("span", "fr", v.name));
       if (v.etre) top.append(el("span", "e", "ê"));
@@ -109,7 +108,6 @@ TIERS.forEach(tier => {
       vmark[v.id] = [0, 1, 2, 3, 4, 5].map(() => vd.appendChild(el("b")));
       dots[v.id] = [0, 1, 2, 3].map(() => d.appendChild(el("i")));
       b.append(top, el("span", "en", v.gloss), vd, d);
-      b.onclick = () => openVerb(v.id);
       wrap.append(b);
     });
     sec.append(wrap);
@@ -136,10 +134,10 @@ function refresh() {
         vt++;
         if (on) w++;
         sq.className = on ? "on" : "";
+        sq.title = "Vocabulary, " + VMODE[k >> 1] + ", " + DIR[k & 1] + ": " + (on ? "right" : "not yet");
         vlabel.push(VMODE[k >> 1] + " " + DIR[k & 1] + ": " + (on ? "right" : "not yet"));
       });
       vmark[v.id][0].parentNode.setAttribute("aria-label", vlabel.join(", "));
-      vmark[v.id][0].parentNode.title = "Vocabulary. " + vlabel.join(", ");
       const label = [];
       for (let s = 0; s < 4; s++) {
         dots[v.id][s].hidden = !tenseOn(s >> 1);
@@ -148,12 +146,12 @@ function refresh() {
         const m = mask(v.id, s), f = full(v);
         dots[v.id][s].className = m === 0 ? "" : m === f ? "l2" : "l1";
         dots[v.id][s].style.background = m ? ramp(bits(m) / bits(f)) : "";
+        dots[v.id][s].title = "Conjugation, " + TENSE[s >> 1] + ", " + DIR[s & 1] + ": " + slotText(v.id, s);
         label.push(TENSE[s >> 1] + " " + DIR[s & 1] + ": " + slotText(v.id, s));
         if (m === f) c++;
         forms += bits(f); formsGot += bits(m);
       }
       dots[v.id][0].parentNode.setAttribute("aria-label", label.join(", "));
-      dots[v.id][0].parentNode.title = "Conjugation. " + label.join(", ");
       k += c;
     }));
     tier.countEl.textContent = w + " of " + vt + " vocabulary answers · " + k + " of " + n + " conjugation drills";
@@ -169,35 +167,6 @@ function show(view) {
   $("quiz").hidden = view !== "quiz";
   window.scrollTo(0, 0);
 }
-
-// ---------- verb dialog ----------
-function openVerb(vi) {
-  const v = VERBS[vi];
-  $("vdTitle").textContent = v.name;
-  $("vdGloss").textContent = v.gloss + (v.etre || v.refl ? " · passé composé with être" : "");
-  const rows = $("vdRows");
-  rows.replaceChildren();
-  const active = TENSE.map((_, t) => t).filter(tenseOn);
-  const headRow = $("vdHead");
-  headRow.replaceChildren();
-  active.forEach(t => headRow.append(el("th", null, TENSE[t])));
-  persons(v).forEach(p => {
-    const tr = el("tr");
-    active.forEach(t => tr.append(el("td", null, fr(v, t, p, "x").show)));
-    rows.append(tr);
-  });
-  const host = $("vdDrills");
-  host.replaceChildren();
-  active.forEach(t => [0, 1].forEach(d => {
-    const b = el("button", "drill");
-    b.type = "button";
-    b.append(el("span", null, TENSE[t] + " · " + DIR[d]), el("small", null, slotText(vi, t * 2 + d)));
-    b.onclick = () => { $("vd").close(); startRound(persons(v).map(p => ({ vi, t, d, p }))); };
-    host.append(b);
-  }));
-  $("vd").showModal();
-}
-$("vdClose").onclick = () => $("vd").close();
 
 // ---------- quiz ----------
 let round = null, phase = "", current = null;
@@ -491,4 +460,5 @@ load();
 loadTenses();
 applyTenses();
 window.FV._round = () => ({ round, current, phase }); // for tests
+window.FV._start = startRound;
 })();
