@@ -126,7 +126,8 @@ TIERS.forEach(tier => {
       const b = el("div", "chip");
       const top = el("span");
       top.append(el("span", "fr", v.name));
-      if (v.etre) top.append(el("span", "e", "ê"));
+      if (v.etre || v.refl) top.append(el("span", "e", "ê"));
+      if (v.boot) top.append(el("span", "bt", "b"));
       const vd = el("span", "dots"), d = el("span", "dots");
       vd.setAttribute("role", "img");
       d.setAttribute("role", "img");
@@ -196,7 +197,7 @@ function refresh() {
 // Clicking a verb shows its full conjugation in every tense.
 function showTable(v) {
   $("tName").textContent = v.name;
-  $("tGloss").textContent = v.gloss + " · past infinitive: " + frInf(v, true).show + (v.etre || v.refl ? " · takes être" : "");
+  $("tGloss").textContent = v.gloss + " · past infinitive: " + frInf(v, true).show + (v.etre || v.refl ? " · takes être" : "") + (v.boot ? " · boot verb" : "");
   const head = el("tr"), thead = el("thead"), body = el("tbody");
   TENSE.forEach(t => head.append(el("th", null, t)));
   thead.append(head);
