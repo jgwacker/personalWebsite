@@ -64,6 +64,7 @@
   .dots b { margin-right: 5px; }
   b.sq { margin: 0 3px 0 10px; }
   .dots b.on, b.sq.on { background: var(--l2); }
+  .dots b.some, b.sq.some { background: var(--l1); }
   #qChoices { display: grid; gap: 8px; margin-top: 16px; }
   .choice { display: flex; gap: 12px; align-items: baseline; text-align: left; font-size: 1.1rem; padding: 12px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); }
   .choice:hover:enabled { border-color: var(--accent); }
@@ -86,8 +87,10 @@
   #qTag { display: inline-block; font-size: .85rem; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 1px 10px; margin-bottom: 4px; }
   #qForm { display: flex; gap: 8px; margin-top: 16px; }
   #qIn { flex: 1; min-width: 0; font-size: 1.2rem; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); }
-  #accents { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
-  #accents button { width: 36px; height: 36px; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; }
+  .keys { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .keys button { min-width: 36px; height: 36px; padding: 0 9px; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; }
+  .keys button:hover { border-color: var(--accent); }
+  .row + .row { margin-top: 12px; }
   #qFb { margin-top: 14px; min-height: 3.2em; border-radius: 8px; padding: 9px 12px; }
   #qFb.good { background: var(--good-bg); color: var(--good-ink); }
   #qFb.bad { background: var(--bad-bg); color: var(--bad-ink); }
@@ -115,7 +118,7 @@
 <main>
   <div id="home">
     <h1>French verbs: the 200 to know</h1>
-    <p class="lede">A target list for the end of second-year French, in three tiers. Two ways to practice. The vocabulary quiz shows a French verb and four possible meanings. Conjugation practice mixes verbs, tenses and persons, and you type the answer.</p>
+    <p class="lede">A target list for the end of second-year French, in three tiers. Two ways to practice. Vocabulary quizzes ask what each verb means, by multiple choice or by typing, in either direction. Conjugation practice mixes verbs, tenses and persons, and you type the answer.</p>
 
     <form class="panel" id="practice">
       <div class="total" id="total"></div>
@@ -129,13 +132,6 @@
             <option value="all">All 200</option>
           </select>
         </label>
-        <label>Tense
-          <select id="selTense">
-            <option value="b">Both</option>
-            <option value="0">Présent</option>
-            <option value="1">Passé composé</option>
-          </select>
-        </label>
         <label>Direction
           <select id="selDir">
             <option value="b">Both</option>
@@ -143,8 +139,26 @@
             <option value="1">French → English</option>
           </select>
         </label>
-        <button class="primary" type="submit">Practice conjugations</button>
-        <button class="primary" type="button" id="vocabBtn">Vocabulary quiz</button>
+      </div>
+      <div class="row">
+        <label>Vocabulary quiz
+          <select id="selVocab">
+            <option value="0">Multiple choice</option>
+            <option value="1">Type the verb or its meaning</option>
+            <option value="2">Type the past infinitive (avoir vu)</option>
+          </select>
+        </label>
+        <button class="primary" type="button" id="vocabBtn">Start vocabulary</button>
+      </div>
+      <div class="row">
+        <label>Conjugation tense
+          <select id="selTense">
+            <option value="b">Both</option>
+            <option value="0">Présent</option>
+            <option value="1">Passé composé</option>
+          </select>
+        </label>
+        <button class="primary" type="submit">Start conjugation</button>
       </div>
       <div class="opts">
         <label><input type="checkbox" id="optInf"> Show the French verb as a hint on English → French questions</label>
@@ -152,7 +166,7 @@
       </div>
     </form>
 
-    <p class="legend">Under each verb: the square is its meaning <b class="sq"></b>not yet <b class="sq on"></b>known. Then four dots for conjugation, left to right: présent English → French, présent French → English, then the same two for passé composé.
+    <p class="legend">Under each verb: the square is vocabulary <b class="sq"></b>none yet <b class="sq some"></b>some <b class="sq on"></b>all six quizzes right. Then four dots for conjugation, left to right: présent English → French, présent French → English, then the same two for passé composé.
       <i></i>not started <i class="l1"></i>some persons right <i class="l2"></i>all six right. Click a verb to see its forms or drill just that verb.</p>
 
     <div id="tiers"></div>
@@ -186,7 +200,8 @@
         <input id="qIn" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
         <button class="primary" type="submit" id="qBtn">Check</button>
       </form>
-      <div id="accents" aria-label="Accented letters"></div>
+      <div id="subjects" class="keys" aria-label="Subject pronouns"></div>
+      <div id="accents" class="keys" aria-label="Accented letters"></div>
       <div id="qChoices" hidden></div>
       <div id="qFb" role="status"></div>
       <button class="primary" type="button" id="qNext" hidden>Next</button>

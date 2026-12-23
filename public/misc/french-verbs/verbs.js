@@ -367,6 +367,33 @@ function en(v, tense, p, g) {
   return { show: subs[0] + " " + preds[0], accept };
 }
 
+// ---------- Infinitives (vocabulary quizzes) ----------
+// past false: "essayer" / "to try".  past true: "avoir essayé" / "to have tried".
+function frInf(v, past) {
+  const prep = (v.name.match(/\((de|à)\)$/) || [])[1];
+  const base = v.name.replace(/\s+\((de|à)\)$/, "");
+  if (!past) return { show: v.name, accept: prep ? [base, base + " " + prep] : [base] };
+  const be = v.etre || v.refl, aux = v.refl ? "s'être" : be ? "être" : "avoir", pp = v.pp;
+  let forms = [pp], show = pp;
+  if (be && !v.noAgree) {
+    forms = [pp, pp + "e", /s$/.test(pp) ? pp : pp + "s", pp + "es"];
+    show = pp + "(e)(s)";
+  }
+  return { show: aux + " " + show, accept: forms.map(x => aux + " " + x) };
+}
+function enInf(v, past) {
+  const accept = [];
+  let first = "";
+  v.en.forEach((ph, i) => {
+    const sp = ph.indexOf(" "), w = sp < 0 ? ph : ph.slice(0, sp), tail = sp < 0 ? "" : ph.slice(sp);
+    const list = !past ? [ph] : (w === "be" ? ["been"] : pasts(w).pp).map(x => "have " + x + tail);
+    if (i === 0) first = "to " + list[0];
+    list.forEach(x => accept.push(x, "to " + x));
+  });
+  if (!past && MODAL[v.name]) accept.push(MODAL[v.name][0]);
+  return { show: past ? first + (v.hint ? " (" + v.hint + ")" : "") : v.gloss, accept };
+}
+
 // ---------- Checking ----------
 const norm = s => s.trim().toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s*'\s*/g, "'")
   .replace(/[.!?,;]+$/, "").replace(/\s+/g, " ").trim();
@@ -383,7 +410,7 @@ function checkEn(input, accept) {
   return [s.replace(/'s\b/g, " is"), s.replace(/'s\b/g, " has")].some(c => accept.includes(c));
 }
 
-const api = { TIERS, VERBS, fr, en, checkFr, checkEn };
+const api = { TIERS, VERBS, fr, en, frInf, enInf, checkFr, checkEn, norm };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 else root.FV = api;
 })(typeof window !== "undefined" ? window : globalThis);
