@@ -14,16 +14,16 @@ avoir|to have|have|x:ai as a avons avez ont:eu
 aller|to go|go|x:vais vas va allons allez vont:allé|e
 faire|to do, to make|do,make|x:fais fais fait faisons faites font:fait
 pouvoir|to be able to (can)|be able to|x:peux peux peut pouvons pouvez peuvent:pu
-vouloir|to want|want|x:veux veux veut voulons voulez veulent:voulu
+vouloir|to want|want,wish|x:veux veux veut voulons voulez veulent:voulu
 devoir|to have to (must)|have to|x:dois dois doit devons devez doivent:dû
 savoir|to know (a fact, how to)|know|x:sais sais sait savons savez savent:su
 venir|to come|come|x:viens viens vient venons venez viennent:venu|e
 prendre|to take|take|x:prends prends prend prenons prenez prennent:pris
 dire|to say, to tell|say,tell|x:dis dis dit disons dites disent:dit
 voir|to see|see|x:vois vois voit voyons voyez voient:vu
-mettre|to put|put|x:mets mets met mettons mettez mettent:mis
-partir|to leave (set off)|leave|x:pars pars part partons partez partent:parti|e
-sortir|to go out|go out|x:sors sors sort sortons sortez sortent:sorti|e
+mettre|to put|put,place,put on|x:mets mets met mettons mettez mettent:mis
+partir|to leave (set off)|leave,depart|x:pars pars part partons partez partent:parti|e
+sortir|to go out|go out,exit|x:sors sors sort sortons sortez sortent:sorti|e
 falloir|to be necessary|be necessary|x:faut:fallu:fall|3`]] },
 
   { title: "Tier 2: everyday verbs",
@@ -34,36 +34,36 @@ aimer|to like, to love|like,love|er
 trouver|to find|find|er
 donner|to give|give|er
 penser|to think|think|er
-regarder|to watch, to look at|watch,look at|er
-demander|to ask|ask,ask for|er
+regarder|to watch, to look at|watch,look at,look|er
+demander|to ask|ask,ask for,request|er
 rester|to stay|stay,remain|er|e
 passer|to pass, to spend time|pass,spend,spend time|er
 arriver|to arrive|arrive|er|e
 entrer|to enter, to come in|enter,come in,go in|er|e
-chercher|to look for|look for,search for|er
+chercher|to look for|look for,search for,seek,search|er
 travailler|to work|work|er
 jouer|to play|play|er
 écouter|to listen to|listen to,listen|er
-habiter|to live (somewhere)|live|er
+habiter|to live (somewhere)|live,inhabit,reside|er
 manger|to eat|eat|er
-acheter|to buy|buy|er:achèt
-commencer|to begin|begin,start|er
+acheter|to buy|buy,purchase|er:achèt
+commencer|to begin|begin,start,commence|er
 appeler|to call|call|er:appell
 oublier|to forget|forget|er
-aider|to help|help|er
-essayer|to try|try|er:essai:essay
+aider|to help|help,aid,assist|er
+essayer|to try|try,attempt|er:essai:essay
 tomber|to fall|fall|er|e
-monter|to go up|go up,climb,come up|er|e`],
+monter|to go up|go up,climb,come up,ascend,mount|er|e`],
     ["Regular -ir and -re", `
-finir|to finish|finish,end|ir
-choisir|to choose|choose,pick|ir
+finir|to finish|finish,end,complete|ir
+choisir|to choose|choose,pick,select|ir
 réussir|to succeed|succeed,pass|ir
-attendre|to wait for|wait for,wait|re
+attendre|to wait for|wait for,wait,await|re
 répondre|to answer|answer,reply,respond|re
 entendre|to hear|hear|re
 vendre|to sell|sell|re
 perdre|to lose|lose|re
-descendre|to go down|go down,come down|re|e`],
+descendre|to go down|go down,come down,descend,get off|re|e`],
     ["Irregular", `
 croire|to believe|believe|x:crois crois croit croyons croyez croient:cru
 connaître|to know (a person, a place)|know|x:connais connais connaît connaissons connaissez connaissent:connu
@@ -80,19 +80,19 @@ revenir|to come back|come back,return|x:reviens reviens revient revenons revenez
 tenir|to hold|hold|x:tiens tiens tient tenons tenez tiennent:tenu
 recevoir|to receive|receive,get|x:reçois reçois reçoit recevons recevez reçoivent:reçu`],
     ["Reflexive", `
-se lever|to get up|get up,stand up|er:lèv
+se lever|to get up|get up,stand up,rise|er:lèv
 s'appeler|to be called, to be named|be called,be named|er:appell
-se souvenir (de)|to remember|remember|x:souviens souviens souvient souvenons souvenez souviennent:souvenu
+se souvenir (de)|to remember|remember,recall|x:souviens souviens souvient souvenons souvenez souviennent:souvenu
 se coucher|to go to bed|go to bed|er
-se réveiller|to wake up|wake up|er
+se réveiller|to wake up|wake up,awaken|er
 s'habiller|to get dressed|get dressed,dress|er
 s'amuser|to have fun|have fun,have a good time|er
-se dépêcher|to hurry|hurry,hurry up|er`]] },
+se dépêcher|to hurry|hurry,hurry up,rush|er`]] },
 
   { title: "Tier 3: working vocabulary",
     goal: "Know the meaning on sight and conjugate by pattern, even if slowly.",
     groups: [["More -er verbs", `
-arrêter|to stop|stop|er
+arrêter|to stop|stop,halt,cease,arrest|er
 apporter|to bring (a thing)|bring|er
 amener|to bring (a person)|bring|er:amèn
 emmener|to take (a person along)|take|er:emmèn
@@ -101,27 +101,27 @@ détester|to hate|hate,detest|er
 chanter|to sing|sing|er
 danser|to dance|dance|er
 nager|to swim|swim|er
-voyager|to travel|travel|er
+voyager|to travel|travel,voyage|er
 visiter|to visit (a place)|visit|er
-marcher|to walk|walk|er
+marcher|to walk|walk,march|er
 fermer|to close|close,shut|er
 laisser|to leave (a thing), to let|leave,let|er
 montrer|to show|show|er
-utiliser|to use|use|er
+utiliser|to use|use,utilize,utilise|er
 payer|to pay|pay,pay for|er:pai:pay
 préférer|to prefer|prefer|er:préfèr
 espérer|to hope|hope|er:espèr
 envoyer|to send|send|er:envoi
 changer|to change|change|er
-gagner|to win, to earn|win,earn|er
+gagner|to win, to earn|win,earn,gain|er
 porter|to wear, to carry|wear,carry|er
 étudier|to study|study|er
 expliquer|to explain|explain|er
-raconter|to tell (a story)|tell|er
-répéter|to repeat|repeat|er:répèt
-poser|to put down, to ask a question|put down,put,set down,ask,ask a question|er
-quitter|to leave (a place, a person)|leave|er
-rencontrer|to meet|meet|er
+raconter|to tell (a story)|tell,recount,narrate|er
+répéter|to repeat|repeat,rehearse|er:répèt
+poser|to put down, to ask a question|put down,put,set down,ask,ask a question,pose,place|er
+quitter|to leave (a place, a person)|leave,quit|er
+rencontrer|to meet|meet,encounter|er
 inviter|to invite|invite|er
 téléphoner (à)|to phone|phone,call,telephone|er
 dîner|to have dinner|have dinner,eat dinner,dine|er
@@ -129,53 +129,53 @@ déjeuner|to have lunch|have lunch,eat lunch|er
 cuisiner|to cook|cook|er
 préparer|to prepare|prepare|er
 couper|to cut|cut|er
-goûter|to taste|taste|er
-commander|to order|order|er
+goûter|to taste|taste,sample|er
+commander|to order|order,command|er
 coûter|to cost|cost|er|3
 dépenser|to spend (money)|spend|er
 prêter|to lend|lend,loan|er
 emprunter|to borrow|borrow|er
-garder|to keep|keep|er
-jeter|to throw, to throw away|throw,throw away|er:jett
-tirer|to pull|pull|er
+garder|to keep|keep,guard,retain|er
+jeter|to throw, to throw away|throw,throw away,toss|er:jett
+tirer|to pull|pull,shoot|er
 pousser|to push|push|er
 toucher|to touch|touch|er
 casser|to break|break|er
 réparer|to fix|fix,repair|er
 nettoyer|to clean|clean|er:nettoi
-ranger|to tidy up|tidy up,tidy,put away|er
+ranger|to tidy up|tidy up,tidy,put away,arrange,organize,organise|er
 laver|to wash|wash|er
-tourner|to turn|turn|er
+tourner|to turn|turn,rotate|er
 traverser|to cross|cross,traverse|er
-continuer|to continue|continue|er
+continuer|to continue|continue,carry on|er
 rentrer|to go home|go home,come home,return|er|e
 retourner|to go back|go back,return|er|e
 décider|to decide|decide|er
 compter|to count|count|er
 dessiner|to draw|draw|er
-pleurer|to cry|cry|er
+pleurer|to cry|cry,weep|er
 crier|to shout|shout,yell,scream|er
 rêver|to dream|dream|er
-sembler|to seem|seem|er
+sembler|to seem|seem,appear|er
 ajouter|to add|add|er
-enlever|to take off, to remove|take off,remove|er:enlèv
+enlever|to take off, to remove|take off,remove,take away|er:enlèv
 partager|to share|share|er
 présenter|to introduce|introduce,present|er
 remercier|to thank|thank|er
-voler|to fly, to steal|fly,steal|er
+voler|to fly, to steal|fly,steal,rob|er
 durer|to last|last|er
 manquer|to miss, to lack|miss,lack|er
-sauter|to jump|jump|er
+sauter|to jump|jump,leap|er
 accepter|to accept|accept|er
-refuser|to refuse|refuse|er
+refuser|to refuse|refuse,decline|er
 imaginer|to imagine|imagine|er
 vérifier|to check|check,verify|er
-discuter|to discuss|discuss,talk|er
+discuter|to discuss|discuss,talk,chat|er
 deviner|to guess|guess|er
 frapper|to hit, to knock|hit,knock,strike|er||200`],
     ["More -ir and -re verbs", `
 grandir|to grow up|grow up,grow|ir
-réfléchir|to think it over|think it over,think,reflect|ir
+réfléchir|to think it over|think it over,think,reflect,ponder,consider|ir
 obéir (à)|to obey|obey|ir
 remplir|to fill|fill,fill out,fill in|ir
 agir|to act|act|ir
@@ -189,9 +189,9 @@ courir|to run|run|x:cours cours court courons courez courent:couru
 mourir|to die|die|x:meurs meurs meurt mourons mourez meurent:mort|e
 naître|to be born|be born|x:nais nais naît naissons naissez naissent:né|e
 offrir|to offer, to give (a gift)|offer,give|x:offre offres offre offrons offrez offrent:offert
-découvrir|to discover|discover|x:découvre découvres découvre découvrons découvrez découvrent:découvert
+découvrir|to discover|discover,uncover|x:découvre découvres découvre découvrons découvrez découvrent:découvert
 servir|to serve|serve|x:sers sers sert servons servez servent:servi
-sentir|to smell, to feel|smell,feel|x:sens sens sent sentons sentez sentent:senti
+sentir|to smell, to feel|smell,feel,sense|x:sens sens sent sentons sentez sentent:senti
 mentir|to lie (tell a lie)|lie|x:mens mens ment mentons mentez mentent:menti
 suivre|to follow|follow|x:suis suis suit suivons suivez suivent:suivi
 rire|to laugh|laugh|x:ris ris rit rions riez rient:ri
@@ -200,27 +200,27 @@ plaire (à)|to please|please|x:plais plais plaît plaisons plaisez plaisent:plu
 pleuvoir|to rain|rain|x:pleut:plu:pleuv|3
 permettre|to allow, to permit|allow,permit,let|x:permets permets permet permettons permettez permettent:permis
 promettre|to promise|promise|x:promets promets promet promettons promettez promettent:promis
-battre|to beat|beat|x:bats bats bat battons battez battent:battu
+battre|to beat|beat,defeat|x:bats bats bat battons battez battent:battu
 décrire|to describe|describe|x:décris décris décrit décrivons décrivez décrivent:décrit
-éteindre|to turn off|turn off,switch off,put out|x:éteins éteins éteint éteignons éteignez éteignent:éteint
+éteindre|to turn off|turn off,switch off,put out,extinguish|x:éteins éteins éteint éteignons éteignez éteignent:éteint
 peindre|to paint|paint|x:peins peins peint peignons peignez peignent:peint
 obtenir|to get, to obtain|get,obtain|x:obtiens obtiens obtient obtenons obtenez obtiennent:obtenu
 reconnaître|to recognize|recognize,recognise|x:reconnais reconnais reconnaît reconnaissons reconnaissez reconnaissent:reconnu
-disparaître|to disappear|disappear|x:disparais disparais disparaît disparaissons disparaissez disparaissent:disparu`],
+disparaître|to disappear|disappear,vanish|x:disparais disparais disparaît disparaissons disparaissez disparaissent:disparu`],
     ["More reflexives", `
 se brosser|to brush (teeth, hair)|brush|er
-se promener|to take a walk|take a walk,go for a walk,walk|er:promèn
-se reposer|to rest|rest|er
+se promener|to take a walk|take a walk,go for a walk,walk,stroll|er:promèn
+se reposer|to rest|rest,relax|er
 s'asseoir|to sit down|sit down,sit|x:assieds assieds assied asseyons asseyez asseyent:assis
-se taire|to be quiet|be quiet,keep quiet,stop talking|x:tais tais tait taisons taisez taisent:tu
-se tromper|to be wrong|be wrong,make a mistake|er
+se taire|to be quiet|be quiet,keep quiet,stop talking,be silent,shut up|x:tais tais tait taisons taisez taisent:tu
+se tromper|to be wrong|be wrong,make a mistake,be mistaken|er
 s'ennuyer|to be bored|be bored,get bored|er:ennui
-s'inquiéter|to worry|worry|er:inquièt
-se fâcher|to get angry|get angry,get mad|er
+s'inquiéter|to worry|worry,be worried|er:inquièt
+se fâcher|to get angry|get angry,get mad,become angry|er
 se marier|to get married|get married,marry|er
 s'occuper (de)|to take care of|take care of,look after,take care|er
 se demander|to wonder|wonder|er|n
-se passer|to happen|happen|er|3
+se passer|to happen|happen,occur,take place|er|3
 se doucher|to shower|shower,take a shower|er
 s'excuser|to apologize|apologize,apologise,say sorry|er
 s'endormir|to fall asleep|fall asleep,go to sleep|x:endors endors endort endormons endormez endorment:endormi`]] }
@@ -334,10 +334,11 @@ const EN_IRR = {
   lend: "lent lent", keep: "kept kept", throw: "threw thrown", break: "broke broken", draw: "drew drawn",
   fly: "flew flown", steal: "stole stolen", grow: "grew grown", drive: "drove driven", build: "built built",
   run: "ran run", feel: "felt felt", beat: "beat beaten", sit: "sat sat", let: "let let", shut: "shut shut",
-  show: "showed shown", set: "set set", hit: "hit hit", strike: "struck struck"
+  show: "showed shown", set: "set set", hit: "hit hit", strike: "struck struck",
+  rise: "rose risen", quit: "quit quit", shoot: "shot shot", weep: "wept wept", seek: "sought sought"
 };
 const EN_ALT = { travel: "travelled", dream: "dreamt", learn: "learnt", smell: "smelt", get: "got", show: "showed" };
-const DBL = new Set("stop chat shop plan prefer permit drop cut put sit win swim run get let begin forget set shut hit".split(" "));
+const DBL = new Set("stop chat shop plan prefer permit drop cut put sit win swim run get let begin forget set shut hit quit rob occur".split(" "));
 const MODAL = { pouvoir: ["can", "could", "could"], devoir: ["must", null, null] };
 const BE = ["am", "are", "is", "are", "are", "are"];
 // Verbs English does not normally put in the "-ing" form ("I know", not "I am knowing").
