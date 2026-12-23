@@ -39,6 +39,10 @@
   .total { font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 12px; }
   .qhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
   .ptable { overflow-x: auto; margin-bottom: 10px; }
+  dialog { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; max-width: min(640px, calc(100vw - 24px)); }
+  dialog::backdrop { background: rgba(0, 0, 0, .55); }
+  dialog .pnote { margin-bottom: 10px; }
+  dialog .ptable { margin-bottom: 0; }
   #ttab { border-collapse: collapse; font-size: 1rem; }
   #ttab th, #ttab td { text-align: left; padding: 6px 18px 6px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
   #ttab th { font-size: .8rem; color: var(--muted); font-weight: 600; }
@@ -198,11 +202,11 @@
     <p class="key"><span class="e">ê</span> = takes <b>être</b> in the passé composé (je suis allé). All reflexive verbs take être too (je me suis levé).</p>
   </div>
 
-  <div id="table" hidden>
-    <div class="qhead"><h1 id="tName"></h1><button class="plain" type="button" id="tBack">Back to the list</button></div>
+  <dialog id="table" aria-labelledby="tName">
+    <div class="qhead"><h2 id="tName"></h2><button class="plain" type="button" id="tBack">Close</button></div>
     <p class="pnote" id="tGloss"></p>
     <div class="ptable"><table id="ttab"></table></div>
-  </div>
+  </dialog>
 
   <div id="progress" hidden>
     <div class="qhead"><h1>Progress</h1><button class="plain" type="button" id="pBack">Back to the list</button></div>

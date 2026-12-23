@@ -206,7 +206,8 @@ function showTable(v) {
     body.append(r);
   });
   $("ttab").replaceChildren(thead, body);
-  show("table");
+  const dlg = $("table");
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
 }
 
 // Progress page: one row per test, one column per tier.
@@ -262,7 +263,6 @@ function show(view) {
   $("home").hidden = view !== "home";
   $("quiz").hidden = view !== "quiz";
   $("progress").hidden = view !== "progress";
-  $("table").hidden = view !== "table";
   window.scrollTo(0, 0);
 }
 
@@ -566,7 +566,8 @@ $("sNext").onclick = () => startRound(round.qs[0].vocab ? pickVocab() : pickSess
 $("sAgain").onclick = () => startRound(round.miss.map(x => x.q));
 $("sBack").onclick = () => show("home");
 $("pBack").onclick = () => show("home");
-$("tBack").onclick = () => show("home");
+$("tBack").onclick = () => { const dlg = $("table"); if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); };
+$("table").onclick = e => { if (e.target === $("table")) $("tBack").onclick(); }; // a click on the backdrop closes it
 $("progBtn").onclick = () => { renderProgress(); show("progress"); };
 $("qQuit").onclick = () => { if (round && round.done && phase !== "done") finish(); else show("home"); };
 
