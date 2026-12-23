@@ -90,7 +90,12 @@
   .keys { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
   .keys button { min-width: 36px; height: 36px; padding: 0 9px; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; }
   .keys button:hover { border-color: var(--accent); }
-  .row + .row { margin-top: 12px; }
+  .row + .row, .tenses + .row { margin-top: 12px; }
+  .tenses { border: 0; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; }
+  .tenses legend { float: left; padding: 0; margin-right: 14px; font-size: .85rem; color: var(--muted); }
+  .tenses label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .primary:disabled { opacity: .45; cursor: default; }
+  dialog th { text-transform: capitalize; }
   #qFb { margin-top: 14px; min-height: 3.2em; border-radius: 8px; padding: 9px 12px; }
   #qFb.good { background: var(--good-bg); color: var(--good-ink); }
   #qFb.bad { background: var(--bad-bg); color: var(--bad-ink); }
@@ -140,6 +145,11 @@
           </select>
         </label>
       </div>
+      <fieldset class="tenses">
+        <legend>Tenses in use</legend>
+        <label><input type="checkbox" id="tense0" checked> Présent</label>
+        <label><input type="checkbox" id="tense1" checked> Past (passé composé, past infinitive)</label>
+      </fieldset>
       <div class="row">
         <label>Vocabulary quiz
           <select id="selVocab">
@@ -151,14 +161,7 @@
         <button class="primary" type="button" id="vocabBtn">Start vocabulary</button>
       </div>
       <div class="row">
-        <label>Conjugation tense
-          <select id="selTense">
-            <option value="b">Both</option>
-            <option value="0">Présent</option>
-            <option value="1">Passé composé</option>
-          </select>
-        </label>
-        <button class="primary" type="submit">Start conjugation</button>
+        <button class="primary" type="submit" id="conjBtn">Start conjugation</button>
       </div>
       <div class="opts">
         <label><input type="checkbox" id="optInf"> Show the French verb as a hint on English → French questions</label>
@@ -227,7 +230,7 @@
   </div>
   <p id="vdGloss" class="lede" style="margin-top:4px"></p>
   <table>
-    <thead><tr><th>Présent</th><th>Passé composé</th></tr></thead>
+    <thead><tr id="vdHead"></tr></thead>
     <tbody id="vdRows"></tbody>
   </table>
   <h3 style="margin-top:0">Drill this verb</h3>

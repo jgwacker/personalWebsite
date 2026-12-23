@@ -61,6 +61,29 @@ function load() {
   if (ok) save(); // renew the cookie's one-year life on every visit
 }
 
+// ---------- tenses ----------
+// Each tense has a checkbox (id tense0, tense1, …). An unchecked tense is left out of every exercise,
+// its dots are hidden and it is not counted. Tense 1 (past) also covers the past-infinitive vocabulary quiz.
+const tenseOn = t => $("tense" + t).checked;
+function saveTenses() {
+  const v = TENSE.map((_, t) => (tenseOn(t) ? 1 : 0)).join("");
+  const path = location.pathname.replace(/[^/]*$/, "") || "/";
+  document.cookie = "fvs=" + v + "; max-age=31536000; path=" + path + "; SameSite=Lax";
+  try { localStorage.setItem("fvs", v); } catch (e) {}
+}
+function loadTenses() {
+  let v = (document.cookie.match(/(?:^|; )fvs=([01]*)/) || [])[1];
+  if (!v) { try { v = localStorage.getItem("fvs"); } catch (e) {} }
+  if (v) TENSE.forEach((_, t) => { if (v[t]) $("tense" + t).checked = v[t] === "1"; });
+}
+function applyTenses() {
+  const past = tenseOn(1), sel = $("selVocab");
+  sel.querySelector('option[value="2"]').disabled = !past;
+  if (!past && sel.value === "2") sel.value = "1";
+  $("conjBtn").disabled = !TENSE.some((_, t) => tenseOn(t));
+  refresh();
+}
+
 // ---------- home ----------
 const dots = [], vmark = [];
 TIERS.forEach(tier => {
@@ -99,22 +122,28 @@ const ramp = share => "hsl(" + Math.round(20 + 115 * Math.ceil(share * 10) / 10)
 const slotText = (vi, s) => bits(mask(vi, s)) + " of " + bits(full(VERBS[vi])) + " right";
 
 function refresh() {
-  let all = 0, got = 0, done = 0, words = 0;
+  let all = 0, got = 0, words = 0, wordsAll = 0;
   TIERS.forEach(tier => {
-    let n = 0, k = 0, forms = 0, formsGot = 0, w = 0;
+    let n = 0, k = 0, forms = 0, formsGot = 0, w = 0, vt = 0;
     tier.groups.forEach(g => g.verbs.forEach(v => {
       let c = 0;
       // squares in display order: each quiz type, English → French then French → English
       const vlabel = [];
       vmark[v.id].forEach((sq, k) => {
+        sq.hidden = (k >> 1) === 2 && !tenseOn(1);
+        if (sq.hidden) return;
         const on = !!(vocab[v.id] & vbit({ m: k >> 1, d: k & 1 }));
+        vt++;
+        if (on) w++;
         sq.className = on ? "on" : "";
         vlabel.push(VMODE[k >> 1] + " " + DIR[k & 1] + ": " + (on ? "right" : "not yet"));
       });
       vmark[v.id][0].parentNode.setAttribute("aria-label", vlabel.join(", "));
-      w += bits(vocab[v.id]);
       const label = [];
       for (let s = 0; s < 4; s++) {
+        dots[v.id][s].hidden = !tenseOn(s >> 1);
+        if (dots[v.id][s].hidden) continue;
+        n++;
         const m = mask(v.id, s), f = full(v);
         dots[v.id][s].className = m === 0 ? "" : m === f ? "l2" : "l1";
         dots[v.id][s].style.background = m ? ramp(bits(m) / bits(f)) : "";
@@ -123,14 +152,13 @@ function refresh() {
         forms += bits(f); formsGot += bits(m);
       }
       dots[v.id][0].parentNode.setAttribute("aria-label", label.join(", "));
-      n += 4; k += c;
-      if (c === 4) done++;
+      k += c;
     }));
-    tier.countEl.textContent = w + " of " + (n / 4 * 6) + " vocabulary answers · " + k + " of " + n + " conjugation drills";
-    tier.bar.style.width = (100 * formsGot / forms) + "%";
-    all += n; got += k; words += w;
+    tier.countEl.textContent = w + " of " + vt + " vocabulary answers · " + k + " of " + n + " conjugation drills";
+    tier.bar.style.width = (forms ? 100 * formsGot / forms : 0) + "%";
+    all += n; got += k; words += w; wordsAll += vt;
   });
-  $("total").textContent = words + " of " + (VERBS.length * 6) + " vocabulary answers right · " + got + " of " + all + " conjugation drills complete";
+  $("total").textContent = words + " of " + wordsAll + " vocabulary answers right · " + got + " of " + all + " conjugation drills complete";
   $("code").value = encode();
 }
 
@@ -147,14 +175,18 @@ function openVerb(vi) {
   $("vdGloss").textContent = v.gloss + (v.etre || v.refl ? " · passé composé with être" : "");
   const rows = $("vdRows");
   rows.replaceChildren();
+  const active = TENSE.map((_, t) => t).filter(tenseOn);
+  const headRow = $("vdHead");
+  headRow.replaceChildren();
+  active.forEach(t => headRow.append(el("th", null, TENSE[t])));
   persons(v).forEach(p => {
     const tr = el("tr");
-    tr.append(el("td", null, fr(v, 0, p, "x").show), el("td", null, fr(v, 1, p, "x").show));
+    active.forEach(t => tr.append(el("td", null, fr(v, t, p, "x").show)));
     rows.append(tr);
   });
   const host = $("vdDrills");
   host.replaceChildren();
-  [0, 1].forEach(t => [0, 1].forEach(d => {
+  active.forEach(t => [0, 1].forEach(d => {
     const b = el("button", "drill");
     b.type = "button";
     b.append(el("span", null, TENSE[t] + " · " + DIR[d]), el("small", null, slotText(vi, t * 2 + d)));
@@ -179,7 +211,7 @@ function shuffle(a) {
 
 // A mixed session: every form (verb, tense, direction, person) not yet answered correctly, in random order.
 function pickSession() {
-  const ts = $("selTense").value === "b" ? [0, 1] : [+$("selTense").value];
+  const ts = TENSE.map((_, t) => t).filter(tenseOn);
   const ds = $("selDir").value === "b" ? [0, 1] : [+$("selDir").value];
   const items = (tier, todoOnly) => {
     const out = [];
@@ -209,7 +241,8 @@ function scoped(items) {
   return shuffle(c);
 }
 function pickVocab() {
-  const m = +$("selVocab").value;
+  let m = +$("selVocab").value;
+  if (m === 2 && !tenseOn(1)) m = 1;
   const ds = $("selDir").value === "b" ? [0, 1] : [+$("selDir").value];
   return scoped((tier, todoOnly) => {
     const out = [];
@@ -451,7 +484,9 @@ $("reset").onclick = () => {
   prog.fill(0); vocab.fill(0); save(); refresh(); say("Progress cleared.");
 };
 
+TENSE.forEach((_, t) => { $("tense" + t).onchange = () => { saveTenses(); applyTenses(); }; });
 load();
-refresh();
+loadTenses();
+applyTenses();
 window.FV._round = () => ({ round, current, phase }); // for tests
 })();
