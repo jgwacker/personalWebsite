@@ -94,6 +94,10 @@ function applyTenses() {
   if (!past && sel.value === "2") sel.value = "1";
   sel.querySelector('option[value="3"]').disabled = !tenseOn(2);
   if (!tenseOn(2) && sel.value === "3") sel.value = "0";
+  document.querySelectorAll('input[name="vk"]').forEach(r => { // the buttons show what the hidden menu holds
+    r.disabled = sel.querySelector('option[value="' + r.value + '"]').disabled;
+    r.checked = r.value === sel.value;
+  });
   $("conjBtn").disabled = !TENSE.some((_, t) => tenseOn(t));
   refresh();
 }
@@ -521,6 +525,7 @@ $("reset").onclick = () => {
 TENSE.forEach((_, t) => { $("tense" + t).onchange = () => { saveTenses(); applyTenses(); }; });
 load();
 loadTenses();
+document.querySelectorAll('input[name="vk"]').forEach(r => { r.onchange = () => { if (r.checked) $("selVocab").value = r.value; }; });
 applyTenses();
 window.FV._round = () => ({ round, current, phase }); // for tests
 window.FV._start = startRound;
