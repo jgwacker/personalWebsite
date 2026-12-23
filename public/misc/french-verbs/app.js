@@ -93,7 +93,6 @@ const kindBoxes = () => [...document.querySelectorAll('input[name="vk"]')];
 const kinds = () => kindBoxes().filter(r => r.checked && !r.disabled).map(r => +r.value);
 const syncKinds = () => { $("vocabBtn").disabled = !kinds().length; };
 function applyTenses() {
-  kindBoxes().forEach(r => { r.disabled = (r.value === "2" && !tenseOn(1)) || (r.value === "3" && !tenseOn(2)); });
   syncKinds();
   $("conjBtn").disabled = !TENSE.some((_, t) => tenseOn(t));
   refresh();
@@ -143,8 +142,6 @@ function refresh() {
       // squares in display order: each quiz type, English → French then French → English
       const vlabel = [];
       vmark[v.id].forEach((sq, k) => {
-        sq.hidden = ((k >> 1) === 2 && !tenseOn(1)) || ((k >> 1) === 3 && !tenseOn(2));
-        if (sq.hidden) return;
         const on = hasV({ vi: v.id, m: k >> 1, d: k & 1 });
         vt++;
         if (on) w++;
@@ -205,7 +202,6 @@ function renderProgress() {
   };
   group("Vocabulary (verbs right)");
   [0, 3, 1, 2].forEach(m => {
-    if ((m === 2 && !tenseOn(1)) || (m === 3 && !tenseOn(2))) return;
     [0, 1].forEach(d => row(VMODE[m] + ", " + DIR[d], v => [hasV({ vi: v.id, m, d }) ? 1 : 0, 1]));
   });
   if (TENSE.some((_, t) => tenseOn(t))) group("Conjugation (forms right)");
