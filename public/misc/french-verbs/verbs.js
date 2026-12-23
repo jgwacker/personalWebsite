@@ -280,7 +280,9 @@ const TIERS = RAW.map((t, ti) => ({
 }));
 
 // tense: 0 présent, 1 passé composé, 2 imparfait. p: person 0-5. g: "m", "f", or "x" (show both, for tables)
-function fr(v, tense, p, g) {
+// n: "s" or "p" asks for one exact agreement (g and n say who the subject is: "vous" + f + p = several
+// women = "vous êtes allées"). Without n, every agreement is accepted and shown as "allé(e)(s)".
+function fr(v, tense, p, g, n) {
   if (v.only3) { p = 2; g = "m"; }
   const subj = ["je", "tu", g === "f" ? "elle" : g === "x" ? "il/elle" : "il", "nous", "vous",
                 g === "f" ? "elles" : g === "x" ? "ils/elles" : "ils"][p];
@@ -305,6 +307,11 @@ function fr(v, tense, p, g) {
     else if (p === 3) { forms = [mp, fp]; show = both; }
     else if (p === 4) { forms = [pp, f, mp, fp]; show = pp + "(e)(s)"; }
     else { forms = g === "f" ? [fp] : [mp]; show = g === "x" ? both : forms[0]; }
+    if (n && g !== "x") {
+      const plural = p === 3 || p === 5 || (p === 4 && n === "p");
+      forms = [plural ? (g === "f" ? fp : mp) : (g === "f" ? f : pp)];
+      show = forms[0];
+    }
   }
   return { show: join(rf(aux) + " " + show), accept: forms.map(x => join(rf(aux) + " " + x)) };
 }
