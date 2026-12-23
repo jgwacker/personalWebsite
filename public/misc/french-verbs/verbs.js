@@ -81,7 +81,7 @@ tenir|to hold|hold|x:tiens tiens tient tenons tenez tiennent:tenu
 recevoir|to receive|receive,get|x:reçois reçois reçoit recevons recevez reçoivent:reçu`],
     ["Reflexive", `
 se lever|to get up|get up,stand up|er:lèv
-s'appeler|to be named|be named,be called|er:appell
+s'appeler|to be called, to be named|be called,be named|er:appell
 se souvenir (de)|to remember|remember|x:souviens souviens souvient souvenons souvenez souviennent:souvenu
 se coucher|to go to bed|go to bed|er
 se réveiller|to wake up|wake up|er
