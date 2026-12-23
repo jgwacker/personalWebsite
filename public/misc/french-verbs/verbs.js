@@ -171,7 +171,8 @@ refuser|to refuse|refuse|er
 imaginer|to imagine|imagine|er
 vérifier|to check|check,verify|er
 discuter|to discuss|discuss,talk|er
-deviner|to guess|guess|er`],
+deviner|to guess|guess|er
+frapper|to hit, to knock|hit,knock,strike|er||200`],
     ["More -ir and -re verbs", `
 grandir|to grow up|grow up,grow|ir
 réfléchir|to think it over|think it over,think,reflect|ir
@@ -197,7 +198,7 @@ rire|to laugh|laugh|x:ris ris rit rions riez rient:ri
 sourire|to smile|smile|x:souris souris sourit sourions souriez sourient:souri
 plaire (à)|to please|please|x:plais plais plaît plaisons plaisez plaisent:plu
 pleuvoir|to rain|rain|x:pleut:plu:pleuv|3
-permettre|to allow|allow,permit,let|x:permets permets permet permettons permettez permettent:permis
+permettre|to allow, to permit|allow,permit,let|x:permets permets permet permettons permettez permettent:permis
 promettre|to promise|promise|x:promets promets promet promettons promettez promettent:promis
 battre|to beat|beat|x:bats bats bat battons battez battent:battu
 décrire|to describe|describe|x:décris décris décrit décrivons décrivez décrivent:décrit
@@ -259,21 +260,24 @@ function buildImp(nous, stemOverride) {
 }
 
 const VERBS = [];
+let nextId = 0;
 const TIERS = RAW.map((t, ti) => ({
   title: t.title, goal: t.goal,
   groups: t.groups.map(([title, block]) => ({
     title,
     verbs: block.trim().split("\n").map(line => {
-      const [name, gloss, enList, spec, flags = ""] = line.split("|");
+      // A sixth field is a fixed id, for a verb added after progress was first saved: saved progress is stored
+      // by id, so a new verb takes the next unused id wherever it sits in the list.
+      const [name, gloss, enList, spec, flags = "", fixedId] = line.split("|");
       const refl = /^(se |s')/.test(name);
       const inf = name.replace(/\s+\((de|à)\)$/, "").replace(/^(se |s')/, "");
       const hint = (gloss.match(/\(([^)]*)\)/) || [])[1] || "";
       const v = Object.assign({
-        id: VERBS.length, name, inf, gloss, hint, en: enList.split(","), tier: ti, refl,
+        id: fixedId ? +fixedId : nextId++, name, inf, gloss, hint, en: enList.split(","), tier: ti, refl,
         etre: flags.includes("e"), only3: flags.includes("3"), noAgree: flags.includes("n")
       }, buildPresent(inf, spec));
       v.imp = buildImp(v.pres[3][0], v.impStem);
-      VERBS.push(v);
+      VERBS[v.id] = v;
       return v;
     })
   }))
@@ -330,10 +334,10 @@ const EN_IRR = {
   lend: "lent lent", keep: "kept kept", throw: "threw thrown", break: "broke broken", draw: "drew drawn",
   fly: "flew flown", steal: "stole stolen", grow: "grew grown", drive: "drove driven", build: "built built",
   run: "ran run", feel: "felt felt", beat: "beat beaten", sit: "sat sat", let: "let let", shut: "shut shut",
-  show: "showed shown", set: "set set"
+  show: "showed shown", set: "set set", hit: "hit hit", strike: "struck struck"
 };
 const EN_ALT = { travel: "travelled", dream: "dreamt", learn: "learnt", smell: "smelt", get: "got", show: "showed" };
-const DBL = new Set("stop chat shop plan prefer permit drop cut put sit win swim run get let begin forget set shut".split(" "));
+const DBL = new Set("stop chat shop plan prefer permit drop cut put sit win swim run get let begin forget set shut hit".split(" "));
 const MODAL = { pouvoir: ["can", "could", "could"], devoir: ["must", null, null] };
 const BE = ["am", "are", "is", "are", "are", "are"];
 // Verbs English does not normally put in the "-ing" form ("I know", not "I am knowing").
