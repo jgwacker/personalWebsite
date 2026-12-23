@@ -316,6 +316,8 @@ const EN_ALT = { travel: "travelled", dream: "dreamt", learn: "learnt", smell: "
 const DBL = new Set("stop chat shop plan prefer permit drop cut put sit win swim run get let begin forget set shut".split(" "));
 const MODAL = { pouvoir: ["can", "could"], devoir: ["must", null] };
 const BE = ["am", "are", "is", "are", "are", "are"];
+// Verbs English does not normally put in the "-ing" form ("I know", not "I am knowing").
+const STATIVE = new Set("have|have to|know|want|like|love|adore|hate|detest|prefer|believe|understand|seem|cost|see|hear|remember|recognize|lack|please|last".split("|"));
 
 const dbl = w => (DBL.has(w) ? w + w.slice(-1) : w);
 function s3(w) {
@@ -349,7 +351,11 @@ function en(v, tense, p, g) {
     const sp = ph.indexOf(" "), w = sp < 0 ? ph : ph.slice(0, sp), tail = sp < 0 ? "" : ph.slice(sp);
     if (tense === 0) {
       if (w === "be") preds.push(BE[p] + tail);
-      else { preds.push((p === 2 ? s3(w) : w) + tail); preds.push(BE[p] + " " + ing(w) + tail); }
+      else {
+        preds.push((p === 2 ? s3(w) : w) + tail);
+        preds.push(BE[p] + " " + ing(w) + tail);
+        preds.push((p === 2 ? "does " : "do ") + w + tail);
+      }
     } else {
       const have = p === 2 ? "has" : "have";
       if (w === "be") { preds.push((p === 0 || p === 2 ? "was" : "were") + tail); preds.push(have + " been" + tail); }
@@ -357,6 +363,7 @@ function en(v, tense, p, g) {
         const f = pasts(w);
         f.past.forEach(x => preds.push(x + tail));
         f.pp.forEach(x => preds.push(have + " " + x + tail));
+        preds.push("did " + w + tail);
       }
     }
   }
@@ -364,7 +371,22 @@ function en(v, tense, p, g) {
   if (m && m[tense]) preds.push(m[tense]);
   const accept = [];
   subs.forEach(s => preds.forEach(q => accept.push((s + " " + q).toLowerCase())));
-  return { show: subs[0] + " " + preds[0], accept };
+  // English wordings that all map to this one French form, for use as prompts:
+  // "I sing" / "I am singing" for the présent, "I sang" / "I have sung" for the passé composé.
+  const ph = v.en[0], sp = ph.indexOf(" "), w = sp < 0 ? ph : ph.slice(0, sp), tail = sp < 0 ? "" : ph.slice(sp);
+  let forms;
+  if (tense === 0) {
+    forms = w === "be" ? [BE[p] + tail] : [(p === 2 ? s3(w) : w) + tail];
+    if (w !== "be" && !STATIVE.has(ph) && !(w !== "have" && STATIVE.has(w))) forms.push(BE[p] + " " + ing(w) + tail);
+    if (m && m[0]) forms.push(m[0]);
+  } else if (w === "be") {
+    forms = [(p === 0 || p === 2 ? "was" : "were") + tail];
+    if (ph === "be" || ph === "be able to") forms.push((p === 2 ? "has" : "have") + " been" + tail);
+  } else {
+    const f = pasts(w);
+    forms = [f.past[0] + tail, (p === 2 ? "has " : "have ") + f.pp[0] + tail];
+  }
+  return { show: subs[0] + " " + preds[0], accept, prompts: forms.map(q => subs[0] + " " + q) };
 }
 
 // ---------- Infinitives (vocabulary quizzes) ----------

@@ -303,7 +303,8 @@ function setConj(q, v) {
     if (!$("optInf").checked) VERBS.forEach(o => {
       if (o !== v && o.only3 === v.only3 && o.en.includes(v.en[0])) accept = accept.concat(fr(o, t, q.p, q.g).accept);
     });
-    current = { prompt: E.show + (v.hint ? " (" + v.hint + ")" : ""), answer: { show: F.show, accept }, own: F.accept };
+    const wording = E.prompts[Math.floor(Math.random() * E.prompts.length)];
+    current = { prompt: wording + (v.hint ? " (" + v.hint + ")" : ""), answer: { show: F.show, accept }, own: F.accept };
     $("qSub").textContent = ($("optInf").checked ? v.name + " · " : "") + TENSE[t];
     const who = v.only3 ? "it = il" : q.p === 1 ? "you = tu" : q.p === 4 ? "you = vous"
       : q.p === 5 ? "they = " + (q.g === "f" ? "elles" : "ils") : "";
