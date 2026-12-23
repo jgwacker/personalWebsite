@@ -134,7 +134,7 @@ function refresh() {
         vt++;
         if (on) w++;
         sq.className = on ? "on" : "";
-        sq.title = "Vocabulary, " + VMODE[k >> 1] + ", " + DIR[k & 1] + ": " + (on ? "right" : "not yet");
+        sq.dataset.tip = "Vocabulary, " + VMODE[k >> 1] + ", " + DIR[k & 1] + ": " + (on ? "right" : "not yet");
         vlabel.push(VMODE[k >> 1] + " " + DIR[k & 1] + ": " + (on ? "right" : "not yet"));
       });
       vmark[v.id][0].parentNode.setAttribute("aria-label", vlabel.join(", "));
@@ -146,7 +146,7 @@ function refresh() {
         const m = mask(v.id, s), f = full(v);
         dots[v.id][s].className = m === 0 ? "" : m === f ? "l2" : "l1";
         dots[v.id][s].style.background = m ? ramp(bits(m) / bits(f)) : "";
-        dots[v.id][s].title = "Conjugation, " + TENSE[s >> 1] + ", " + DIR[s & 1] + ": " + slotText(v.id, s);
+        dots[v.id][s].dataset.tip = "Conjugation, " + TENSE[s >> 1] + ", " + DIR[s & 1] + ": " + slotText(v.id, s);
         label.push(TENSE[s >> 1] + " " + DIR[s & 1] + ": " + slotText(v.id, s));
         if (m === f) c++;
         forms += bits(f); formsGot += bits(m);
@@ -161,6 +161,21 @@ function refresh() {
   $("total").textContent = words + " of " + wordsAll + " vocabulary answers right · " + got + " of " + all + " conjugation drills complete";
   $("code").value = encode();
 }
+
+// Label shown at once when the pointer is over (or a finger taps) a progress mark.
+function showTip(e) {
+  const tip = $("tip"), t = e.target.closest ? e.target.closest("[data-tip]") : null;
+  if (!t) { tip.hidden = true; return; }
+  tip.textContent = t.dataset.tip;
+  tip.hidden = false;
+  const r = t.getBoundingClientRect(), half = tip.offsetWidth / 2 + 8;
+  tip.style.left = Math.min(Math.max(r.left + r.width / 2, half), window.innerWidth - half) + "px";
+  tip.style.top = (r.top - 6) + "px";
+}
+$("tiers").addEventListener("mouseover", showTip);
+$("tiers").addEventListener("click", showTip);
+$("tiers").addEventListener("mouseleave", () => { $("tip").hidden = true; });
+window.addEventListener("scroll", () => { $("tip").hidden = true; }, { passive: true });
 
 function show(view) {
   $("home").hidden = view !== "home";
