@@ -167,7 +167,7 @@ function refresh() {
   let all = 0, got = 0, words = 0, wordsAll = 0;
   const shown = new Set(kindBoxes().filter(r => r.checked).map(r => +r.value)); // read once: this runs after every answer
   TIERS.forEach(tier => {
-    let n = 0, k = 0, forms = 0, formsGot = 0, w = 0, vt = 0;
+    let n = 0, k = 0, forms = 0, formsGot = 0, w = 0, vt = 0, part = 0;
     tier.groups.forEach(g => g.verbs.forEach(v => {
       let c = 0;
       // squares in display order: each quiz type, English → French then French → English
@@ -194,13 +194,14 @@ function refresh() {
         dots[v.id][s].dataset.tip = "Conjugation, " + TENSE[s >> 1] + ", " + DIR[s & 1] + ": " + slotText(v.id, s);
         label.push(TENSE[s >> 1] + " " + DIR[s & 1] + ": " + slotText(v.id, s));
         if (m === f) c++;
-        forms += bits(f); formsGot += bits(m);
+        forms += bits(f); formsGot += bits(m); part += bits(m) / bits(f);
       }
       dots[v.id][0].parentNode.setAttribute("aria-label", label.join(", "));
       k += c;
     }));
     tier.countEl.textContent = w + " of " + vt + " vocabulary answers · " + k + " of " + n + " conjugation drills";
-    tier.bar.style.width = (forms ? 100 * formsGot / forms : 0) + "%";
+    // The bar counts every mark shown under the verbs equally: a square is 0 or 1, a dot is its share of persons right.
+    tier.bar.style.width = (vt + n ? 100 * (w + part) / (vt + n) : 0) + "%";
     all += n; got += k;
   });
   $("total").textContent = words + " of " + wordsAll + " vocabulary answers right · " + got + " of " + all + " conjugation drills complete";
