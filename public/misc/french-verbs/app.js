@@ -111,16 +111,30 @@ function applyTenses() {
 
 // ---------- home ----------
 const dots = [], vmark = [];
-TIERS.forEach(tier => {
+// Each tier can be folded shut from its heading; which ones are shut is remembered (localStorage "fvc").
+let folded = "";
+try { folded = localStorage.getItem("fvc") || ""; } catch (e) {}
+TIERS.forEach((tier, ti) => {
   const sec = el("section", "tier");
-  const head = el("div", "head");
+  const head = el("div", "head"), body = el("div", "tbody");
   tier.countEl = el("span", "count");
-  head.append(el("h2", null, tier.title), tier.countEl);
+  const h = el("h2"), tog = el("button", "fold");
+  tog.type = "button";
+  tog.append(el("span", "chev", "▾"), tier.title);
+  h.append(tog);
+  const setFold = shut => { body.hidden = shut; tog.setAttribute("aria-expanded", String(!shut)); sec.classList.toggle("shut", shut); };
+  tog.onclick = () => {
+    setFold(!body.hidden);
+    folded = folded.replace(String(ti), "") + (body.hidden ? ti : "");
+    try { localStorage.setItem("fvc", folded); } catch (e) {}
+  };
+  setFold(folded.includes(String(ti)));
+  head.append(h, tier.countEl);
   const meter = el("div", "meter");
   tier.bar = meter.appendChild(el("i"));
-  sec.append(head, meter, el("p", "goal", tier.goal));
+  sec.append(head, meter, body);
   tier.groups.forEach(g => {
-    if (g.title) sec.append(el("h3", null, g.title));
+    if (g.title) body.append(el("h3", null, g.title));
     const wrap = el("div", "chips");
     g.verbs.forEach(v => {
       const b = el("div", "chip");
@@ -140,7 +154,7 @@ TIERS.forEach(tier => {
       b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showTable(v); } };
       wrap.append(b);
     });
-    sec.append(wrap);
+    body.append(wrap);
   });
   $("tiers").append(sec);
 });

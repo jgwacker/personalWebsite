@@ -69,6 +69,10 @@
   i.l1 { background: var(--l1); } i.l2 { background: var(--l2); } i.l3 { background: var(--l3); }
 
   section.tier { margin-top: 34px; }
+  .fold { background: none; border: 0; padding: 0; font: inherit; color: inherit; display: inline-flex; align-items: baseline; gap: 8px; text-align: left; }
+  .fold .chev { font-size: .8em; color: var(--muted); transition: transform .15s; display: inline-block; }
+  .shut .fold .chev { transform: rotate(-90deg); }
+  section.tier.shut { margin-top: 22px; }
   .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 6px; }
   .count { color: var(--muted); font-variant-numeric: tabular-nums; }
   .meter { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 8px 0 12px; }
