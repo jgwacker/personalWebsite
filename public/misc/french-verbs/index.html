@@ -39,6 +39,11 @@
   .total { font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 12px; }
   .qhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
   .ptable { overflow-x: auto; margin-bottom: 10px; }
+  #ttab { border-collapse: collapse; font-size: 1rem; }
+  #ttab th, #ttab td { text-align: left; padding: 6px 18px 6px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  #ttab th { font-size: .8rem; color: var(--muted); font-weight: 600; }
+  .chip { cursor: pointer; }
+  .chip:hover, .chip:focus-visible { border-color: var(--accent); }
   #ptab { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: .92rem; }
   #ptab th, #ptab td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
   #ptab thead th, #ptab .grp th { font-size: .8rem; color: var(--muted); font-weight: 600; }
@@ -191,6 +196,12 @@
     <div id="tiers"></div>
 
     <p class="key"><span class="e">ê</span> = takes <b>être</b> in the passé composé (je suis allé). All reflexive verbs take être too (je me suis levé).</p>
+  </div>
+
+  <div id="table" hidden>
+    <div class="qhead"><h1 id="tName"></h1><button class="plain" type="button" id="tBack">Back to the list</button></div>
+    <p class="pnote" id="tGloss"></p>
+    <div class="ptable"><table id="ttab"></table></div>
   </div>
 
   <div id="progress" hidden>

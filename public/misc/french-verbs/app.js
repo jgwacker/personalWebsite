@@ -133,6 +133,9 @@ TIERS.forEach(tier => {
       vmark[v.id] = Array.from({ length: VMODE.length * 2 }, () => vd.appendChild(el("b")));
       dots[v.id] = Array.from({ length: NS }, () => d.appendChild(el("i")));
       b.append(top, el("span", "en", v.gloss), vd, d);
+      b.tabIndex = 0; b.setAttribute("role", "button");
+      b.onclick = () => showTable(v);
+      b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showTable(v); } };
       wrap.append(b);
     });
     sec.append(wrap);
@@ -190,6 +193,22 @@ function refresh() {
 }
 
 // Label shown at once when the pointer is over (or a finger taps) a progress mark.
+// Clicking a verb shows its full conjugation in every tense.
+function showTable(v) {
+  $("tName").textContent = v.name;
+  $("tGloss").textContent = v.gloss + " · past infinitive: " + frInf(v, true).show + (v.etre || v.refl ? " · takes être" : "");
+  const head = el("tr"), thead = el("thead"), body = el("tbody");
+  TENSE.forEach(t => head.append(el("th", null, t)));
+  thead.append(head);
+  persons(v).forEach(p => {
+    const r = el("tr");
+    TENSE.forEach((_, t) => r.append(el("td", null, fr(v, t, p, "m").show)));
+    body.append(r);
+  });
+  $("ttab").replaceChildren(thead, body);
+  show("table");
+}
+
 // Progress page: one row per test, one column per tier.
 function renderProgress() {
   const tab = $("ptab"), cols = TIERS.map(t => [].concat(...t.groups.map(g => g.verbs)));
@@ -243,6 +262,7 @@ function show(view) {
   $("home").hidden = view !== "home";
   $("quiz").hidden = view !== "quiz";
   $("progress").hidden = view !== "progress";
+  $("table").hidden = view !== "table";
   window.scrollTo(0, 0);
 }
 
@@ -546,6 +566,7 @@ $("sNext").onclick = () => startRound(round.qs[0].vocab ? pickVocab() : pickSess
 $("sAgain").onclick = () => startRound(round.miss.map(x => x.q));
 $("sBack").onclick = () => show("home");
 $("pBack").onclick = () => show("home");
+$("tBack").onclick = () => show("home");
 $("progBtn").onclick = () => { renderProgress(); show("progress"); };
 $("qQuit").onclick = () => { if (round && round.done && phase !== "done") finish(); else show("home"); };
 
