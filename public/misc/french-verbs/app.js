@@ -139,6 +139,7 @@ function refresh() {
         vlabel.push(VMODE[k >> 1] + " " + DIR[k & 1] + ": " + (on ? "right" : "not yet"));
       });
       vmark[v.id][0].parentNode.setAttribute("aria-label", vlabel.join(", "));
+      vmark[v.id][0].parentNode.title = "Vocabulary. " + vlabel.join(", ");
       const label = [];
       for (let s = 0; s < 4; s++) {
         dots[v.id][s].hidden = !tenseOn(s >> 1);
@@ -152,6 +153,7 @@ function refresh() {
         forms += bits(f); formsGot += bits(m);
       }
       dots[v.id][0].parentNode.setAttribute("aria-label", label.join(", "));
+      dots[v.id][0].parentNode.title = "Conjugation. " + label.join(", ");
       k += c;
     }));
     tier.countEl.textContent = w + " of " + vt + " vocabulary answers · " + k + " of " + n + " conjugation drills";
