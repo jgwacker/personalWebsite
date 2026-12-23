@@ -391,12 +391,14 @@ function setConj(q, v) {
     // Where the participle agrees (être verbs in the passé composé), say who the subject is: one form is right.
     const agree = t === 1 && (v.etre || v.refl) && !v.noAgree, fem = q.g === "f";
     const gen = fem ? "fem" : "masc";
+    // "you" always says which one (informal sing = tu, formal sing or pl = vous); gender is added where it changes the answer.
+    const g2 = agree ? " " + gen : "";
     const who = v.only3 ? "it = il"
-      : q.p === 0 ? (agree ? "sing " + gen : "")
-      : q.p === 1 ? "you = tu" + (agree ? ", sing " + gen : "")
-      : q.p === 3 ? (agree ? "pl " + gen : "")
-      : q.p === 4 ? "you = vous" + (agree ? ", " + (q.n === "p" ? "pl " : "sing ") + gen : "")
-      : q.p === 5 ? "they = " + (fem ? "elles" : "ils") : "";
+      : q.p === 0 ? (agree ? "I: sing " + gen : "")
+      : q.p === 1 ? "you: informal sing" + g2
+      : q.p === 3 ? (agree ? "we: pl " + gen : "")
+      : q.p === 4 ? "you: " + (q.n === "p" ? "pl" : "formal sing") + g2
+      : q.p === 5 ? "they: pl " + gen : "";
     if (who) { tag.textContent = who; tag.hidden = false; }
   } else {
     current = { prompt: F.show, answer: E };
