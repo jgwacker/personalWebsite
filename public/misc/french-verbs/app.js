@@ -1,10 +1,10 @@
 (function () {
 "use strict";
-const { TIERS, VERBS, fr, en, frInf, enInf, checkFr, checkEn, norm } = window.FV;
+const { TIERS, VERBS, fr, en, enChoice, frInf, enInf, checkFr, checkEn, norm } = window.FV;
 const TENSE = ["présent", "passé composé", "imparfait"];
 const NS = TENSE.length * 2; // conjugation drills per verb: each tense in two directions
 const DIR = ["English → French", "French → English"];
-const VMODE = ["multiple choice", "typed", "past infinitive"];
+const VMODE = ["multiple choice", "typed", "past infinitive", "which tense"];
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
@@ -21,8 +21,11 @@ const B64 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_";
 const prog = new Uint8Array(VERBS.length * NS);
 // Vocabulary: six bits per verb, one per quiz (mode 0 multiple choice, 1 typed, 2 typed past infinitive; two directions).
 const vocab = new Uint8Array(VERBS.length);
-const vbit = q => 1 << (q.m * 2 + (q.d === 1 ? 0 : 1));
-const setV = (q, on) => { if (on) vocab[q.vi] |= vbit(q); else vocab[q.vi] &= ~vbit(q); };
+const vocab2 = new Uint8Array(VERBS.length); // mode 3 (which tense), two bits per verb
+const varr = q => (q.m === 3 ? vocab2 : vocab);
+const vbit = q => 1 << ((q.m % 3) * 2 + (q.d === 1 ? 0 : 1));
+const hasV = q => !!(varr(q)[q.vi] & vbit(q));
+const setV = (q, on) => { if (on) varr(q)[q.vi] |= vbit(q); else varr(q)[q.vi] &= ~vbit(q); };
 const full = v => (v.only3 ? 4 : 63);
 const mask = (vi, s) => prog[vi * NS + s] & full(VERBS[vi]);
 const isSet = (vi, s, p) => !!(prog[vi * NS + s] & (1 << p));
@@ -30,23 +33,24 @@ const setBit = (vi, s, p, on) => { if (on) prog[vi * NS + s] |= 1 << p; else pro
 const bits = m => { let n = 0; for (; m; m >>= 1) n += m & 1; return n; };
 // Saved as "3." + six characters per verb + "." + one vocabulary character per verb. "2." had four per verb.
 const PER = { 2: 4, 3: 6 };
-const encode = () => "3." + Array.from(prog, b => B64[b]).join("") + "." + Array.from(vocab, b => B64[b]).join("");
+const encode = () => "3." + Array.from(prog, b => B64[b]).join("") + "." + Array.from(vocab, b => B64[b]).join("") + "." + Array.from(vocab2, b => B64[b]).join("");
 function decode(str) {
   if (!str) return false;
   str = str.trim();
-  const m2 = /^([23])\.([0-9a-zA-Z_-]+)(?:\.([0-9a-zA-Z_-]*))?$/.exec(str);
+  const m2 = /^([23])\.([0-9a-zA-Z_-]+)(?:\.([0-9a-zA-Z_-]*))?(?:\.([0-9a-zA-Z_-]*))?$/.exec(str);
   if (m2) {
-    prog.fill(0); vocab.fill(0);
+    prog.fill(0); vocab.fill(0); vocab2.fill(0);
     const per = PER[m2[1]];
     for (let i = 0; i < m2[2].length; i++) {
       const vi = Math.floor(i / per), s = i % per;
       if (vi < VERBS.length && s < NS) prog[vi * NS + s] = B64.indexOf(m2[2][i]);
     }
     for (let i = 0; i < vocab.length && i < (m2[3] || "").length; i++) vocab[i] = B64.indexOf(m2[3][i]);
+    for (let i = 0; i < vocab2.length && i < (m2[4] || "").length; i++) vocab2[i] = B64.indexOf(m2[4][i]);
     return true;
   }
   if (str.slice(0, 2) === "1." && /^([0-9a-f]{2})+$/.test(str.slice(2))) { // first version: a 0-3 level per drill
-    prog.fill(0); vocab.fill(0);
+    prog.fill(0); vocab.fill(0); vocab2.fill(0);
     for (let vi = 0; vi < VERBS.length && vi * 2 + 2 < str.length; vi++) {
       const b = parseInt(str.substr(2 + vi * 2, 2), 16);
       for (let s = 0; s < 4; s++) if (((b >> (s * 2)) & 3) >= 2) prog[vi * NS + s] = full(VERBS[vi]);
@@ -72,6 +76,7 @@ function load() {
 // Each tense has a checkbox (id tense0, tense1, …). An unchecked tense is left out of every exercise,
 // its dots are hidden and it is not counted. Tense 1 (past) also covers the past-infinitive vocabulary quiz.
 const tenseOn = t => $("tense" + t).checked;
+const activeTenses = () => TENSE.map((_, t) => t).filter(tenseOn);
 function saveTenses() {
   const v = TENSE.map((_, t) => (tenseOn(t) ? 1 : 0)).join("");
   const path = location.pathname.replace(/[^/]*$/, "") || "/";
@@ -87,6 +92,8 @@ function applyTenses() {
   const past = tenseOn(1), sel = $("selVocab");
   sel.querySelector('option[value="2"]').disabled = !past;
   if (!past && sel.value === "2") sel.value = "1";
+  sel.querySelector('option[value="3"]').disabled = activeTenses().length < 2; // nothing to tell apart with one tense
+  if (activeTenses().length < 2 && sel.value === "3") sel.value = "0";
   $("conjBtn").disabled = !TENSE.some((_, t) => tenseOn(t));
   refresh();
 }
@@ -112,7 +119,7 @@ TIERS.forEach(tier => {
       const vd = el("span", "dots"), d = el("span", "dots");
       vd.setAttribute("role", "img");
       d.setAttribute("role", "img");
-      vmark[v.id] = [0, 1, 2, 3, 4, 5].map(() => vd.appendChild(el("b")));
+      vmark[v.id] = Array.from({ length: VMODE.length * 2 }, () => vd.appendChild(el("b")));
       dots[v.id] = Array.from({ length: NS }, () => d.appendChild(el("i")));
       b.append(top, el("span", "en", v.gloss), vd, d);
       wrap.append(b);
@@ -135,9 +142,9 @@ function refresh() {
       // squares in display order: each quiz type, English → French then French → English
       const vlabel = [];
       vmark[v.id].forEach((sq, k) => {
-        sq.hidden = (k >> 1) === 2 && !tenseOn(1);
+        sq.hidden = ((k >> 1) === 2 && !tenseOn(1)) || ((k >> 1) === 3 && activeTenses().length < 2);
         if (sq.hidden) return;
-        const on = !!(vocab[v.id] & vbit({ m: k >> 1, d: k & 1 }));
+        const on = hasV({ vi: v.id, m: k >> 1, d: k & 1 });
         vt++;
         if (on) w++;
         sq.className = on ? "on" : "";
@@ -236,6 +243,7 @@ function scoped(items) {
 function pickVocab() {
   let m = +$("selVocab").value;
   if (m === 2 && !tenseOn(1)) m = 1;
+  if (m === 3 && activeTenses().length < 2) m = 0;
   const ds = $("selDir").value === "b" ? [0, 1] : [+$("selDir").value];
   return scoped((tier, todoOnly) => {
     const out = [];
@@ -243,7 +251,7 @@ function pickVocab() {
       if (tier !== null && v.tier !== tier) return;
       ds.forEach(d => {
         const q = { vi: v.id, vocab: true, m, d };
-        if (!todoOnly || !(vocab[v.id] & vbit(q))) out.push(q);
+        if (!todoOnly || !hasV(q)) out.push(q);
       });
     });
     return out;
@@ -263,14 +271,14 @@ function ask() {
   const tag = $("qTag");
   tag.hidden = true;
   $("qNext").hidden = true;
-  const mc = !!q.vocab && q.m === 0;
+  const mc = !!q.vocab && (q.m === 0 || q.m === 3);
   $("qForm").hidden = mc;
   $("qChoices").hidden = !mc;
   $("subjects").hidden = !!q.vocab || d !== 0;
   $("qCount").textContent = (round.i + 1) + " of " + round.qs.length;
   $("qFb").className = "";
   $("qFb").replaceChildren();
-  if (mc) return askVocab(q, v);
+  if (mc) return q.m === 3 ? askTense(q, v) : askVocab(q, v);
   if (q.vocab) setTyped(q, v); else setConj(q, v);
   $("qPrompt").textContent = current.prompt;
   const input = $("qIn");
@@ -344,6 +352,34 @@ function askVocab(q, v) {
     b.append(el("kbd", null, String(i + 1)), text(o));
     if (o === v) b.dataset.right = "1";
     b.onclick = () => choose(b, o === v, text(o));
+    host.append(b);
+  });
+  phase = "choose";
+  host.firstChild.focus();
+}
+
+// Multiple choice on tense: one form of a verb, and the same verb and person in each tense in use.
+function askTense(q, v) {
+  const tenses = activeTenses(), pick = a => a[Math.floor(Math.random() * a.length)];
+  if (q.t === undefined || !tenses.includes(q.t)) q.t = pick(tenses);
+  if (q.p === undefined) q.p = pick(persons(v));
+  const toEn = q.d === 1, english = {};
+  tenses.forEach(t => { english[t] = pick(enChoice(v, t, q.p, q.g, tenses)); });
+  const text = t => (toEn ? english[t] : fr(v, t, q.p, q.g).show);
+  $("qMeta").textContent = "Vocabulary · " + DIR[q.d];
+  $("qSub").textContent = "Which one matches?";
+  $("accents").hidden = true;
+  current = { prompt: toEn ? fr(v, q.t, q.p, q.g).show : english[q.t] + (v.hint ? " (" + v.hint + ")" : ""),
+              answer: { show: text(q.t) + " (" + TENSE[q.t] + ")" } };
+  $("qPrompt").textContent = current.prompt;
+  const host = $("qChoices");
+  host.replaceChildren();
+  shuffle([q.t].concat(shuffle(tenses.filter(t => t !== q.t)).slice(0, 3))).forEach((t, i) => {
+    const b = el("button", "choice");
+    b.type = "button";
+    b.append(el("kbd", null, String(i + 1)), text(t));
+    if (t === q.t) b.dataset.right = "1";
+    b.onclick = () => choose(b, t === q.t, text(t));
     host.append(b);
   });
   phase = "choose";
@@ -475,7 +511,7 @@ $("loadCode").onclick = () => {
 };
 $("reset").onclick = () => {
   if (!confirm("Clear all progress on this device?")) return;
-  prog.fill(0); vocab.fill(0); save(); refresh(); say("Progress cleared.");
+  prog.fill(0); vocab.fill(0); vocab2.fill(0); save(); refresh(); say("Progress cleared.");
 };
 
 TENSE.forEach((_, t) => { $("tense" + t).onchange = () => { saveTenses(); applyTenses(); }; });
