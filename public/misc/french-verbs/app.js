@@ -1,10 +1,10 @@
 (function () {
 "use strict";
-const { TIERS, VERBS, fr, en, enChoice, frInf, enInf, checkFr, checkEn, norm } = window.FV;
+const { TIERS, VERBS, fr, en, frInf, enInf, checkFr, checkEn, norm } = window.FV;
 const TENSE = ["présent", "passé composé", "imparfait"];
 const NS = TENSE.length * 2; // conjugation drills per verb: each tense in two directions
 const DIR = ["English → French", "French → English"];
-const VMODE = ["multiple choice", "typed", "past infinitive", "which tense"];
+const VMODE = ["multiple choice", "typed", "past infinitive", "multiple choice in the imparfait"];
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
@@ -21,7 +21,7 @@ const B64 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_";
 const prog = new Uint8Array(VERBS.length * NS);
 // Vocabulary: six bits per verb, one per quiz (mode 0 multiple choice, 1 typed, 2 typed past infinitive; two directions).
 const vocab = new Uint8Array(VERBS.length);
-const vocab2 = new Uint8Array(VERBS.length); // mode 3 (which tense), two bits per verb
+const vocab2 = new Uint8Array(VERBS.length); // mode 3 (multiple choice in the imparfait), two bits per verb
 const varr = q => (q.m === 3 ? vocab2 : vocab);
 const vbit = q => 1 << ((q.m % 3) * 2 + (q.d === 1 ? 0 : 1));
 const hasV = q => !!(varr(q)[q.vi] & vbit(q));
@@ -92,8 +92,8 @@ function applyTenses() {
   const past = tenseOn(1), sel = $("selVocab");
   sel.querySelector('option[value="2"]').disabled = !past;
   if (!past && sel.value === "2") sel.value = "1";
-  sel.querySelector('option[value="3"]').disabled = activeTenses().length < 2; // nothing to tell apart with one tense
-  if (activeTenses().length < 2 && sel.value === "3") sel.value = "0";
+  sel.querySelector('option[value="3"]').disabled = !tenseOn(2);
+  if (!tenseOn(2) && sel.value === "3") sel.value = "0";
   $("conjBtn").disabled = !TENSE.some((_, t) => tenseOn(t));
   refresh();
 }
@@ -142,7 +142,7 @@ function refresh() {
       // squares in display order: each quiz type, English → French then French → English
       const vlabel = [];
       vmark[v.id].forEach((sq, k) => {
-        sq.hidden = ((k >> 1) === 2 && !tenseOn(1)) || ((k >> 1) === 3 && activeTenses().length < 2);
+        sq.hidden = ((k >> 1) === 2 && !tenseOn(1)) || ((k >> 1) === 3 && !tenseOn(2));
         if (sq.hidden) return;
         const on = hasV({ vi: v.id, m: k >> 1, d: k & 1 });
         vt++;
@@ -243,7 +243,7 @@ function scoped(items) {
 function pickVocab() {
   let m = +$("selVocab").value;
   if (m === 2 && !tenseOn(1)) m = 1;
-  if (m === 3 && activeTenses().length < 2) m = 0;
+  if (m === 3 && !tenseOn(2)) m = 0;
   const ds = $("selDir").value === "b" ? [0, 1] : [+$("selDir").value];
   return scoped((tier, todoOnly) => {
     const out = [];
@@ -278,7 +278,7 @@ function ask() {
   $("qCount").textContent = (round.i + 1) + " of " + round.qs.length;
   $("qFb").className = "";
   $("qFb").replaceChildren();
-  if (mc) return q.m === 3 ? askTense(q, v) : askVocab(q, v);
+  if (mc) return q.m === 3 ? askImp(q, v) : askVocab(q, v);
   if (q.vocab) setTyped(q, v); else setConj(q, v);
   $("qPrompt").textContent = current.prompt;
   const input = $("qIn");
@@ -358,28 +358,32 @@ function askVocab(q, v) {
   host.firstChild.focus();
 }
 
-// Multiple choice on tense: one form of a verb, and the same verb and person in each tense in use.
-function askTense(q, v) {
-  const tenses = activeTenses(), pick = a => a[Math.floor(Math.random() * a.length)];
-  if (q.t === undefined || !tenses.includes(q.t)) q.t = pick(tenses);
+// Multiple choice in the imparfait: one imparfait form, and the same person of three other verbs.
+function askImp(q, v) {
+  const pick = a => a[Math.floor(Math.random() * a.length)], toEn = q.d === 1;
   if (q.p === undefined) q.p = pick(persons(v));
-  const toEn = q.d === 1, english = {};
-  tenses.forEach(t => { english[t] = pick(enChoice(v, t, q.p, q.g, tenses)); });
-  const text = t => (toEn ? english[t] : fr(v, t, q.p, q.g).show);
+  const wording = {}; // one English wording per verb, kept for the whole question
+  const eng = o => wording[o.id] || (wording[o.id] = pick(en(o, 2, q.p, q.g).prompts));
+  const text = o => (toEn ? eng(o) : fr(o, 2, q.p, q.g).show);
   $("qMeta").textContent = "Vocabulary · " + DIR[q.d];
-  $("qSub").textContent = "Which one matches?";
+  $("qSub").textContent = "imparfait · " + (toEn ? "what does it mean?" : "which one is it?");
   $("accents").hidden = true;
-  current = { prompt: toEn ? fr(v, q.t, q.p, q.g).show : english[q.t] + (v.hint ? " (" + v.hint + ")" : ""),
-              answer: { show: text(q.t) + " (" + TENSE[q.t] + ")" } };
+  current = { prompt: toEn ? fr(v, 2, q.p, q.g).show : eng(v) + (v.hint ? " (" + v.hint + ")" : ""), answer: { show: text(v) } };
   $("qPrompt").textContent = current.prompt;
+  const clash = (a, b) => a.gloss === b.gloss || a.en.some(e => b.en.includes(e));
+  const wrong = [];
+  for (const o of shuffle(VERBS.slice())) {
+    if (wrong.length === 3) break;
+    if (o !== v && !o.only3 === !v.only3 && !clash(o, v) && !wrong.some(x => clash(x, o))) wrong.push(o);
+  }
   const host = $("qChoices");
   host.replaceChildren();
-  shuffle([q.t].concat(shuffle(tenses.filter(t => t !== q.t)).slice(0, 3))).forEach((t, i) => {
+  shuffle([v].concat(wrong)).forEach((o, i) => {
     const b = el("button", "choice");
     b.type = "button";
-    b.append(el("kbd", null, String(i + 1)), text(t));
-    if (t === q.t) b.dataset.right = "1";
-    b.onclick = () => choose(b, t === q.t, text(t));
+    b.append(el("kbd", null, String(i + 1)), text(o));
+    if (o === v) b.dataset.right = "1";
+    b.onclick = () => choose(b, o === v, text(o));
     host.append(b);
   });
   phase = "choose";
