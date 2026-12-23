@@ -43,8 +43,8 @@
   .opts { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; font-size: .9rem; color: var(--muted); }
   .opts label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
   .legend { font-size: .9rem; }
-  .dots i, .dots b { cursor: help; }
-  .legend i, .dots i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  #tip { position: fixed; z-index: 20; transform: translate(-50%, -100%); background: var(--ink); color: var(--bg); font-size: .82rem; padding: 4px 9px; border-radius: 6px; white-space: nowrap; pointer-events: none; }
+  .dots i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
   .legend i { margin: 0 3px 0 10px; }
   i.l1 { background: var(--l1); } i.l2 { background: var(--l2); } i.l3 { background: var(--l3); }
 
@@ -58,9 +58,9 @@
   .chip .fr { font-weight: 600; }
   .chip .en { color: var(--muted); font-size: .82rem; }
   .e { color: var(--etre); font-size: .75rem; font-weight: 700; margin-left: 4px; }
-  .dots { display: flex; gap: 3px; margin-top: 4px; }
+  .dots { display: flex; gap: 4px; margin-top: 4px; }
   .dots i:nth-of-type(3) { margin-left: 5px; }
-  .dots b, b.sq { display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: var(--line); }
+  .dots b { display: inline-block; width: 11px; height: 11px; border-radius: 2px; background: var(--line); }
   .dots b:nth-of-type(2n+3) { margin-left: 5px; }
   b.sq { margin: 0 3px 0 10px; }
   .dots b.on, b.sq.on { background: hsl(135, 60%, 45%); }
@@ -209,6 +209,7 @@
     </div>
   </div>
 </main>
+<div id="tip" role="tooltip" hidden></div>
 
 
 <script src="verbs.js"></script>
