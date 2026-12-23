@@ -248,7 +248,7 @@ function buildPresent(inf, spec) {
   const nous = /ger$/.test(inf) ? stem + "eons" : /cer$/.test(inf) ? stem.slice(0, -1) + "çons" : stem + "ons";
   const mk = s => [s + "e", s + "es", s + "e", nous, stem + "ez", s + "ent"];
   const main = mk(a || stem), alt = b ? mk(b) : null;
-  return { pres: main.map((f, i) => (alt && alt[i] !== f ? [f, alt[i]] : [f])), pp: stem + "é", boot: !!a }; // boot: the stem changes outside nous/vous
+  return { pres: main.map((f, i) => (alt && alt[i] !== f ? [f, alt[i]] : [f])), pp: stem + "é", boot: !!a, soft: /ger$/.test(inf) ? "g" : /cer$/.test(inf) ? "ç" : "" }; // boot: the stem changes outside nous/vous; soft: mangeons, commençons
 }
 
 // Imparfait: the nous form of the présent minus -ons, plus -ais -ais -ait -ions -iez -aient.
