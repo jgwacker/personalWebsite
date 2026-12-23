@@ -166,6 +166,7 @@ const slotText = (vi, s) => bits(mask(vi, s)) + " of " + bits(full(VERBS[vi])) +
 function refresh() {
   let all = 0, got = 0, words = 0, wordsAll = 0;
   const shown = new Set(kindBoxes().filter(r => r.checked).map(r => +r.value)); // read once: this runs after every answer
+  const dsel = $("selDir").value, dirOn = d => dsel === "b" || +dsel === d; // marks for the direction not in scope are hidden
   TIERS.forEach(tier => {
     let n = 0, k = 0, forms = 0, formsGot = 0, w = 0, vt = 0, part = 0;
     tier.groups.forEach(g => g.verbs.forEach(v => {
@@ -174,7 +175,7 @@ function refresh() {
       const vlabel = [];
       vmark[v.id].forEach((sq, k) => {
         const on = hasV({ vi: v.id, m: k >> 1, d: k & 1 });
-        sq.hidden = !shown.has(k >> 1); // only the quiz types that are checked are shown
+        sq.hidden = !shown.has(k >> 1) || !dirOn(k & 1); // only the quiz types that are checked are shown
         wordsAll++;
         if (on) words++;
         if (!sq.hidden) { vt++; if (on) w++; }
@@ -185,7 +186,7 @@ function refresh() {
       vmark[v.id][0].parentNode.setAttribute("aria-label", vlabel.join(", "));
       const label = [];
       for (let s = 0; s < NS; s++) {
-        dots[v.id][s].hidden = !tenseOn(s >> 1);
+        dots[v.id][s].hidden = !tenseOn(s >> 1) || !dirOn(s & 1);
         if (dots[v.id][s].hidden) continue;
         n++;
         const m = mask(v.id, s), f = full(v);
@@ -620,7 +621,7 @@ loadTenses();
 loadKinds();
 kindBoxes().forEach(r => { r.onchange = () => { saveKinds(); syncKinds(); refresh(); }; });
 [["rTier", "selTier"], ["rDir", "selDir"]].forEach(([name, sel]) => { // the buttons set the hidden menus the code reads
-  document.querySelectorAll('input[name="' + name + '"]').forEach(r => { r.onchange = () => { if (r.checked) $(sel).value = r.value; }; });
+  document.querySelectorAll('input[name="' + name + '"]').forEach(r => { r.onchange = () => { if (r.checked) $(sel).value = r.value; refresh(); }; });
 });
 applyTenses();
 window.FV._round = () => ({ round, current, phase }); // for tests
