@@ -146,7 +146,7 @@ nettoyer|to clean|clean|er:nettoi
 ranger|to tidy up|tidy up,tidy,put away|er
 laver|to wash|wash|er
 tourner|to turn|turn|er
-traverser|to cross|cross|er
+traverser|to cross|cross,traverse|er
 continuer|to continue|continue|er
 rentrer|to go home|go home,come home,return|er|e
 retourner|to go back|go back,return|er|e
