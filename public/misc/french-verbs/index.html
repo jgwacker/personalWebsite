@@ -43,6 +43,7 @@
   .opts { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; font-size: .9rem; color: var(--muted); }
   .opts label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
   .legend { font-size: .9rem; }
+  .dots i, .dots b { cursor: help; }
   .legend i, .dots i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
   .legend i { margin: 0 3px 0 10px; }
   i.l1 { background: var(--l1); } i.l2 { background: var(--l2); } i.l3 { background: var(--l3); }
@@ -54,7 +55,6 @@
   .meter i { display: block; height: 100%; width: 0; background: var(--l2); transition: width .2s; }
   .chips { display: flex; flex-wrap: wrap; gap: 7px; }
   .chip { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px 7px; text-align: left; line-height: 1.25; display: grid; gap: 1px; }
-  .chip:hover { border-color: var(--accent); }
   .chip .fr { font-weight: 600; }
   .chip .en { color: var(--muted); font-size: .82rem; }
   .e { color: var(--etre); font-size: .75rem; font-weight: 700; margin-left: 4px; }
@@ -106,17 +106,7 @@
   #sMiss s { color: var(--bad-ink); }
   .srow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 
-  /* verb dialog */
-  dialog { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 22px; width: min(560px, calc(100vw - 24px)); }
-  dialog::backdrop { background: rgba(0, 0, 0, .45); }
-  dialog table { border-collapse: collapse; width: 100%; margin: 12px 0 16px; }
-  dialog th { text-align: left; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 4px 8px 4px 0; }
-  dialog td { padding: 4px 8px 4px 0; border-top: 1px solid var(--line); }
-  #vdDrills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .drill { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; text-align: left; display: grid; }
-  .drill:hover { border-color: var(--accent); }
-  .drill small { color: var(--muted); }
-  @media (max-width: 480px) { #vdDrills { grid-template-columns: 1fr; } #qPrompt { font-size: 1.5rem; } }
+  @media (max-width: 480px) { #qPrompt { font-size: 1.5rem; } }
 </style>
 </head>
 <body>
@@ -220,19 +210,6 @@
   </div>
 </main>
 
-<dialog id="vd" aria-labelledby="vdTitle">
-  <div class="qtop">
-    <h2 id="vdTitle"></h2>
-    <button class="plain" type="button" id="vdClose">Close</button>
-  </div>
-  <p id="vdGloss" class="lede" style="margin-top:4px"></p>
-  <table>
-    <thead><tr id="vdHead"></tr></thead>
-    <tbody id="vdRows"></tbody>
-  </table>
-  <h3 style="margin-top:0">Drill this verb</h3>
-  <div id="vdDrills"></div>
-</dialog>
 
 <script src="verbs.js"></script>
 <script src="app.js"></script>
