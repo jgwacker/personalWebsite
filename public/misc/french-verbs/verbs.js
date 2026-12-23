@@ -73,7 +73,7 @@ boire|to drink|drink|x:bois bois boit buvons buvez boivent:bu
 vivre|to live|live|x:vis vis vit vivons vivez vivent:vécu
 ouvrir|to open|open|x:ouvre ouvres ouvre ouvrons ouvrez ouvrent:ouvert
 dormir|to sleep|sleep|x:dors dors dort dormons dormez dorment:dormi
-comprendre|to understand|understand|x:comprends comprends comprend comprenons comprenez comprennent:compris
+comprendre|to understand|understand,comprehend|x:comprends comprends comprend comprenons comprenez comprennent:compris
 apprendre|to learn|learn|x:apprends apprends apprend apprenons apprenez apprennent:appris
 devenir|to become|become|x:deviens deviens devient devenons devenez deviennent:devenu|e
 revenir|to come back|come back,return|x:reviens reviens revient revenons revenez reviennent:revenu|e
