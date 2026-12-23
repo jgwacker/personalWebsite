@@ -1,6 +1,6 @@
 // Verb data and conjugation engine. Works in the browser (window.FV) and in node (module.exports).
 // Line format: name|gloss|english alternates|spec|flags
-//   spec: er[:bootStem[:altBootStem]] | ir | re | x:six present forms (or one):past participle
+//   spec: er[:bootStem[:altBootStem]] | ir | re | x:six present forms (or one):past participle[:imparfait stem]
 //   flags: e = être in passé composé, 3 = il form only, n = no participle agreement
 (function (root) {
 "use strict";
@@ -24,7 +24,7 @@ voir|to see|see|x:vois vois voit voyons voyez voient:vu
 mettre|to put|put|x:mets mets met mettons mettez mettent:mis
 partir|to leave (set off)|leave|x:pars pars part partons partez partent:parti|e
 sortir|to go out|go out|x:sors sors sort sortons sortez sortent:sorti|e
-falloir|to be necessary|be necessary|x:faut:fallu|3`]] },
+falloir|to be necessary|be necessary|x:faut:fallu:fall|3`]] },
 
   { title: "Tier 2: everyday verbs",
     goal: "Use them in speaking and writing without looking anything up.",
@@ -196,7 +196,7 @@ suivre|to follow|follow|x:suis suis suit suivons suivez suivent:suivi
 rire|to laugh|laugh|x:ris ris rit rions riez rient:ri
 sourire|to smile|smile|x:souris souris sourit sourions souriez sourient:souri
 plaire (à)|to please|please|x:plais plais plaît plaisons plaisez plaisent:plu
-pleuvoir|to rain|rain|x:pleut:plu|3
+pleuvoir|to rain|rain|x:pleut:plu:pleuv|3
 permettre|to allow|allow,permit,let|x:permets permets permet permettons permettez permettent:permis
 promettre|to promise|promise|x:promets promets promet promettons promettez promettent:promis
 battre|to beat|beat|x:bats bats bat battons battez battent:battu
@@ -232,11 +232,11 @@ const REFL = ["me", "te", "se", "nous", "vous", "se"];
 const vow = s => /^[aeiouyhâàéèêëîïôûùœ]/i.test(s);
 
 function buildPresent(inf, spec) {
-  const [type, a, b] = spec.split(":");
+  const [type, a, b, impStem] = spec.split(":");
   const stem = inf.slice(0, -2);
   if (type === "x") {
     const f = a.split(" ");
-    return { pres: (f.length === 1 ? Array(6).fill(f[0]) : f).map(x => [x]), pp: b };
+    return { pres: (f.length === 1 ? Array(6).fill(f[0]) : f).map(x => [x]), pp: b, impStem };
   }
   if (type === "ir") {
     return { pres: ["is", "is", "it", "issons", "issez", "issent"].map(e => [stem + e]), pp: stem + "i" };
@@ -248,6 +248,14 @@ function buildPresent(inf, spec) {
   const mk = s => [s + "e", s + "es", s + "e", nous, stem + "ez", s + "ent"];
   const main = mk(a || stem), alt = b ? mk(b) : null;
   return { pres: main.map((f, i) => (alt && alt[i] !== f ? [f, alt[i]] : [f])), pp: stem + "é" };
+}
+
+// Imparfait: the nous form of the présent minus -ons, plus -ais -ais -ait -ions -iez -aient.
+// Before -ions/-iez, "mange-" drops its e and "commenç-" goes back to c.
+function buildImp(nous, stemOverride) {
+  const s = stemOverride || (nous === "sommes" ? "ét" : nous.slice(0, -3));
+  const soft = /ge$/.test(s) ? s.slice(0, -1) : /ç$/.test(s) ? s.slice(0, -1) + "c" : s;
+  return ["ais", "ais", "ait", "ions", "iez", "aient"].map(e => (e[0] === "i" ? soft : s) + e);
 }
 
 const VERBS = [];
@@ -264,13 +272,14 @@ const TIERS = RAW.map((t, ti) => ({
         id: VERBS.length, name, inf, gloss, hint, en: enList.split(","), tier: ti, refl,
         etre: flags.includes("e"), only3: flags.includes("3"), noAgree: flags.includes("n")
       }, buildPresent(inf, spec));
+      v.imp = buildImp(v.pres[3][0], v.impStem);
       VERBS.push(v);
       return v;
     })
   }))
 }));
 
-// tense: 0 présent, 1 passé composé. p: person 0-5. g: "m", "f", or "x" (show both, for tables)
+// tense: 0 présent, 1 passé composé, 2 imparfait. p: person 0-5. g: "m", "f", or "x" (show both, for tables)
 function fr(v, tense, p, g) {
   if (v.only3) { p = 2; g = "m"; }
   const subj = ["je", "tu", g === "f" ? "elle" : g === "x" ? "il/elle" : "il", "nous", "vous",
@@ -281,6 +290,10 @@ function fr(v, tense, p, g) {
   if (tense === 0) {
     const accept = v.pres[p].map(f => join(rf(f)));
     return { show: accept[0], accept };
+  }
+  if (tense === 2) {
+    const f = join(rf(v.imp[p]));
+    return { show: f, accept: [f] };
   }
   const be = v.etre || v.refl, aux = (be ? ETRE : AVOIR)[p], pp = v.pp;
   let forms = [pp], show = pp;
@@ -314,7 +327,7 @@ const EN_IRR = {
 };
 const EN_ALT = { travel: "travelled", dream: "dreamt", learn: "learnt", smell: "smelt", get: "got", show: "showed" };
 const DBL = new Set("stop chat shop plan prefer permit drop cut put sit win swim run get let begin forget set shut".split(" "));
-const MODAL = { pouvoir: ["can", "could"], devoir: ["must", null] };
+const MODAL = { pouvoir: ["can", "could", "could"], devoir: ["must", null, null] };
 const BE = ["am", "are", "is", "are", "are", "are"];
 // Verbs English does not normally put in the "-ing" form ("I know", not "I am knowing").
 const STATIVE = new Set("have|have to|know|want|like|love|adore|hate|detest|prefer|believe|understand|seem|cost|see|hear|remember|recognize|lack|please|last".split("|"));
@@ -356,6 +369,13 @@ function en(v, tense, p, g) {
         preds.push(BE[p] + " " + ing(w) + tail);
         preds.push((p === 2 ? "does " : "do ") + w + tail);
       }
+    } else if (tense === 2) {
+      const was = p === 0 || p === 2 ? "was" : "were";
+      if (w === "be") preds.push(was + tail, "used to be" + tail, "would be" + tail);
+      else {
+        preds.push(was + " " + ing(w) + tail, "used to " + w + tail, "would " + w + tail);
+        pasts(w).past.forEach(x => preds.push(x + tail));
+      }
     } else {
       const have = p === 2 ? "has" : "have";
       if (w === "be") { preds.push((p === 0 || p === 2 ? "was" : "were") + tail); preds.push(have + " been" + tail); }
@@ -372,13 +392,20 @@ function en(v, tense, p, g) {
   const accept = [];
   subs.forEach(s => preds.forEach(q => accept.push((s + " " + q).toLowerCase())));
   // English wordings that all map to this one French form, for use as prompts:
-  // "I sing" / "I am singing" for the présent, "I sang" / "I have sung" for the passé composé.
+  // "I sing" / "I am singing" for the présent, "I sang" / "I have sung" for the passé composé,
+  // "I was singing" / "I used to sing" for the imparfait ("I knew" for verbs with no -ing form).
   const ph = v.en[0], sp = ph.indexOf(" "), w = sp < 0 ? ph : ph.slice(0, sp), tail = sp < 0 ? "" : ph.slice(sp);
+  const stative = STATIVE.has(ph) || (w !== "have" && STATIVE.has(w));
   let forms;
   if (tense === 0) {
     forms = w === "be" ? [BE[p] + tail] : [(p === 2 ? s3(w) : w) + tail];
-    if (w !== "be" && !STATIVE.has(ph) && !(w !== "have" && STATIVE.has(w))) forms.push(BE[p] + " " + ing(w) + tail);
+    if (w !== "be" && !stative) forms.push(BE[p] + " " + ing(w) + tail);
     if (m && m[0]) forms.push(m[0]);
+  } else if (tense === 2) {
+    const was = p === 0 || p === 2 ? "was" : "were";
+    if (w === "be") forms = ph === "be born" ? [was + tail] : [was + tail, "used to be" + tail];
+    else forms = [stative ? pasts(w).past[0] + tail : was + " " + ing(w) + tail, "used to " + w + tail];
+    if (m && m[2]) forms.push(m[2]);
   } else if (w === "be") {
     forms = [(p === 0 || p === 2 ? "was" : "were") + tail];
     if (ph === "be" || ph === "be able to") forms.push((p === 2 ? "has" : "have") + " been" + tail);
