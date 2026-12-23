@@ -8,14 +8,14 @@
 <style>
   :root {
     --bg: #faf8f4; --card: #ffffff; --ink: #1f2430; --muted: #6b7180; --line: #e2ddd3;
-    --accent: #1d4e89; --on-accent: #ffffff; --etre: #b4532a;
+    --accent: #1d4e89; --on-accent: #ffffff; --etre: #b4532a; --boot: #2a7a5a;
     --l1: #e0a93b; --l2: #7cc08a; --l3: #2f7d43;
     --good-bg: #e3f1e6; --good-ink: #1e5a2c; --bad-bg: #fbe6e1; --bad-ink: #8c2a17;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #15181e; --card: #1e222b; --ink: #e8e6e1; --muted: #9aa0ad; --line: #353b49;
-      --accent: #8ab4e8; --on-accent: #10141b; --etre: #e79a76;
+      --accent: #8ab4e8; --on-accent: #10141b; --etre: #e79a76; --boot: #7fd0a8;
       --l1: #c9952f; --l2: #4f9a60; --l3: #8fdb9f;
       --good-bg: #1f3a27; --good-ink: #a9dcb4; --bad-bg: #44231c; --bad-ink: #f3b5a6;
     }
@@ -78,6 +78,7 @@
   .chip .fr { font-weight: 600; }
   .chip .en { color: var(--muted); font-size: .82rem; }
   .e { color: var(--etre); font-size: .75rem; font-weight: 700; margin-left: 4px; }
+  .bt { color: var(--boot); font-size: .75rem; font-weight: 700; margin-left: 4px; }
   .dots { display: flex; gap: 4px; margin-top: 4px; }
   .dots i:nth-of-type(2n+3) { margin-left: 5px; }
   .dots b { display: inline-block; width: 11px; height: 11px; border-radius: 2px; background: var(--line); }
@@ -199,7 +200,7 @@
 
     <div id="tiers"></div>
 
-    <p class="key"><span class="e">ê</span> = takes <b>être</b> in the passé composé (je suis allé). All reflexive verbs take être too (je me suis levé).</p>
+    <p class="key"><span class="e">ê</span> = takes <b>être</b> in the passé composé (je suis allé, je me suis levé). Every reflexive verb does.<br><span class="bt" style="margin-left:0">b</span> = <b>boot verb</b>: a regular -er verb whose stem changes spelling in the je, tu, il and ils forms of the présent (j'achète, nous achetons).</p>
   </div>
 
   <dialog id="table" aria-labelledby="tName">
