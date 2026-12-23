@@ -111,7 +111,7 @@
   #practice { margin: 18px 0 14px; }
   #practice > .panel { margin: 0 0 14px; }
   #progBtn { margin-top: 14px; }
-  #vocabKinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  #vocabKinds, #tenseBoxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
   .tenses { border: 0; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; }
   .tenses legend { float: left; padding: 0; margin-right: 14px; font-size: .85rem; color: var(--muted); }
   .tenses label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
@@ -157,12 +157,6 @@
           <label><input type="radio" name="rDir" value="1"> French → English</label>
         </fieldset>
         <fieldset class="tenses">
-          <legend>Tenses</legend>
-          <label><input type="checkbox" id="tense0" checked> Présent</label>
-          <label><input type="checkbox" id="tense1" checked> Passé composé</label>
-          <label><input type="checkbox" id="tense2" checked> Imparfait</label>
-        </fieldset>
-        <fieldset class="tenses">
           <legend>Accents</legend>
           <label><input type="checkbox" id="optAccent"> Count missing accents as correct</label>
         </fieldset>
@@ -182,7 +176,11 @@
         </div>
         <div class="panel">
           <h2 class="box">Conjugation</h2>
-          <p class="boxnote">Type the form for each person, in the tenses checked above.</p>
+          <fieldset class="tenses" id="tenseBoxes" aria-label="Tenses">
+              <label><input type="checkbox" id="tense0" checked> Présent</label>
+            <label><input type="checkbox" id="tense1" checked> Passé composé</label>
+            <label><input type="checkbox" id="tense2" checked> Imparfait</label>
+          </fieldset>
           <div class="row">
             <button class="primary" type="submit" id="conjBtn">Start conjugation</button>
           </div>
