@@ -37,6 +37,17 @@
 
   .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 18px 0 14px; }
   .total { font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 12px; }
+  .qhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .ptable { overflow-x: auto; margin-bottom: 10px; }
+  #ptab { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: .92rem; }
+  #ptab th, #ptab td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  #ptab thead th, #ptab .grp th { font-size: .8rem; color: var(--muted); font-weight: 600; }
+  #ptab .grp th { padding-top: 16px; }
+  #ptab tbody th { font-weight: 400; }
+  #ptab td { min-width: 96px; }
+  #ptab .pb { height: 4px; border-radius: 2px; background: var(--line); margin-top: 4px; overflow: hidden; }
+  #ptab .pb i { display: block; height: 100%; }
+  .pnote { color: var(--muted); font-size: .85rem; margin-bottom: 18px; }
   .row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
   .row label { display: grid; gap: 3px; font-size: .85rem; color: var(--muted); }
   select { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; color: var(--ink); }
@@ -91,6 +102,16 @@
   .keys button { min-width: 36px; height: 36px; padding: 0 9px; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; }
   .keys button:hover { border-color: var(--accent); }
   .row + .row, .tenses + .row { margin-top: 12px; }
+  .panel .tenses:first-of-type { margin-top: 0; }
+  h2.box { font: 700 .95rem/1.2 inherit; margin: 0 0 10px; }
+  .boxnote { color: var(--muted); font-size: .9rem; margin: 0; }
+  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .modes .panel { margin: 0; display: flex; flex-direction: column; }
+  .modes .panel .row { margin-top: auto; padding-top: 12px; }
+  #practice { margin: 18px 0 14px; }
+  #practice > .panel { margin: 0 0 14px; }
+  #progBtn { margin-top: 14px; }
+  #vocabKinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
   .tenses { border: 0; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; }
   .tenses legend { float: left; padding: 0; margin-right: 14px; font-size: .85rem; color: var(--muted); }
   .tenses label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
@@ -116,62 +137,72 @@
     <h1>French verbs: the 200 to know</h1>
     <p class="lede">A target list for the end of second-year French, in three tiers. Two ways to practice. Vocabulary quizzes ask what each verb means, by multiple choice or by typing, in either direction. Conjugation practice mixes verbs, tenses and persons, and you type the answer.</p>
 
-    <form class="panel" id="practice">
-      <div class="total" id="total"></div>
-      <div class="row">
-        <label>Verbs
-          <select id="selTier">
-            <option value="auto">Next unfinished tier</option>
-            <option value="0">Tier 1</option>
-            <option value="1">Tier 2</option>
-            <option value="2">Tier 3</option>
-            <option value="all">All 200</option>
-          </select>
-        </label>
-        <label>Direction
-          <select id="selDir">
-            <option value="b">Both</option>
-            <option value="0">English → French</option>
-            <option value="1">French → English</option>
-          </select>
-        </label>
+    <form id="practice">
+      <select id="selTier" hidden><option value="auto"></option><option value="0"></option><option value="1"></option><option value="2"></option><option value="all"></option></select>
+      <select id="selDir" hidden><option value="b"></option><option value="0"></option><option value="1"></option></select>
+      <div class="panel">
+        <h2 class="box">Scope</h2>
+        <fieldset class="tenses">
+          <legend>Verbs</legend>
+          <label><input type="radio" name="rTier" value="auto" checked> Next unfinished tier</label>
+          <label><input type="radio" name="rTier" value="0"> Tier 1</label>
+          <label><input type="radio" name="rTier" value="1"> Tier 2</label>
+          <label><input type="radio" name="rTier" value="2"> Tier 3</label>
+          <label><input type="radio" name="rTier" value="all"> All 200</label>
+        </fieldset>
+        <fieldset class="tenses">
+          <legend>Direction</legend>
+          <label><input type="radio" name="rDir" value="b" checked> Both</label>
+          <label><input type="radio" name="rDir" value="0"> English → French</label>
+          <label><input type="radio" name="rDir" value="1"> French → English</label>
+        </fieldset>
+        <fieldset class="tenses">
+          <legend>Tenses</legend>
+          <label><input type="checkbox" id="tense0" checked> Présent</label>
+          <label><input type="checkbox" id="tense1" checked> Past (passé composé, past infinitive)</label>
+          <label><input type="checkbox" id="tense2" checked> Imparfait</label>
+        </fieldset>
+        <fieldset class="tenses">
+          <legend>Accents</legend>
+          <label><input type="checkbox" id="optAccent"> Count missing accents as correct</label>
+        </fieldset>
       </div>
-      <select id="selVocab" hidden>
-        <option value="0">Multiple choice: meaning</option>
-        <option value="3">Multiple choice: imparfait</option>
-        <option value="1">Typed</option>
-        <option value="2">Typed past infinitive</option>
-      </select>
-      <fieldset class="tenses" id="vocabKinds">
-        <legend>Vocabulary quiz</legend>
-        <label><input type="radio" name="vk" value="0" checked> Multiple choice: meaning</label>
-        <label><input type="radio" name="vk" value="3"> Multiple choice: imparfait</label>
-        <label><input type="radio" name="vk" value="1"> Typed</label>
-        <label><input type="radio" name="vk" value="2"> Typed past infinitive (avoir vu)</label>
-      </fieldset>
-      <div class="row">
-        <button class="primary" type="button" id="vocabBtn">Start vocabulary</button>
+      <div class="modes">
+        <div class="panel">
+          <h2 class="box">Vocabulary</h2>
+          <fieldset class="tenses" id="vocabKinds" aria-label="Vocabulary quizzes">
+            <label><input type="checkbox" name="vk" value="0" checked> Multiple choice: meaning</label>
+            <label><input type="checkbox" name="vk" value="3"> Multiple choice: imparfait</label>
+            <label><input type="checkbox" name="vk" value="1"> Typed</label>
+            <label><input type="checkbox" name="vk" value="2"> Typed past infinitive</label>
+          </fieldset>
+          <div class="row">
+            <button class="primary" type="button" id="vocabBtn">Start vocabulary</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2 class="box">Conjugation</h2>
+          <p class="boxnote">Type the form for each person, in the tenses checked above.</p>
+          <div class="row">
+            <button class="primary" type="submit" id="conjBtn">Start conjugation</button>
+          </div>
+        </div>
       </div>
-      <fieldset class="tenses">
-        <legend>Tenses in use</legend>
-        <label><input type="checkbox" id="tense0" checked> Présent</label>
-        <label><input type="checkbox" id="tense1" checked> Past (passé composé, past infinitive)</label>
-        <label><input type="checkbox" id="tense2" checked> Imparfait (and its multiple choice)</label>
-      </fieldset>
-      <div class="row">
-        <button class="primary" type="submit" id="conjBtn">Start conjugation</button>
-      </div>
-      <div class="opts">
-        <label><input type="checkbox" id="optAccent"> Count missing accents as correct</label>
-      </div>
+      <button class="plain" type="button" id="progBtn">Progress</button>
     </form>
 
     <div id="tiers"></div>
 
     <p class="key"><span class="e">ê</span> = takes <b>être</b> in the passé composé (je suis allé). All reflexive verbs take être too (je me suis levé).</p>
+  </div>
 
+  <div id="progress" hidden>
+    <div class="qhead"><h1>Progress</h1><button class="plain" type="button" id="pBack">Back to the list</button></div>
+    <div class="total" id="total"></div>
+    <div class="ptable"><table id="ptab"></table></div>
+    <p class="pnote">Vocabulary rows count verbs answered correctly. Conjugation rows count forms: one for each person of each verb. Only the tenses in use are shown.</p>
     <details>
-      <summary>Progress, backup and reset</summary>
+      <summary>Backup and reset</summary>
       <p style="margin-top:10px">Progress is saved in a cookie in this browser. To move it to another device, copy this code and load it there.</p>
       <div class="row">
         <input id="code" aria-label="Progress code" spellcheck="false" autocomplete="off">
