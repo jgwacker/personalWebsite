@@ -91,6 +91,17 @@ function loadTenses() {
 // Vocabulary quiz types: one checkbox each (value = mode). A session mixes every type that is checked.
 const kindBoxes = () => [...document.querySelectorAll('input[name="vk"]')];
 const kinds = () => kindBoxes().filter(r => r.checked && !r.disabled).map(r => +r.value);
+// The checked quiz types are remembered like the tenses (cookie and localStorage "fvk", the checked values).
+function saveKinds() {
+  const v = kindBoxes().filter(r => r.checked).map(r => r.value).join("") || "-";
+  document.cookie = "fvk=" + v + "; max-age=31536000; path=/; SameSite=Lax";
+  try { localStorage.setItem("fvk", v); } catch (e) {}
+}
+function loadKinds() {
+  let v = (document.cookie.match(/(?:^|; )fvk=([0-9-]*)/) || [])[1];
+  if (!v) { try { v = localStorage.getItem("fvk"); } catch (e) {} }
+  if (v) kindBoxes().forEach(r => { r.checked = v.includes(r.value); });
+}
 const syncKinds = () => { $("vocabBtn").disabled = !kinds().length; };
 function applyTenses() {
   syncKinds();
@@ -135,6 +146,7 @@ const slotText = (vi, s) => bits(mask(vi, s)) + " of " + bits(full(VERBS[vi])) +
 
 function refresh() {
   let all = 0, got = 0, words = 0, wordsAll = 0;
+  const shown = new Set(kindBoxes().filter(r => r.checked).map(r => +r.value)); // read once: this runs after every answer
   TIERS.forEach(tier => {
     let n = 0, k = 0, forms = 0, formsGot = 0, w = 0, vt = 0;
     tier.groups.forEach(g => g.verbs.forEach(v => {
@@ -143,8 +155,10 @@ function refresh() {
       const vlabel = [];
       vmark[v.id].forEach((sq, k) => {
         const on = hasV({ vi: v.id, m: k >> 1, d: k & 1 });
-        vt++;
-        if (on) w++;
+        sq.hidden = !shown.has(k >> 1); // only the quiz types that are checked are shown
+        wordsAll++;
+        if (on) words++;
+        if (!sq.hidden) { vt++; if (on) w++; }
         sq.className = on ? "on" : "";
         sq.dataset.tip = "Vocabulary, " + VMODE[k >> 1] + ", " + DIR[k & 1] + ": " + (on ? "right" : "not yet");
         vlabel.push(VMODE[k >> 1] + " " + DIR[k & 1] + ": " + (on ? "right" : "not yet"));
@@ -168,7 +182,7 @@ function refresh() {
     }));
     tier.countEl.textContent = w + " of " + vt + " vocabulary answers · " + k + " of " + n + " conjugation drills";
     tier.bar.style.width = (forms ? 100 * formsGot / forms : 0) + "%";
-    all += n; got += k; words += w; wordsAll += vt;
+    all += n; got += k;
   });
   $("total").textContent = words + " of " + wordsAll + " vocabulary answers right · " + got + " of " + all + " conjugation drills complete";
   if (!$("progress").hidden) renderProgress();
@@ -555,7 +569,8 @@ $("reset").onclick = () => {
 TENSE.forEach((_, t) => { $("tense" + t).onchange = () => { saveTenses(); applyTenses(); }; });
 load();
 loadTenses();
-kindBoxes().forEach(r => { r.onchange = syncKinds; });
+loadKinds();
+kindBoxes().forEach(r => { r.onchange = () => { saveKinds(); syncKinds(); refresh(); }; });
 [["rTier", "selTier"], ["rDir", "selDir"]].forEach(([name, sel]) => { // the buttons set the hidden menus the code reads
   document.querySelectorAll('input[name="' + name + '"]').forEach(r => { r.onchange = () => { if (r.checked) $(sel).value = r.value; }; });
 });
