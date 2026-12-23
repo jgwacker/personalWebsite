@@ -416,30 +416,6 @@ function en(v, tense, p, g) {
   return { show: subs[0] + " " + preds[0], accept, prompts: forms.map(q => subs[0] + " " + q) };
 }
 
-// English wordings for the "which tense" quiz. Each tense in use needs a wording that no other tense in
-// use could also mean. The présent picks first, then the imparfait, then the passé composé, so "he knew"
-// and "I was" go to the imparfait and the passé composé shows "he has known", "I have been". Where that
-// would leave a tense with nothing ("he was born"), the passé composé picks before the imparfait.
-function enChoice(v, tense, p, g, tenses) {
-  const cand = t => {
-    const E = en(v, t, p, g), out = E.prompts.slice(), sub = out[0].split(" ")[0];
-    const extra = t === 2 && E.accept.find(a => a.startsWith(sub.toLowerCase() + " used to "));
-    if (extra && !out.includes(sub + extra.slice(sub.length))) out.push(sub + extra.slice(sub.length));
-    return out;
-  };
-  const assign = order => {
-    const taken = new Set(), res = {};
-    order.filter(t => tenses.includes(t)).forEach(t => {
-      res[t] = cand(t).filter(x => !taken.has(x));
-      cand(t).forEach(x => taken.add(x));
-    });
-    return res;
-  };
-  let res = assign([0, 2, 1]);
-  if (tenses.some(t => !res[t].length)) res = assign([0, 1, 2]);
-  return res[tense].length ? res[tense] : cand(tense);
-}
-
 // ---------- Infinitives (vocabulary quizzes) ----------
 // past false: "essayer" / "to try".  past true: "avoir essayé" / "to have tried".
 function frInf(v, past) {
@@ -483,7 +459,7 @@ function checkEn(input, accept) {
   return [s.replace(/'s\b/g, " is"), s.replace(/'s\b/g, " has")].some(c => accept.includes(c));
 }
 
-const api = { TIERS, VERBS, fr, en, enChoice, frInf, enInf, checkFr, checkEn, norm };
+const api = { TIERS, VERBS, fr, en, frInf, enInf, checkFr, checkEn, norm };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 else root.FV = api;
 })(typeof window !== "undefined" ? window : globalThis);
