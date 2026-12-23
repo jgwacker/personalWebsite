@@ -326,7 +326,7 @@ function pickVocab() {
 }
 
 function startRound(items) {
-  round = { i: 0, done: 0, miss: [], qs: shuffle(items.map(q => Object.assign({}, q, { g: Math.random() < 0.5 ? "m" : "f" }))) };
+  round = { i: 0, done: 0, miss: [], qs: shuffle(items.map(q => Object.assign({}, q, { g: Math.random() < 0.5 ? "m" : "f", n: Math.random() < 0.5 ? "s" : "p" }))) };
   $("qCard").hidden = false;
   $("qSummary").hidden = true;
   show("quiz");
@@ -376,20 +376,27 @@ function setTyped(q, v) {
 
 function setConj(q, v) {
   const { t, d } = q, tag = $("qTag");
-  const F = fr(v, t, q.p, q.g), E = en(v, t, q.p, q.g);
+  const F = fr(v, t, q.p, q.g, q.n), E = en(v, t, q.p, q.g);
   $("qMeta").textContent = "Conjugation · " + DIR[d];
   $("accents").hidden = d !== 0;
   if (d === 0) {
     // With the French verb hidden, a synonym from the list is also right (aimer for "love", connaître for "know").
     let accept = F.accept;
     VERBS.forEach(o => {
-      if (o !== v && o.only3 === v.only3 && o.en.includes(v.en[0])) accept = accept.concat(fr(o, t, q.p, q.g).accept);
+      if (o !== v && o.only3 === v.only3 && o.en.includes(v.en[0])) accept = accept.concat(fr(o, t, q.p, q.g, q.n).accept);
     });
     const wording = E.prompts[Math.floor(Math.random() * E.prompts.length)];
     current = { prompt: wording + (v.hint ? " (" + v.hint + ")" : ""), answer: { show: F.show, accept }, own: F.accept };
     $("qSub").textContent = TENSE[t];
-    const who = v.only3 ? "it = il" : q.p === 1 ? "you = tu" : q.p === 4 ? "you = vous"
-      : q.p === 5 ? "they = " + (q.g === "f" ? "elles" : "ils") : "";
+    // Where the participle agrees (être verbs in the passé composé), say who the subject is: one form is right.
+    const agree = t === 1 && (v.etre || v.refl) && !v.noAgree, fem = q.g === "f";
+    const one = fem ? "a woman" : "a man", many = fem ? "women" : "men";
+    const who = v.only3 ? "it = il"
+      : q.p === 0 ? (agree ? "I = " + one : "")
+      : q.p === 1 ? "you = tu" + (agree ? ", " + one : "")
+      : q.p === 3 ? (agree ? "we = " + many : "")
+      : q.p === 4 ? "you = vous" + (agree ? ", " + (q.n === "p" ? "several " + many : "one " + (fem ? "woman" : "man")) : "")
+      : q.p === 5 ? "they = " + (fem ? "elles" : "ils") : "";
     if (who) { tag.textContent = who; tag.hidden = false; }
   } else {
     current = { prompt: F.show, answer: E };
