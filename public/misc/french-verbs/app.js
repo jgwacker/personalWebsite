@@ -1,6 +1,6 @@
 (function () {
 "use strict";
-const { TIERS, VERBS, fr, en, checkFr, checkEn } = window.FV;
+const { TIERS, VERBS, fr, en, frInf, enInf, checkFr, checkEn, norm } = window.FV;
 const TENSE = ["présent", "passé composé"];
 const DIR = ["English → French", "French → English"];
 const $ = id => document.getElementById(id);
@@ -17,21 +17,24 @@ const el = (tag, cls, text) => {
 const CK = "fvp";
 const B64 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_";
 const prog = new Uint8Array(VERBS.length * 4);
-const vocab = new Uint8Array(VERBS.length); // 1 = meaning last answered correctly
+// Vocabulary: six bits per verb, one per quiz (mode 0 multiple choice, 1 typed, 2 typed past infinitive; two directions).
+const vocab = new Uint8Array(VERBS.length);
+const vbit = q => 1 << (q.m * 2 + (q.d === 1 ? 0 : 1));
+const setV = (q, on) => { if (on) vocab[q.vi] |= vbit(q); else vocab[q.vi] &= ~vbit(q); };
 const full = v => (v.only3 ? 4 : 63);
 const mask = (vi, s) => prog[vi * 4 + s] & full(VERBS[vi]);
 const isSet = (vi, s, p) => !!(prog[vi * 4 + s] & (1 << p));
 const setBit = (vi, s, p, on) => { if (on) prog[vi * 4 + s] |= 1 << p; else prog[vi * 4 + s] &= ~(1 << p); };
 const bits = m => { let n = 0; for (; m; m >>= 1) n += m & 1; return n; };
-const encode = () => "2." + Array.from(prog, b => B64[b]).join("") + "." + Array.from(vocab).join("");
+const encode = () => "2." + Array.from(prog, b => B64[b]).join("") + "." + Array.from(vocab, b => B64[b]).join("");
 function decode(str) {
   if (!str) return false;
   str = str.trim();
-  const m2 = /^2\.([0-9a-zA-Z_-]+)(?:\.([01]*))?$/.exec(str);
+  const m2 = /^2\.([0-9a-zA-Z_-]+)(?:\.([0-9a-zA-Z_-]*))?$/.exec(str);
   if (m2) {
     prog.fill(0); vocab.fill(0);
     for (let i = 0; i < prog.length && i < m2[1].length; i++) prog[i] = B64.indexOf(m2[1][i]);
-    for (let i = 0; i < vocab.length && i < (m2[2] || "").length; i++) vocab[i] = +m2[2][i];
+    for (let i = 0; i < vocab.length && i < (m2[2] || "").length; i++) vocab[i] = B64.indexOf(m2[2][i]);
     return true;
   }
   if (str.slice(0, 2) === "1." && /^([0-9a-f]{2})+$/.test(str.slice(2))) { // first version: a 0-3 level per drill
@@ -97,9 +100,10 @@ function refresh() {
     let n = 0, k = 0, forms = 0, formsGot = 0, w = 0;
     tier.groups.forEach(g => g.verbs.forEach(v => {
       let c = 0;
-      const label = ["meaning: " + (vocab[v.id] ? "known" : "not yet")];
-      vmark[v.id].className = vocab[v.id] ? "on" : "";
-      w += vocab[v.id];
+      const vb = bits(vocab[v.id]);
+      const label = ["vocabulary: " + vb + " of 6 right"];
+      vmark[v.id].className = vb === 6 ? "on" : vb ? "some" : "";
+      w += vb;
       for (let s = 0; s < 4; s++) {
         const m = mask(v.id, s), f = full(v);
         dots[v.id][s].className = m === 0 ? "" : m === f ? "l2" : "l1";
@@ -111,11 +115,11 @@ function refresh() {
       n += 4; k += c;
       if (c === 4) done++;
     }));
-    tier.countEl.textContent = w + " of " + (n / 4) + " meanings · " + k + " of " + n + " conjugation drills";
+    tier.countEl.textContent = w + " of " + (n / 4 * 6) + " vocabulary answers · " + k + " of " + n + " conjugation drills";
     tier.bar.style.width = (100 * formsGot / forms) + "%";
     all += n; got += k; words += w;
   });
-  $("total").textContent = words + " of " + VERBS.length + " meanings known · " + got + " of " + all + " conjugation drills complete";
+  $("total").textContent = words + " of " + (VERBS.length * 6) + " vocabulary answers right · " + got + " of " + all + " conjugation drills complete";
   $("code").value = encode();
 }
 
@@ -194,9 +198,19 @@ function scoped(items) {
   return shuffle(c);
 }
 function pickVocab() {
-  return scoped((tier, todoOnly) => VERBS
-    .filter(v => (tier === null || v.tier === tier) && (!todoOnly || !vocab[v.id]))
-    .map(v => ({ vi: v.id, vocab: true })));
+  const m = +$("selVocab").value;
+  const ds = $("selDir").value === "b" ? [0, 1] : [+$("selDir").value];
+  return scoped((tier, todoOnly) => {
+    const out = [];
+    VERBS.forEach(v => {
+      if (tier !== null && v.tier !== tier) return;
+      ds.forEach(d => {
+        const q = { vi: v.id, vocab: true, m, d };
+        if (!todoOnly || !(vocab[v.id] & vbit(q))) out.push(q);
+      });
+    });
+    return out;
+  });
 }
 
 function startRound(items) {
@@ -212,16 +226,47 @@ function ask() {
   const tag = $("qTag");
   tag.hidden = true;
   $("qNext").hidden = true;
-  $("qForm").hidden = !!q.vocab;
-  $("qChoices").hidden = !q.vocab;
+  const mc = !!q.vocab && q.m === 0;
+  $("qForm").hidden = mc;
+  $("qChoices").hidden = !mc;
+  $("subjects").hidden = !!q.vocab || d !== 0;
   $("qCount").textContent = (round.i + 1) + " of " + round.qs.length;
   $("qFb").className = "";
   $("qFb").replaceChildren();
-  if (q.vocab) return askVocab(q, v);
-  const F = fr(v, t, q.p, q.g), E = en(v, t, q.p, q.g);
-  $("qMeta").textContent = DIR[d];
+  if (mc) return askVocab(q, v);
+  if (q.vocab) setTyped(q, v); else setConj(q, v);
+  $("qPrompt").textContent = current.prompt;
+  const input = $("qIn");
+  input.lang = d === 0 ? "fr" : "en";
+  input.value = "";
+  input.readOnly = false;
+  $("qBtn").textContent = "Check";
+  phase = "ask";
+  input.focus();
+}
+
+// Typed vocabulary: the infinitive ("essayer" / "to try") or the past infinitive ("avoir essayé" / "to have tried").
+function setTyped(q, v) {
+  const past = q.m === 2, d = q.d, F = frInf(v, past), E = enInf(v, past);
+  $("qMeta").textContent = "Vocabulary · " + DIR[d];
   $("accents").hidden = d !== 0;
-  $("qIn").lang = d === 0 ? "fr" : "en";
+  $("qSub").textContent = (past ? "past infinitive · " : "") + (d === 0 ? "type the French" : "type the English");
+  if (d === 0) {
+    let accept = F.accept;
+    VERBS.forEach(o => { if (o !== v && o.en.includes(v.en[0])) accept = accept.concat(frInf(o, past).accept); });
+    current = { prompt: E.show, answer: { show: F.show, accept }, own: F.accept };
+  } else {
+    let accept = E.accept; // another verb with the same French form is also right (avoir plu: pleased, rained)
+    VERBS.forEach(o => { if (o !== v && frInf(o, past).accept[0] === F.accept[0]) accept = accept.concat(enInf(o, past).accept); });
+    current = { prompt: F.show, answer: { show: E.show, accept } };
+  }
+}
+
+function setConj(q, v) {
+  const { t, d } = q, tag = $("qTag");
+  const F = fr(v, t, q.p, q.g), E = en(v, t, q.p, q.g);
+  $("qMeta").textContent = "Conjugation · " + DIR[d];
+  $("accents").hidden = d !== 0;
   if (d === 0) {
     // With the French verb hidden, a synonym from the list is also right (aimer for "love", connaître for "know").
     let accept = F.accept;
@@ -237,22 +282,16 @@ function ask() {
     current = { prompt: F.show, answer: E };
     $("qSub").textContent = TENSE[t] + " · answer in English";
   }
-  $("qPrompt").textContent = current.prompt;
-  const input = $("qIn");
-  input.value = "";
-  input.readOnly = false;
-  $("qBtn").textContent = "Check";
-  phase = "ask";
-  input.focus();
 }
 
-// Multiple choice: the French infinitive and four English meanings.
+// Multiple choice: a French infinitive with four English meanings, or a meaning with four French verbs.
 function askVocab(q, v) {
-  $("qMeta").textContent = "Vocabulary";
-  $("qSub").textContent = "What does it mean?";
+  const toEn = q.d === 1, text = o => (toEn ? o.gloss : o.name);
+  $("qMeta").textContent = "Vocabulary · " + DIR[q.d];
+  $("qSub").textContent = toEn ? "What does it mean?" : "Which verb is it?";
   $("accents").hidden = true;
-  $("qPrompt").textContent = v.name;
-  current = { prompt: v.name, answer: { show: v.gloss, accept: [v.gloss] } };
+  current = { prompt: toEn ? v.name : v.gloss, answer: { show: text(v) } };
+  $("qPrompt").textContent = current.prompt;
   const clash = (a, b) => a.gloss === b.gloss || a.en.some(e => b.en.includes(e));
   const wrong = [];
   for (const o of shuffle(VERBS.slice())) {
@@ -264,9 +303,9 @@ function askVocab(q, v) {
   shuffle([v].concat(wrong)).forEach((o, i) => {
     const b = el("button", "choice");
     b.type = "button";
-    b.append(el("kbd", null, String(i + 1)), o.gloss);
+    b.append(el("kbd", null, String(i + 1)), text(o));
     if (o === v) b.dataset.right = "1";
-    b.onclick = () => choose(b, o === v, o.gloss);
+    b.onclick = () => choose(b, o === v, text(o));
     host.append(b);
   });
   phase = "choose";
@@ -287,8 +326,8 @@ function choose(btn, ok, text) {
   const fb = $("qFb");
   fb.className = ok ? "good" : "bad";
   if (ok) fb.append(el("b", null, "Correct"));
-  else fb.append("Not quite. " + current.prompt + " means ", el("b", null, current.answer.show));
-  vocab[q.vi] = ok ? 1 : 0;
+  else fb.append("Not quite. The answer is ", el("b", null, current.answer.show));
+  setV(q, ok);
   round.done++;
   save();
   refresh();
@@ -314,7 +353,7 @@ function check() {
     ok = r === "ok" || (r === "accent" && $("optAccent").checked);
     if (r === "accent") note = ok ? "Watch the accents: " : "Only the accents are off. ";
     else if (ok && checkFr(val, current.own) === "no") note = "The verb we had in mind: ";
-  } else ok = checkEn(val, current.answer.accept);
+  } else ok = q.vocab ? current.answer.accept.includes(norm(val)) : checkEn(val, current.answer.accept);
   const fb = $("qFb");
   fb.className = ok ? "good" : "bad";
   fb.replaceChildren();
@@ -322,7 +361,7 @@ function check() {
   else fb.append(ok ? "Correct. " + note : note || "Not quite. ", el("br"), el("b", null, current.answer.show));
   if (!ok) round.miss.push({ q, prompt: current.prompt, answer: current.answer.show, yours: val });
   round.done++;
-  setBit(q.vi, q.t * 2 + q.d, q.p, ok);
+  if (q.vocab) setV(q, ok); else setBit(q.vi, q.t * 2 + q.d, q.p, ok);
   save();
   refresh();
   input.readOnly = true;
@@ -360,19 +399,22 @@ document.addEventListener("keydown", e => {
   if (b) { e.preventDefault(); b.click(); }
 });
 
-"é è ê ë à â ç î ï ô ù û".split(" ").forEach(ch => {
-  const b = el("button", null, ch);
+// Buttons that type into the answer box: accented letters, and subject pronouns for conjugation.
+function typer(host, label, text) {
+  const b = el("button", null, label);
   b.type = "button";
   b.onclick = () => {
     const input = $("qIn");
     if (input.readOnly) return;
     const a = input.selectionStart, z = input.selectionEnd;
-    input.value = input.value.slice(0, a) + ch + input.value.slice(z);
+    input.value = input.value.slice(0, a) + text + input.value.slice(z);
     input.focus();
-    input.setSelectionRange(a + 1, a + 1);
+    input.setSelectionRange(a + text.length, a + text.length);
   };
-  $("accents").append(b);
-});
+  host.append(b);
+}
+"é è ê ë à â ç î ï ô ù û".split(" ").forEach(ch => typer($("accents"), ch, ch));
+"je j' tu il elle nous vous ils elles".split(" ").forEach(s => typer($("subjects"), s, /'$/.test(s) ? s : s + " "));
 
 $("practice").addEventListener("submit", e => { e.preventDefault(); startRound(pickSession()); });
 $("vocabBtn").onclick = () => startRound(pickVocab());
