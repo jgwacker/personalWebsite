@@ -88,16 +88,13 @@ function loadTenses() {
   if (!v) { try { v = localStorage.getItem("fvs"); } catch (e) {} }
   if (v) TENSE.forEach((_, t) => { if (v[t]) $("tense" + t).checked = v[t] === "1"; });
 }
+// Vocabulary quiz types: one checkbox each (value = mode). A session mixes every type that is checked.
+const kindBoxes = () => [...document.querySelectorAll('input[name="vk"]')];
+const kinds = () => kindBoxes().filter(r => r.checked && !r.disabled).map(r => +r.value);
+const syncKinds = () => { $("vocabBtn").disabled = !kinds().length; };
 function applyTenses() {
-  const past = tenseOn(1), sel = $("selVocab");
-  sel.querySelector('option[value="2"]').disabled = !past;
-  if (!past && sel.value === "2") sel.value = "1";
-  sel.querySelector('option[value="3"]').disabled = !tenseOn(2);
-  if (!tenseOn(2) && sel.value === "3") sel.value = "0";
-  document.querySelectorAll('input[name="vk"]').forEach(r => { // the buttons show what the hidden menu holds
-    r.disabled = sel.querySelector('option[value="' + r.value + '"]').disabled;
-    r.checked = r.value === sel.value;
-  });
+  kindBoxes().forEach(r => { r.disabled = (r.value === "2" && !tenseOn(1)) || (r.value === "3" && !tenseOn(2)); });
+  syncKinds();
   $("conjBtn").disabled = !TENSE.some((_, t) => tenseOn(t));
   refresh();
 }
@@ -177,10 +174,47 @@ function refresh() {
     all += n; got += k; words += w; wordsAll += vt;
   });
   $("total").textContent = words + " of " + wordsAll + " vocabulary answers right · " + got + " of " + all + " conjugation drills complete";
+  if (!$("progress").hidden) renderProgress();
   $("code").value = encode();
 }
 
 // Label shown at once when the pointer is over (or a finger taps) a progress mark.
+// Progress page: one row per test, one column per tier.
+function renderProgress() {
+  const tab = $("ptab"), cols = TIERS.map(t => [].concat(...t.groups.map(g => g.verbs)));
+  cols.push(VERBS);
+  const head = el("tr");
+  head.append(el("th"));
+  TIERS.forEach((t, i) => head.append(el("th", null, "Tier " + (i + 1))));
+  head.append(el("th", null, "All"));
+  const thead = el("thead"), body = el("tbody");
+  thead.append(head);
+  const group = name => { const r = el("tr", "grp"), th = el("th", null, name); th.colSpan = cols.length + 1; r.append(th); body.append(r); };
+  const row = (name, count) => {
+    const r = el("tr");
+    r.append(el("th", null, name));
+    cols.forEach(vs => {
+      let got = 0, all = 0;
+      vs.forEach(v => { const c = count(v); got += c[0]; all += c[1]; });
+      const td = el("td", null, got + " / " + all), bar = el("div", "pb"), fill = el("i");
+      fill.style.width = (all ? 100 * got / all : 0) + "%";
+      fill.style.background = got ? ramp(got / all) : "";
+      bar.append(fill); td.append(bar); r.append(td);
+    });
+    body.append(r);
+  };
+  group("Vocabulary (verbs right)");
+  [0, 3, 1, 2].forEach(m => {
+    if ((m === 2 && !tenseOn(1)) || (m === 3 && !tenseOn(2))) return;
+    [0, 1].forEach(d => row(VMODE[m] + ", " + DIR[d], v => [hasV({ vi: v.id, m, d }) ? 1 : 0, 1]));
+  });
+  if (TENSE.some((_, t) => tenseOn(t))) group("Conjugation (forms right)");
+  TENSE.forEach((name, t) => {
+    if (tenseOn(t)) [0, 1].forEach(d => row(name + ", " + DIR[d], v => [bits(mask(v.id, t * 2 + d)), bits(full(v))]));
+  });
+  tab.replaceChildren(thead, body);
+}
+
 function showTip(e) {
   const tip = $("tip"), t = e.target.closest ? e.target.closest("[data-tip]") : null;
   if (!t) { tip.hidden = true; return; }
@@ -198,6 +232,7 @@ window.addEventListener("scroll", () => { $("tip").hidden = true; }, { passive: 
 function show(view) {
   $("home").hidden = view !== "home";
   $("quiz").hidden = view !== "quiz";
+  $("progress").hidden = view !== "progress";
   window.scrollTo(0, 0);
 }
 
@@ -245,18 +280,15 @@ function scoped(items) {
   return shuffle(c);
 }
 function pickVocab() {
-  let m = +$("selVocab").value;
-  if (m === 2 && !tenseOn(1)) m = 1;
-  if (m === 3 && !tenseOn(2)) m = 0;
-  const ds = $("selDir").value === "b" ? [0, 1] : [+$("selDir").value];
+  const ms = kinds(), ds = $("selDir").value === "b" ? [0, 1] : [+$("selDir").value];
   return scoped((tier, todoOnly) => {
     const out = [];
     VERBS.forEach(v => {
       if (tier !== null && v.tier !== tier) return;
-      ds.forEach(d => {
+      ms.forEach(m => ds.forEach(d => {
         const q = { vi: v.id, vocab: true, m, d };
         if (!todoOnly || !hasV(q)) out.push(q);
-      });
+      }));
     });
     return out;
   });
@@ -503,6 +535,8 @@ $("vocabBtn").onclick = () => startRound(pickVocab());
 $("sNext").onclick = () => startRound(round.qs[0].vocab ? pickVocab() : pickSession());
 $("sAgain").onclick = () => startRound(round.miss.map(x => x.q));
 $("sBack").onclick = () => show("home");
+$("pBack").onclick = () => show("home");
+$("progBtn").onclick = () => { renderProgress(); show("progress"); };
 $("qQuit").onclick = () => { if (round && round.done && phase !== "done") finish(); else show("home"); };
 
 // ---------- backup and reset ----------
@@ -525,7 +559,10 @@ $("reset").onclick = () => {
 TENSE.forEach((_, t) => { $("tense" + t).onchange = () => { saveTenses(); applyTenses(); }; });
 load();
 loadTenses();
-document.querySelectorAll('input[name="vk"]').forEach(r => { r.onchange = () => { if (r.checked) $("selVocab").value = r.value; }; });
+kindBoxes().forEach(r => { r.onchange = syncKinds; });
+[["rTier", "selTier"], ["rDir", "selDir"]].forEach(([name, sel]) => { // the buttons set the hidden menus the code reads
+  document.querySelectorAll('input[name="' + name + '"]').forEach(r => { r.onchange = () => { if (r.checked) $(sel).value = r.value; }; });
+});
 applyTenses();
 window.FV._round = () => ({ round, current, phase }); // for tests
 window.FV._start = startRound;
