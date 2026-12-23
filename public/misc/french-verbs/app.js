@@ -1,7 +1,8 @@
 (function () {
 "use strict";
 const { TIERS, VERBS, fr, en, frInf, enInf, checkFr, checkEn, norm } = window.FV;
-const TENSE = ["présent", "passé composé"];
+const TENSE = ["présent", "passé composé", "imparfait"];
+const NS = TENSE.length * 2; // conjugation drills per verb: each tense in two directions
 const DIR = ["English → French", "French → English"];
 const VMODE = ["multiple choice", "typed", "past infinitive"];
 const $ = id => document.getElementById(id);
@@ -13,36 +14,42 @@ const el = (tag, cls, text) => {
 };
 
 // ---------- progress ----------
-// Four drills per verb (slot = tense * 2 + direction). Each drill keeps six bits, one per person,
+// NS drills per verb (slot = tense * 2 + direction). Each drill keeps six bits, one per person,
 // set when that form was last answered correctly. Stored as one base-64 character per drill.
 const CK = "fvp";
 const B64 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_";
-const prog = new Uint8Array(VERBS.length * 4);
+const prog = new Uint8Array(VERBS.length * NS);
 // Vocabulary: six bits per verb, one per quiz (mode 0 multiple choice, 1 typed, 2 typed past infinitive; two directions).
 const vocab = new Uint8Array(VERBS.length);
 const vbit = q => 1 << (q.m * 2 + (q.d === 1 ? 0 : 1));
 const setV = (q, on) => { if (on) vocab[q.vi] |= vbit(q); else vocab[q.vi] &= ~vbit(q); };
 const full = v => (v.only3 ? 4 : 63);
-const mask = (vi, s) => prog[vi * 4 + s] & full(VERBS[vi]);
-const isSet = (vi, s, p) => !!(prog[vi * 4 + s] & (1 << p));
-const setBit = (vi, s, p, on) => { if (on) prog[vi * 4 + s] |= 1 << p; else prog[vi * 4 + s] &= ~(1 << p); };
+const mask = (vi, s) => prog[vi * NS + s] & full(VERBS[vi]);
+const isSet = (vi, s, p) => !!(prog[vi * NS + s] & (1 << p));
+const setBit = (vi, s, p, on) => { if (on) prog[vi * NS + s] |= 1 << p; else prog[vi * NS + s] &= ~(1 << p); };
 const bits = m => { let n = 0; for (; m; m >>= 1) n += m & 1; return n; };
-const encode = () => "2." + Array.from(prog, b => B64[b]).join("") + "." + Array.from(vocab, b => B64[b]).join("");
+// Saved as "3." + six characters per verb + "." + one vocabulary character per verb. "2." had four per verb.
+const PER = { 2: 4, 3: 6 };
+const encode = () => "3." + Array.from(prog, b => B64[b]).join("") + "." + Array.from(vocab, b => B64[b]).join("");
 function decode(str) {
   if (!str) return false;
   str = str.trim();
-  const m2 = /^2\.([0-9a-zA-Z_-]+)(?:\.([0-9a-zA-Z_-]*))?$/.exec(str);
+  const m2 = /^([23])\.([0-9a-zA-Z_-]+)(?:\.([0-9a-zA-Z_-]*))?$/.exec(str);
   if (m2) {
     prog.fill(0); vocab.fill(0);
-    for (let i = 0; i < prog.length && i < m2[1].length; i++) prog[i] = B64.indexOf(m2[1][i]);
-    for (let i = 0; i < vocab.length && i < (m2[2] || "").length; i++) vocab[i] = B64.indexOf(m2[2][i]);
+    const per = PER[m2[1]];
+    for (let i = 0; i < m2[2].length; i++) {
+      const vi = Math.floor(i / per), s = i % per;
+      if (vi < VERBS.length && s < NS) prog[vi * NS + s] = B64.indexOf(m2[2][i]);
+    }
+    for (let i = 0; i < vocab.length && i < (m2[3] || "").length; i++) vocab[i] = B64.indexOf(m2[3][i]);
     return true;
   }
   if (str.slice(0, 2) === "1." && /^([0-9a-f]{2})+$/.test(str.slice(2))) { // first version: a 0-3 level per drill
     prog.fill(0); vocab.fill(0);
     for (let vi = 0; vi < VERBS.length && vi * 2 + 2 < str.length; vi++) {
       const b = parseInt(str.substr(2 + vi * 2, 2), 16);
-      for (let s = 0; s < 4; s++) if (((b >> (s * 2)) & 3) >= 2) prog[vi * 4 + s] = full(VERBS[vi]);
+      for (let s = 0; s < 4; s++) if (((b >> (s * 2)) & 3) >= 2) prog[vi * NS + s] = full(VERBS[vi]);
     }
     return true;
   }
@@ -106,7 +113,7 @@ TIERS.forEach(tier => {
       vd.setAttribute("role", "img");
       d.setAttribute("role", "img");
       vmark[v.id] = [0, 1, 2, 3, 4, 5].map(() => vd.appendChild(el("b")));
-      dots[v.id] = [0, 1, 2, 3].map(() => d.appendChild(el("i")));
+      dots[v.id] = Array.from({ length: NS }, () => d.appendChild(el("i")));
       b.append(top, el("span", "en", v.gloss), vd, d);
       wrap.append(b);
     });
@@ -139,7 +146,7 @@ function refresh() {
       });
       vmark[v.id][0].parentNode.setAttribute("aria-label", vlabel.join(", "));
       const label = [];
-      for (let s = 0; s < 4; s++) {
+      for (let s = 0; s < NS; s++) {
         dots[v.id][s].hidden = !tenseOn(s >> 1);
         if (dots[v.id][s].hidden) continue;
         n++;
