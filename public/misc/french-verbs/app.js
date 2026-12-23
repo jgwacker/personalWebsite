@@ -391,6 +391,9 @@ function setTyped(q, v) {
   }
 }
 
+// The note in a verb's definition ("can", "set off") follows the prompt, unless the prompt already says it ("we can").
+const withHint = (text, v) => (v.hint && !new RegExp("\\b" + v.hint + "\\b").test(text) ? text + " (" + v.hint + ")" : text);
+
 function setConj(q, v) {
   const { t, d } = q, tag = $("qTag");
   const F = fr(v, t, q.p, q.g, q.n), E = en(v, t, q.p, q.g);
@@ -403,7 +406,7 @@ function setConj(q, v) {
       if (o !== v && o.only3 === v.only3 && o.en.includes(v.en[0])) accept = accept.concat(fr(o, t, q.p, q.g, q.n).accept);
     });
     const wording = E.prompts[Math.floor(Math.random() * E.prompts.length)];
-    current = { prompt: wording + (v.hint ? " (" + v.hint + ")" : ""), answer: { show: F.show, accept }, own: F.accept };
+    current = { prompt: withHint(wording, v), answer: { show: F.show, accept }, own: F.accept };
     $("qSub").textContent = TENSE[t];
     // Where the participle agrees (être verbs in the passé composé), say who the subject is: one form is right.
     const agree = t === 1 && (v.etre || v.refl) && !v.noAgree, fem = q.g === "f";
@@ -461,7 +464,7 @@ function askImp(q, v) {
   $("qMeta").textContent = "Vocabulary · " + DIR[q.d];
   $("qSub").textContent = "imparfait · " + (toEn ? "what does it mean?" : "which one is it?");
   $("accents").hidden = true;
-  current = { prompt: toEn ? fr(v, 2, q.p, q.g).show : eng(v) + (v.hint ? " (" + v.hint + ")" : ""), answer: { show: text(v) } };
+  current = { prompt: toEn ? fr(v, 2, q.p, q.g).show : withHint(eng(v), v), answer: { show: text(v) } };
   $("qPrompt").textContent = current.prompt;
   const clash = (a, b) => a.gloss === b.gloss || a.en.some(e => b.en.includes(e));
   const wrong = [];
