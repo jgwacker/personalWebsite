@@ -3,6 +3,7 @@
 const { TIERS, VERBS, fr, en, frInf, enInf, checkFr, checkEn, norm } = window.FV;
 const TENSE = ["présent", "passé composé"];
 const DIR = ["English → French", "French → English"];
+const VMODE = ["multiple choice", "typed", "past infinitive"];
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
@@ -79,11 +80,12 @@ TIERS.forEach(tier => {
       const top = el("span");
       top.append(el("span", "fr", v.name));
       if (v.etre) top.append(el("span", "e", "ê"));
-      const d = el("span", "dots");
+      const vd = el("span", "dots"), d = el("span", "dots");
+      vd.setAttribute("role", "img");
       d.setAttribute("role", "img");
-      vmark[v.id] = d.appendChild(el("b"));
+      vmark[v.id] = [0, 1, 2, 3, 4, 5].map(() => vd.appendChild(el("b")));
       dots[v.id] = [0, 1, 2, 3].map(() => d.appendChild(el("i")));
-      b.append(top, el("span", "en", v.gloss), d);
+      b.append(top, el("span", "en", v.gloss), vd, d);
       b.onclick = () => openVerb(v.id);
       wrap.append(b);
     });
@@ -92,6 +94,8 @@ TIERS.forEach(tier => {
   $("tiers").append(sec);
 });
 
+// Dot colour by share complete, in ten steps from orange (just started) to green (all right).
+const ramp = share => "hsl(" + Math.round(20 + 115 * Math.ceil(share * 10) / 10) + ", 60%, 45%)";
 const slotText = (vi, s) => bits(mask(vi, s)) + " of " + bits(full(VERBS[vi])) + " right";
 
 function refresh() {
@@ -100,13 +104,20 @@ function refresh() {
     let n = 0, k = 0, forms = 0, formsGot = 0, w = 0;
     tier.groups.forEach(g => g.verbs.forEach(v => {
       let c = 0;
-      const vb = bits(vocab[v.id]);
-      const label = ["vocabulary: " + vb + " of 6 right"];
-      vmark[v.id].className = vb === 6 ? "on" : vb ? "some" : "";
-      w += vb;
+      // squares in display order: each quiz type, English → French then French → English
+      const vlabel = [];
+      vmark[v.id].forEach((sq, k) => {
+        const on = !!(vocab[v.id] & vbit({ m: k >> 1, d: k & 1 }));
+        sq.className = on ? "on" : "";
+        vlabel.push(VMODE[k >> 1] + " " + DIR[k & 1] + ": " + (on ? "right" : "not yet"));
+      });
+      vmark[v.id][0].parentNode.setAttribute("aria-label", vlabel.join(", "));
+      w += bits(vocab[v.id]);
+      const label = [];
       for (let s = 0; s < 4; s++) {
         const m = mask(v.id, s), f = full(v);
         dots[v.id][s].className = m === 0 ? "" : m === f ? "l2" : "l1";
+        dots[v.id][s].style.background = m ? ramp(bits(m) / bits(f)) : "";
         label.push(TENSE[s >> 1] + " " + DIR[s & 1] + ": " + slotText(v.id, s));
         if (m === f) c++;
         forms += bits(f); formsGot += bits(m);

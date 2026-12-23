@@ -61,9 +61,9 @@
   .dots { display: flex; gap: 3px; margin-top: 4px; }
   .dots i:nth-of-type(3) { margin-left: 5px; }
   .dots b, b.sq { display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: var(--line); }
-  .dots b { margin-right: 5px; }
+  .dots b:nth-of-type(2n+3) { margin-left: 5px; }
   b.sq { margin: 0 3px 0 10px; }
-  .dots b.on, b.sq.on { background: var(--l2); }
+  .dots b.on, b.sq.on { background: hsl(135, 60%, 45%); }
   .dots b.some, b.sq.some { background: var(--l1); }
   #qChoices { display: grid; gap: 8px; margin-top: 16px; }
   .choice { display: flex; gap: 12px; align-items: baseline; text-align: left; font-size: 1.1rem; padding: 12px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); }
@@ -166,8 +166,8 @@
       </div>
     </form>
 
-    <p class="legend">Under each verb: the square is vocabulary <b class="sq"></b>none yet <b class="sq some"></b>some <b class="sq on"></b>all six quizzes right. Then four dots for conjugation, left to right: présent English → French, présent French → English, then the same two for passé composé.
-      <i></i>not started <i class="l1"></i>some persons right <i class="l2"></i>all six right. Click a verb to see its forms or drill just that verb.</p>
+    <p class="legend">Under each verb, six squares for vocabulary: multiple choice, typed, and past infinitive, each English → French then French → English <b class="sq"></b>not yet <b class="sq on"></b>right. Below them, four dots for conjugation: présent English → French, présent French → English, then the same two for passé composé.
+      <i></i>not started, then the colour shifts step by step from <i style="background:hsl(32,60%,45%)"></i>orange through <i style="background:hsl(78,60%,45%)"></i>yellow-green to <i style="background:hsl(135,60%,45%)"></i>green as more of the six persons are right. Click a verb to see its forms or drill just that verb.</p>
 
     <div id="tiers"></div>
 
