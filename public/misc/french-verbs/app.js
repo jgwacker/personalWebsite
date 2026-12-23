@@ -390,12 +390,12 @@ function setConj(q, v) {
     $("qSub").textContent = TENSE[t];
     // Where the participle agrees (être verbs in the passé composé), say who the subject is: one form is right.
     const agree = t === 1 && (v.etre || v.refl) && !v.noAgree, fem = q.g === "f";
-    const one = fem ? "a woman" : "a man", many = fem ? "women" : "men";
+    const gen = fem ? "fem" : "masc";
     const who = v.only3 ? "it = il"
-      : q.p === 0 ? (agree ? "I = " + one : "")
-      : q.p === 1 ? "you = tu" + (agree ? ", " + one : "")
-      : q.p === 3 ? (agree ? "we = " + many : "")
-      : q.p === 4 ? "you = vous" + (agree ? ", " + (q.n === "p" ? "several " + many : "one " + (fem ? "woman" : "man")) : "")
+      : q.p === 0 ? (agree ? "sing " + gen : "")
+      : q.p === 1 ? "you = tu" + (agree ? ", sing " + gen : "")
+      : q.p === 3 ? (agree ? "pl " + gen : "")
+      : q.p === 4 ? "you = vous" + (agree ? ", " + (q.n === "p" ? "pl " : "sing ") + gen : "")
       : q.p === 5 ? "they = " + (fem ? "elles" : "ils") : "";
     if (who) { tag.textContent = who; tag.hidden = false; }
   } else {
