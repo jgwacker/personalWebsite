@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>French verbs: the 200 to know</title>
+<title>French verbs to know</title>
 <style>
   :root {
     --bg: #faf8f4; --card: #ffffff; --ink: #1f2430; --muted: #6b7180; --line: #e2ddd3;
-    --accent: #1d4e89; --on-accent: #ffffff; --etre: #b4532a;
+    --accent: #1d4e89; --on-accent: #ffffff; --etre: #b4532a; --boot: #2a7a5a; --soft: #7a4fb0;
     --l1: #e0a93b; --l2: #7cc08a; --l3: #2f7d43;
     --good-bg: #e3f1e6; --good-ink: #1e5a2c; --bad-bg: #fbe6e1; --bad-ink: #8c2a17;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #15181e; --card: #1e222b; --ink: #e8e6e1; --muted: #9aa0ad; --line: #353b49;
-      --accent: #8ab4e8; --on-accent: #10141b; --etre: #e79a76;
+      --accent: #8ab4e8; --on-accent: #10141b; --etre: #e79a76; --boot: #7fd0a8; --soft: #c3a6f0;
       --l1: #c9952f; --l2: #4f9a60; --l3: #8fdb9f;
       --good-bg: #1f3a27; --good-ink: #a9dcb4; --bad-bg: #44231c; --bad-ink: #f3b5a6;
     }
@@ -37,33 +37,60 @@
 
   .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 18px 0 14px; }
   .total { font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 12px; }
+  .qhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .ptable { overflow-x: auto; margin-bottom: 10px; }
+  dialog { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; max-width: min(640px, calc(100vw - 24px)); }
+  dialog::backdrop { background: rgba(0, 0, 0, .55); }
+  dialog .pnote { margin-bottom: 10px; }
+  dialog .ptable { margin-bottom: 0; }
+  #ttab { border-collapse: collapse; font-size: 1rem; }
+  #ttab th, #ttab td { text-align: left; padding: 6px 18px 6px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  #ttab th { font-size: .8rem; color: var(--muted); font-weight: 600; }
+  .chip { cursor: pointer; }
+  .chip:hover, .chip:focus-visible { border-color: var(--accent); }
+  #ptab { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: .92rem; }
+  #ptab th, #ptab td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  #ptab thead th, #ptab .grp th { font-size: .8rem; color: var(--muted); font-weight: 600; }
+  #ptab .grp th { padding-top: 16px; }
+  #ptab tbody th { font-weight: 400; }
+  #ptab td { min-width: 96px; }
+  #ptab .pb { height: 4px; border-radius: 2px; background: var(--line); margin-top: 4px; overflow: hidden; }
+  #ptab .pb i { display: block; height: 100%; }
+  .pnote { color: var(--muted); font-size: .85rem; margin-bottom: 18px; }
   .row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
   .row label { display: grid; gap: 3px; font-size: .85rem; color: var(--muted); }
   select { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; color: var(--ink); }
   .opts { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; font-size: .9rem; color: var(--muted); }
   .opts label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
   .legend { font-size: .9rem; }
-  .legend i, .dots i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  #tip { position: fixed; z-index: 20; transform: translate(-50%, -100%); background: var(--ink); color: var(--bg); font-size: .82rem; padding: 4px 9px; border-radius: 6px; white-space: nowrap; pointer-events: none; }
+  .dots i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
   .legend i { margin: 0 3px 0 10px; }
   i.l1 { background: var(--l1); } i.l2 { background: var(--l2); } i.l3 { background: var(--l3); }
 
   section.tier { margin-top: 34px; }
+  .fold { background: none; border: 0; padding: 0; font: inherit; color: inherit; display: inline-flex; align-items: baseline; gap: 8px; text-align: left; }
+  .fold .chev { font-size: .8em; color: var(--muted); transition: transform .15s; display: inline-block; }
+  .shut .fold .chev { transform: rotate(-90deg); }
+  section.tier.shut { margin-top: 22px; }
   .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 6px; }
   .count { color: var(--muted); font-variant-numeric: tabular-nums; }
   .meter { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 8px 0 12px; }
   .meter i { display: block; height: 100%; width: 0; background: var(--l2); transition: width .2s; }
   .chips { display: flex; flex-wrap: wrap; gap: 7px; }
   .chip { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px 7px; text-align: left; line-height: 1.25; display: grid; gap: 1px; }
-  .chip:hover { border-color: var(--accent); }
   .chip .fr { font-weight: 600; }
   .chip .en { color: var(--muted); font-size: .82rem; }
   .e { color: var(--etre); font-size: .75rem; font-weight: 700; margin-left: 4px; }
-  .dots { display: flex; gap: 3px; margin-top: 4px; }
-  .dots i:nth-of-type(3) { margin-left: 5px; }
-  .dots b, b.sq { display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: var(--line); }
-  .dots b { margin-right: 5px; }
+  .sf { color: var(--soft); font-size: .75rem; font-weight: 700; margin-left: 4px; }
+  .bt { color: var(--boot); font-size: .75rem; font-weight: 700; margin-left: 4px; }
+  .dots { display: flex; gap: 4px; margin-top: 4px; }
+  .dots i:nth-of-type(2n+3) { margin-left: 5px; }
+  .dots b { display: inline-block; width: 11px; height: 11px; border-radius: 2px; background: var(--line); }
+  .dots b:nth-of-type(2n+3) { margin-left: 5px; }
   b.sq { margin: 0 3px 0 10px; }
-  .dots b.on, b.sq.on { background: var(--l2); }
+  .dots b.on, b.sq.on { background: hsl(135, 60%, 45%); }
+  .dots b.some, b.sq.some { background: var(--l1); }
   #qChoices { display: grid; gap: 8px; margin-top: 16px; }
   .choice { display: flex; gap: 12px; align-items: baseline; text-align: left; font-size: 1.1rem; padding: 12px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); }
   .choice:hover:enabled { border-color: var(--accent); }
@@ -86,8 +113,26 @@
   #qTag { display: inline-block; font-size: .85rem; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 1px 10px; margin-bottom: 4px; }
   #qForm { display: flex; gap: 8px; margin-top: 16px; }
   #qIn { flex: 1; min-width: 0; font-size: 1.2rem; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); }
-  #accents { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
-  #accents button { width: 36px; height: 36px; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; }
+  .keys { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .keys button { min-width: 36px; height: 36px; padding: 0 9px; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; }
+  .keys button:hover { border-color: var(--accent); }
+  .row + .row, .tenses + .row { margin-top: 12px; }
+  .panel .tenses:first-of-type { margin-top: 0; }
+  h2.box { font: 700 .95rem/1.2 inherit; margin: 0 0 10px; }
+  .boxnote { color: var(--muted); font-size: .9rem; margin: 0; }
+  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .modes .panel { margin: 0; display: flex; flex-direction: column; }
+  .modes .panel .row { margin-top: auto; padding-top: 12px; }
+  #practice { margin: 18px 0 14px; }
+  #practice > .panel { margin: 0 0 14px; }
+  #progBtn { margin-top: 14px; }
+  #vocabKinds, #tenseBoxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .tenses { border: 0; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; }
+  .tenses legend { float: left; padding: 0; margin-right: 14px; font-size: .85rem; color: var(--muted); }
+  .tenses label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .tenses label:has(input:disabled) { color: var(--muted); cursor: default; }
+  .primary:disabled { opacity: .45; cursor: default; }
+  dialog th { text-transform: capitalize; }
   #qFb { margin-top: 14px; min-height: 3.2em; border-radius: 8px; padding: 9px 12px; }
   #qFb.good { background: var(--good-bg); color: var(--good-ink); }
   #qFb.bad { background: var(--bad-bg); color: var(--bad-ink); }
@@ -98,69 +143,84 @@
   #sMiss s { color: var(--bad-ink); }
   .srow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 
-  /* verb dialog */
-  dialog { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 22px; width: min(560px, calc(100vw - 24px)); }
-  dialog::backdrop { background: rgba(0, 0, 0, .45); }
-  dialog table { border-collapse: collapse; width: 100%; margin: 12px 0 16px; }
-  dialog th { text-align: left; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 4px 8px 4px 0; }
-  dialog td { padding: 4px 8px 4px 0; border-top: 1px solid var(--line); }
-  #vdDrills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .drill { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; text-align: left; display: grid; }
-  .drill:hover { border-color: var(--accent); }
-  .drill small { color: var(--muted); }
-  @media (max-width: 480px) { #vdDrills { grid-template-columns: 1fr; } #qPrompt { font-size: 1.5rem; } }
+  @media (max-width: 480px) { #qPrompt { font-size: 1.5rem; } }
 </style>
 </head>
 <body>
 <main>
   <div id="home">
-    <h1>French verbs: the 200 to know</h1>
-    <p class="lede">A target list for the end of second-year French, in three tiers. Two ways to practice. The vocabulary quiz shows a French verb and four possible meanings. Conjugation practice mixes verbs, tenses and persons, and you type the answer.</p>
+    <h1>French verbs to know</h1>
 
-    <form class="panel" id="practice">
-      <div class="total" id="total"></div>
-      <div class="row">
-        <label>Verbs
-          <select id="selTier">
-            <option value="auto">Next unfinished tier</option>
-            <option value="0">Tier 1</option>
-            <option value="1">Tier 2</option>
-            <option value="2">Tier 3</option>
-            <option value="all">All 200</option>
-          </select>
-        </label>
-        <label>Tense
-          <select id="selTense">
-            <option value="b">Both</option>
-            <option value="0">Présent</option>
-            <option value="1">Passé composé</option>
-          </select>
-        </label>
-        <label>Direction
-          <select id="selDir">
-            <option value="b">Both</option>
-            <option value="0">English → French</option>
-            <option value="1">French → English</option>
-          </select>
-        </label>
-        <button class="primary" type="submit">Practice conjugations</button>
-        <button class="primary" type="button" id="vocabBtn">Vocabulary quiz</button>
+    <form id="practice">
+      <select id="selTier" hidden><option value="auto"></option><option value="0"></option><option value="1"></option><option value="2"></option><option value="all"></option></select>
+      <select id="selDir" hidden><option value="b"></option><option value="0"></option><option value="1"></option></select>
+      <div class="panel">
+        <h2 class="box">Scope</h2>
+        <fieldset class="tenses">
+          <legend>Verbs</legend>
+          <label><input type="radio" name="rTier" value="auto" checked> Next unfinished tier</label>
+          <label><input type="radio" name="rTier" value="0"> Tier 1</label>
+          <label><input type="radio" name="rTier" value="1"> Tier 2</label>
+          <label><input type="radio" name="rTier" value="2"> Tier 3</label>
+          <label><input type="radio" name="rTier" value="all"> All</label>
+        </fieldset>
+        <fieldset class="tenses">
+          <legend>Direction</legend>
+          <label><input type="radio" name="rDir" value="b" checked> Both</label>
+          <label><input type="radio" name="rDir" value="0"> English → French</label>
+          <label><input type="radio" name="rDir" value="1"> French → English</label>
+        </fieldset>
+        <fieldset class="tenses">
+          <legend>Accents</legend>
+          <label><input type="checkbox" id="optAccent"> Count missing accents as correct</label>
+        </fieldset>
       </div>
-      <div class="opts">
-        <label><input type="checkbox" id="optInf"> Show the French verb as a hint on English → French questions</label>
-        <label><input type="checkbox" id="optAccent"> Count missing accents as correct</label>
+      <div class="modes">
+        <div class="panel">
+          <h2 class="box">Vocabulary</h2>
+          <fieldset class="tenses" id="vocabKinds" aria-label="Vocabulary quizzes">
+            <label><input type="checkbox" name="vk" value="0" checked> Multiple choice: meaning</label>
+            <label><input type="checkbox" name="vk" value="3"> Multiple choice: imparfait</label>
+            <label><input type="checkbox" name="vk" value="1"> Typed</label>
+            <label><input type="checkbox" name="vk" value="2"> Typed past infinitive</label>
+          </fieldset>
+          <div class="row">
+            <button class="primary" type="button" id="vocabBtn">Start vocabulary</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2 class="box">Conjugation</h2>
+          <fieldset class="tenses" id="tenseBoxes" aria-label="Tenses">
+              <label><input type="checkbox" id="tense0" checked> Présent</label>
+            <label><input type="checkbox" id="tense1" checked> Passé composé</label>
+            <label><input type="checkbox" id="tense2" checked> Imparfait</label>
+          </fieldset>
+          <div class="row">
+            <button class="primary" type="submit" id="conjBtn">Start conjugation</button>
+          </div>
+        </div>
       </div>
+      <button class="plain" type="button" id="progBtn">Progress</button>
     </form>
-
-    <p class="legend">Under each verb: the square is its meaning <b class="sq"></b>not yet <b class="sq on"></b>known. Then four dots for conjugation, left to right: présent English → French, présent French → English, then the same two for passé composé.
-      <i></i>not started <i class="l1"></i>some persons right <i class="l2"></i>all six right. Click a verb to see its forms or drill just that verb.</p>
 
     <div id="tiers"></div>
 
-    <p class="key"><span class="e">ê</span> = takes <b>être</b> in the passé composé (je suis allé). All reflexive verbs take être too (je me suis levé).</p>
+    <p class="key"><span class="e">ê</span> = takes <b>être</b> in the passé composé (je suis allé, je me suis levé). Every reflexive verb does.<br><span class="bt" style="margin-left:0">b</span> = <b>boot verb</b>: a regular -er verb whose stem changes spelling in the je, tu, il and ils forms of the présent (j'achète, nous achetons).<br><span class="sf" style="margin-left:0">g</span> / <span class="sf" style="margin-left:0">ç</span> = <b>-ger and -cer verbs</b>: an added e, or a cedilla, keeps the sound soft before a and o (nous mangeons, je mangeais; nous commençons, je commençais).</p>
+  </div>
 
+  <dialog id="table" aria-labelledby="tName">
+    <div class="qhead"><h2 id="tName"></h2><button class="plain" type="button" id="tBack">Close</button></div>
+    <p class="pnote" id="tGloss"></p>
+    <div class="ptable"><table id="ttab"></table></div>
+  </dialog>
+
+  <div id="progress" hidden>
+    <div class="qhead"><h1>Progress</h1><button class="plain" type="button" id="pBack">Back to the list</button></div>
+    <div class="total" id="total"></div>
+    <div class="ptable"><table id="ptab"></table></div>
+    <p class="pnote">Vocabulary rows count verbs answered correctly. Conjugation rows count forms: one for each person of each verb. Conjugation shows only the tenses that are checked.</p>
     <details>
-      <summary>Progress, backup and reset</summary>
+      <summary>Backup and reset</summary>
       <p style="margin-top:10px">Progress is saved in a cookie in this browser. To move it to another device, copy this code and load it there.</p>
       <div class="row">
         <input id="code" aria-label="Progress code" spellcheck="false" autocomplete="off">
@@ -186,7 +246,8 @@
         <input id="qIn" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
         <button class="primary" type="submit" id="qBtn">Check</button>
       </form>
-      <div id="accents" aria-label="Accented letters"></div>
+      <div id="subjects" class="keys" aria-label="Subject pronouns"></div>
+      <div id="accents" class="keys" aria-label="Accented letters"></div>
       <div id="qChoices" hidden></div>
       <div id="qFb" role="status"></div>
       <button class="primary" type="button" id="qNext" hidden>Next</button>
@@ -204,20 +265,8 @@
     </div>
   </div>
 </main>
+<div id="tip" role="tooltip" hidden></div>
 
-<dialog id="vd" aria-labelledby="vdTitle">
-  <div class="qtop">
-    <h2 id="vdTitle"></h2>
-    <button class="plain" type="button" id="vdClose">Close</button>
-  </div>
-  <p id="vdGloss" class="lede" style="margin-top:4px"></p>
-  <table>
-    <thead><tr><th>Présent</th><th>Passé composé</th></tr></thead>
-    <tbody id="vdRows"></tbody>
-  </table>
-  <h3 style="margin-top:0">Drill this verb</h3>
-  <div id="vdDrills"></div>
-</dialog>
 
 <script src="verbs.js"></script>
 <script src="app.js"></script>
