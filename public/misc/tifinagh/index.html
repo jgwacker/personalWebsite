@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tifinagh: the Amazigh alphabet</title>
+<style>
+  :root {
+    --bg: #faf8f4; --card: #ffffff; --ink: #1f2430; --muted: #6b7180; --line: #e2ddd3;
+    --accent: #1d4e89; --on-accent: #ffffff; --etre: #b4532a; --boot: #2a7a5a; --soft: #7a4fb0;
+    --l1: #e0a93b; --l2: #7cc08a; --l3: #2f7d43;
+    --good-bg: #e3f1e6; --good-ink: #1e5a2c; --bad-bg: #fbe6e1; --bad-ink: #8c2a17;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15181e; --card: #1e222b; --ink: #e8e6e1; --muted: #9aa0ad; --line: #353b49;
+      --accent: #8ab4e8; --on-accent: #10141b; --etre: #e79a76; --boot: #7fd0a8; --soft: #c3a6f0;
+      --l1: #c9952f; --l2: #4f9a60; --l3: #8fdb9f;
+      --good-bg: #1f3a27; --good-ink: #a9dcb4; --bad-bg: #44231c; --bad-ink: #f3b5a6;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 80px; }
+  h1 { font: 700 2rem/1.2 Georgia, "Times New Roman", serif; margin: 0 0 8px; text-wrap: balance; }
+  h2 { font: 700 1.35rem/1.3 Georgia, "Times New Roman", serif; margin: 0; }
+  h3 { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 22px 0 8px; }
+  p { margin: 0 0 12px; max-width: 70ch; }
+  .lede, .goal, .legend { color: var(--muted); }
+  button, select, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .primary { background: var(--accent); color: var(--on-accent); border: 0; border-radius: 8px; padding: 9px 18px; font-weight: 600; }
+  .plain { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; }
+
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 18px 0 14px; }
+  .total { font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 12px; }
+  .qhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .ptable { overflow-x: auto; margin-bottom: 10px; }
+  dialog { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; max-width: min(640px, calc(100vw - 24px)); }
+  dialog::backdrop { background: rgba(0, 0, 0, .55); }
+  dialog .pnote { margin-bottom: 10px; }
+  dialog .ptable { margin-bottom: 0; }
+  #ttab { border-collapse: collapse; font-size: 1rem; }
+  #ttab th, #ttab td { text-align: left; padding: 6px 18px 6px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  #ttab th { font-size: .8rem; color: var(--muted); font-weight: 600; }
+  .chip { cursor: pointer; }
+  .chip:hover, .chip:focus-visible { border-color: var(--accent); }
+  #ptab { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: .92rem; }
+  #ptab th, #ptab td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  #ptab thead th, #ptab .grp th { font-size: .8rem; color: var(--muted); font-weight: 600; }
+  #ptab .grp th { padding-top: 16px; }
+  #ptab tbody th { font-weight: 400; }
+  #ptab td { min-width: 96px; }
+  #ptab .pb { height: 4px; border-radius: 2px; background: var(--line); margin-top: 4px; overflow: hidden; }
+  #ptab .pb i { display: block; height: 100%; }
+  .pnote { color: var(--muted); font-size: .85rem; margin-bottom: 18px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+  .row label { display: grid; gap: 3px; font-size: .85rem; color: var(--muted); }
+  select { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; color: var(--ink); }
+  .opts { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; font-size: .9rem; color: var(--muted); }
+  .opts label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .legend { font-size: .9rem; }
+  #tip { position: fixed; z-index: 20; transform: translate(-50%, -100%); background: var(--ink); color: var(--bg); font-size: .82rem; padding: 4px 9px; border-radius: 6px; white-space: nowrap; pointer-events: none; }
+  .dots i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+  .legend i { margin: 0 3px 0 10px; }
+  i.l1 { background: var(--l1); } i.l2 { background: var(--l2); } i.l3 { background: var(--l3); }
+
+  section.tier { margin-top: 34px; }
+  .fold { background: none; border: 0; padding: 0; font: inherit; color: inherit; display: inline-flex; align-items: baseline; gap: 8px; text-align: left; }
+  .fold .chev { font-size: .8em; color: var(--muted); transition: transform .15s; display: inline-block; }
+  .shut .fold .chev { transform: rotate(-90deg); }
+  section.tier.shut { margin-top: 22px; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 6px; }
+  .count { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .meter { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 8px 0 12px; }
+  .meter i { display: block; height: 100%; width: 0; background: var(--l2); transition: width .2s; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px 7px; text-align: left; line-height: 1.25; display: grid; gap: 1px; }
+  .chip .fr { font-weight: 600; }
+  .chip .en { color: var(--muted); font-size: .82rem; }
+  .e { color: var(--etre); font-size: .75rem; font-weight: 700; margin-left: 4px; }
+  .sf { color: var(--soft); font-size: .75rem; font-weight: 700; margin-left: 4px; }
+  .bt { color: var(--boot); font-size: .75rem; font-weight: 700; margin-left: 4px; }
+  .dots { display: flex; gap: 4px; margin-top: 4px; }
+  .dots i:nth-of-type(2n+3) { margin-left: 5px; }
+  .dots b { display: inline-block; width: 11px; height: 11px; border-radius: 2px; background: var(--line); }
+  .dots b:nth-of-type(2n+3) { margin-left: 5px; }
+  b.sq { margin: 0 3px 0 10px; }
+  .dots b.on, b.sq.on { background: hsl(135, 60%, 45%); }
+  .dots b.some, b.sq.some { background: var(--l1); }
+  #qChoices { display: grid; gap: 8px; margin-top: 16px; }
+  .choice { display: flex; gap: 12px; align-items: baseline; text-align: left; font-size: 1.1rem; padding: 12px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); }
+  .choice:hover:enabled { border-color: var(--accent); }
+  .choice:disabled { cursor: default; opacity: 1; color: var(--muted); }
+  .choice kbd { font: inherit; font-size: .8rem; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; }
+  .choice.right { background: var(--good-bg); border-color: var(--l3); color: var(--good-ink); }
+  .choice.wrong { background: var(--bad-bg); border-color: var(--bad-ink); color: var(--bad-ink); }
+  #qNext { margin-top: 14px; }
+  .key { color: var(--muted); font-size: .88rem; margin-top: 28px; }
+
+  details { margin-top: 28px; color: var(--muted); font-size: .9rem; }
+  details .row { margin-top: 10px; align-items: center; }
+  #code { flex: 1 1 260px; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; font-family: ui-monospace, Menlo, monospace; font-size: .8rem; color: var(--ink); }
+
+  /* quiz */
+  #quiz { max-width: 620px; margin: 0 auto; }
+  .qtop { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: .9rem; }
+  .qcard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px 22px; margin-top: 14px; }
+  #qPrompt { font: 700 1.9rem/1.25 Georgia, "Times New Roman", serif; margin: 6px 0 4px; overflow-wrap: anywhere; }
+  #qTag { display: inline-block; font-size: .85rem; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 1px 10px; margin-bottom: 4px; }
+  #qForm { display: flex; gap: 8px; margin-top: 16px; }
+  #qIn { flex: 1; min-width: 0; font-size: 1.2rem; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); }
+  .keys { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .keys button { min-width: 36px; height: 36px; padding: 0 9px; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; }
+  .keys button:hover { border-color: var(--accent); }
+  .row + .row, .tenses + .row { margin-top: 12px; }
+  .panel .tenses:first-of-type { margin-top: 0; }
+  h2.box { font: 700 .95rem/1.2 inherit; margin: 0 0 10px; }
+  .boxnote { color: var(--muted); font-size: .9rem; margin: 0; }
+  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .modes .panel { margin: 0; display: flex; flex-direction: column; }
+  .modes .panel .row { margin-top: auto; padding-top: 12px; }
+  #practice { margin: 18px 0 14px; }
+  #practice > .panel { margin: 0 0 14px; }
+  #progBtn { margin-top: 14px; }
+  #vocabKinds, #tenseBoxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .tenses { border: 0; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; }
+  .tenses legend { float: left; padding: 0; margin-right: 14px; font-size: .85rem; color: var(--muted); }
+  .tenses label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .tenses label:has(input:disabled) { color: var(--muted); cursor: default; }
+  .primary:disabled { opacity: .45; cursor: default; }
+  dialog th { text-transform: capitalize; }
+  #qFb { margin-top: 14px; min-height: 3.2em; border-radius: 8px; padding: 9px 12px; }
+  #qFb.good { background: var(--good-bg); color: var(--good-ink); }
+  #qFb.bad { background: var(--bad-bg); color: var(--bad-ink); }
+  #qFb b { font-size: 1.1rem; }
+  #sScore { font: 700 2.2rem Georgia, serif; margin: 0; }
+  #sMiss { padding: 0; list-style: none; margin: 14px 0; }
+  #sMiss li { border-top: 1px solid var(--line); padding: 8px 0; }
+  #sMiss s { color: var(--bad-ink); }
+  .srow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+  @media (max-width: 480px) { #qPrompt { font-size: 1.5rem; } }
+
+  @font-face { font-family: "Noto Sans Tifinagh"; src: url("NotoSansTifinagh.woff2") format("woff2"); font-display: swap; unicode-range: U+2D30-2D7F; }
+  .tf { font-family: "Noto Sans Tifinagh", sans-serif; }
+  .chip .tf { font-size: 1.7rem; line-height: 1.2; font-weight: 400; }
+  .chip.word .tf { font-size: 1.3rem; }
+  .chip.letter { min-width: 62px; justify-items: center; text-align: center; }
+  .big { font-size: 1.7rem; font-weight: 600; margin: 6px 0 2px; }
+  #qPrompt.tf { font-size: 3.4rem; font-weight: 400; line-height: 1.25; }
+  #qForm { display: block; }
+  #qForm .row { align-items: stretch; }
+  #qChoices { margin-top: 10px; }
+  .choice .tf { font-size: 1.7rem; }
+  #qIn.tf { font-size: 1.6rem; }
+  #tifKeys button { font-size: 1.3rem; min-width: 40px; height: 40px; }
+  #sMiss .tf, #qFb .tf { font-size: 1.35em; }
+  #cGlyph { font-size: 4rem; line-height: 1.2; }
+  #cSpell { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  #cSpell .sp { display: grid; justify-items: center; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px 4px; }
+  #cSpell .tf { font-size: 1.5rem; }
+  #cSpell .en { color: var(--muted); font-size: .8rem; }
+</style>
+</head>
+<body>
+<main>
+  <div id="home">
+    <h1>Tifinagh: the Amazigh alphabet</h1>
+
+    <div class="panel">
+      <h2 class="box">Scope</h2>
+      <fieldset class="tenses">
+        <legend>Sets</legend>
+        <label><input type="radio" name="rSet" value="auto" checked> Next unfinished set</label>
+        <label><input type="radio" name="rSet" value="0"> Set 1</label>
+        <label><input type="radio" name="rSet" value="1"> Set 2</label>
+        <label><input type="radio" name="rSet" value="2"> Set 3</label>
+        <label><input type="radio" name="rSet" value="3"> Set 4</label>
+        <label><input type="radio" name="rSet" value="4"> Set 5</label>
+        <label><input type="radio" name="rSet" value="all"> All</label>
+      </fieldset>
+      <fieldset class="tenses">
+        <legend>Direction</legend>
+        <label><input type="radio" name="rDir" value="b"> Both</label>
+        <label><input type="radio" name="rDir" value="0" checked> Tifinagh → Latin</label>
+        <label><input type="radio" name="rDir" value="1"> Latin → Tifinagh</label>
+      </fieldset>
+      <fieldset class="tenses">
+        <legend>Quizzes</legend>
+        <label><input type="checkbox" name="kind" value="0" checked> Multiple choice</label>
+        <label><input type="checkbox" name="kind" value="1"> Typed</label>
+      </fieldset>
+      <fieldset class="tenses">
+        <legend>Dots</legend>
+        <label><input type="checkbox" id="optPlain"> Count plain letters as correct (d for ḍ)</label>
+      </fieldset>
+      <div class="row">
+        <button class="primary" type="button" id="startBtn">Start</button>
+        <button class="plain" type="button" id="progBtn">Progress</button>
+      </div>
+    </div>
+
+    <div id="tiers"></div>
+
+    <p class="key">Latin spellings follow the standard Moroccan system: <b>c</b> is "sh", <b>x</b> is "kh", <b>ɣ</b> is "gh", <b>ɛ</b> is the Arabic ʿayn, and a dot under a letter marks its heavy version. When typing, sh, kh, gh and 3 are accepted too. Click a letter or word for its sound or its spelling.</p>
+  </div>
+
+  <dialog id="card" aria-labelledby="cName">
+    <div class="qhead"><h2 id="cName"></h2><button class="plain" type="button" id="cClose">Close</button></div>
+    <div class="tf" id="cGlyph"></div>
+    <p id="cText"></p>
+    <div id="cSpell"></div>
+  </dialog>
+
+  <div id="progress" hidden>
+    <div class="qhead"><h1>Progress</h1><button class="plain" type="button" id="pBack">Back to the list</button></div>
+    <div class="total" id="total"></div>
+    <div class="ptable"><table id="ptab"></table></div>
+    <details>
+      <summary>Backup and reset</summary>
+      <p style="margin-top:10px">Progress is saved in a cookie in this browser. To move it to another device, copy this code and load it there.</p>
+      <div class="row">
+        <input id="code" aria-label="Progress code" spellcheck="false" autocomplete="off">
+        <button class="plain" type="button" id="copy">Copy</button>
+        <button class="plain" type="button" id="loadCode">Load this code</button>
+        <button class="plain" type="button" id="reset">Reset all progress</button>
+      </div>
+      <p id="codeMsg" role="status" style="margin-top:8px"></p>
+    </details>
+  </div>
+
+  <div id="quiz" hidden>
+    <div class="qhead"><span id="qMeta" class="count"></span><span><span id="qCount" class="count"></span> <button class="plain" type="button" id="qQuit">Stop</button></span></div>
+    <div class="panel" id="qCard">
+      <div class="count" id="qSub"></div>
+      <div id="qPrompt" class="big"></div>
+      <div id="qChoices" class="choices"></div>
+      <form id="qForm" autocomplete="off">
+        <div class="row">
+          <input id="qIn" autocapitalize="off" autocorrect="off" spellcheck="false">
+          <button class="primary" type="submit" id="qBtn">Check</button>
+        </div>
+        <div class="keys" id="latKeys"></div>
+        <div class="keys" id="tifKeys"></div>
+      </form>
+      <p id="qFb" role="status"></p>
+      <button class="primary" type="button" id="qNext" hidden>Next</button>
+    </div>
+    <div class="panel" id="qSummary" hidden>
+      <h2 class="box">Results</h2>
+      <div class="big" id="sScore"></div>
+      <p id="sNote"></p>
+      <ul id="sMiss"></ul>
+      <div class="row">
+        <button class="primary" type="button" id="sNext">Keep going</button>
+        <button class="plain" type="button" id="sAgain">Retry the ones I missed</button>
+        <button class="plain" type="button" id="sBack">Back to the list</button>
+      </div>
+    </div>
+  </div>
+  <div id="tip" role="tooltip" hidden></div>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
