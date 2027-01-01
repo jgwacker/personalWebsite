@@ -155,6 +155,21 @@ sa d mraw|seventeen
 tam d mraw|eighteen
 tẓa d mraw|nineteen
 simraw|twenty
+ansuf|welcome
+tifawin|good morning
+timnsiwin|good evening, good night
+manzakin|how are you?
+labas|fine, I'm well
+ar timlilit|goodbye
+ar tufat|see you later
+ar askka|see you tomorrow
+tanmmirt bahra|thank you very much
+bla jmil|you're welcome
+ɛafak|please
+ssurf iyi|excuse me, sorry
+yah|yes
+uhu|no
+asggʷas ambarki|happy new year
 `.trim().split("\n").map(word);
 WORDS.forEach((w, i) => { w.id = LETTERS.length + i; });
 LETTERS.forEach((l, i) => { l.id = i; });
@@ -166,7 +181,7 @@ const SETS = [
   { short: "Letters 1", title: "Letters: vowels and everyday consonants", items: LETTERS.slice(0, 18) },
   { short: "Letters 2", title: "Letters: sounds English lacks or writes with two letters", items: LETTERS.slice(18, 26) },
   { short: "Letters 3", title: "Letters: heavy and rounded", items: LETTERS.slice(26) },
-  { short: "Greetings", title: "Greetings and identity", items: group("azul,tanmmirt,amaziɣ,tamaziɣt,tifinaɣ,lmɣrib,tilelli,agllid") },
+  { short: "Greetings", title: "Greetings and identity", items: group("azul,ansuf,tifawin,timnsiwin,manzakin,labas,ar timlilit,ar tufat,ar askka,tanmmirt,tanmmirt bahra,bla jmil,ɛafak,ssurf iyi,yah,uhu,asggʷas ambarki,amaziɣ,tamaziɣt,tifinaɣ,lmɣrib,tilelli,agllid") },
   { short: "People", title: "People and body", items: group("argaz,tamɣart,baba,imma,afus,aḍar,ixf,tiṭṭ,imi,ul") },
   { short: "Numbers", title: "Numbers to 20", items: group("yan,sin,kṛaḍ,kkuẓ,smmus,sḍis,sa,tam,tẓa,mraw,yan d mraw,sin d mraw,kṛaḍ d mraw,kkuẓ d mraw,smmus d mraw,sḍis d mraw,sa d mraw,tam d mraw,tẓa d mraw,simraw") },
   { short: "Food", title: "Food and drink", items: group("aman,aɣrum,atay,tazart,azmmur,argan,tammnt,tisnt,sksu") },

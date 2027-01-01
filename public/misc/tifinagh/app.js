@@ -219,7 +219,7 @@ function lookalikes(it) {
   })).slice(0, 2);
   const taken = new Set(ITEMS.map(o => o.tif));
   for (let tries = 0; out.length < 3 && tries < 200; tries++) {
-    const inside = a.map((c, k) => k).filter(k => a[k] !== " " && (n < 3 || (k > 0 && k < n - 1)));
+    const inside = a.map((c, k) => k).filter(k => a[k] !== " " && a[k] !== "ⵯ" && a[k + 1] !== "ⵯ" && (n < 3 || (k > 0 && k < n - 1)));
     const pos = inside[Math.floor(Math.random() * inside.length)];
     const old = SINGLE.find(l => l.tif === a[pos]);
     const swap = shuffle(SINGLE.filter(l => l !== old && VOWELS.includes(l.lat) === VOWELS.includes(old.lat)))[0];
@@ -227,7 +227,7 @@ function lookalikes(it) {
     const tif = b.join("");
     if (taken.has(tif)) continue;
     taken.add(tif);
-    out.push({ tif, lat: b.map(c => (c === " " ? " " : SINGLE.find(l => l.tif === c).lat)).join("") });
+    out.push({ tif, lat: b.map(c => (c === " " ? " " : c === "ⵯ" ? "ʷ" : SINGLE.find(l => l.tif === c).lat)).join("") });
   }
   return out;
 }
