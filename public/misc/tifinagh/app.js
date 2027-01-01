@@ -1,12 +1,12 @@
 (function () {
 "use strict";
-const { LETTERS, SETS, ITEMS, checkLatin, checkTif } = window.TF;
+const { LETTERS, SETS, ITEMS, checkLatin, checkTif, disp } = window.TF;
 const KIND = ["multiple choice", "typed"];
 const DIR = ["Tifinagh → Latin", "Latin → Tifinagh"];
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const label = it => (it.kind !== "word" ? it.lat : it.lat === it.gloss.toLowerCase() ? it.gloss : it.lat + " · " + it.gloss);
+const label = it => (it.kind !== "word" ? disp(it.lat) : it.lat === it.gloss.toLowerCase() ? it.gloss : disp(it.lat) + " · " + it.gloss);
 
 // ---------- progress: four bits per item (bit = kind * 2 + direction), saved as "1." + one character per item ----------
 const B64 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_";
@@ -122,7 +122,7 @@ function refresh() {
 
 function showCard(it) {
   $("cGlyph").textContent = it.tif;
-  $("cName").textContent = it.kind === "letter" ? it.lat + " (" + it.name + ")" : it.lat;
+  $("cName").textContent = it.kind === "letter" ? disp(it.lat) + " (" + it.name + ")" : disp(it.lat);
   $("cText").textContent = it.kind === "letter" ? "Sounds like: " + it.sound : it.gloss;
   const spell = $("cSpell");
   spell.replaceChildren();
@@ -132,7 +132,7 @@ function showCard(it) {
     while (rest) {
       const l = LETTERS.find(x => x.tif.length === 2 && rest.startsWith(x.tif)) || LETTERS.find(x => rest.startsWith(x.tif));
       const cell = el("span", "sp");
-      cell.append(el("span", "tf", l.tif), el("span", "en", l.lat));
+      cell.append(el("span", "tf", l.tif), el("span", "en", disp(l.lat)));
       spell.append(cell);
       rest = rest.slice(l.tif.length);
     }
@@ -262,7 +262,7 @@ function ask() {
     shuffle([it].concat(pool)).forEach((o, i) => {
       const b = el("button", "choice");
       b.type = "button";
-      b.append(el("kbd", null, String(i + 1)), el("span", toLatin ? "" : "tf", toLatin ? (hard ? o.lat : label(o)) : o.tif));
+      b.append(el("kbd", null, String(i + 1)), el("span", toLatin ? "" : "tf", toLatin ? (hard ? disp(o.lat) : label(o)) : o.tif));
       if (o === it) b.dataset.right = "1";
       b.onclick = () => choose(b, o === it);
       host.append(b);
@@ -357,7 +357,7 @@ function keyRow(host, chars, cls) {
     host.append(b);
   });
 }
-keyRow($("latKeys"), ["ḍ", "ḥ", "ṛ", "ṣ", "ṭ", "ẓ", "ɛ", "ɣ", "ʷ"], "");
+keyRow($("latKeys"), ["ḍ", "ḥ", "ṛ", "ṣ", "ṭ", "ẓ", "ɛ", "ʷ"], "");
 keyRow($("tifKeys"), LETTERS.filter(l => l.tif.length === 1).map(l => l.tif).concat(["ⵯ", "⌫"]), "tf");
 
 // ---------- settings, backup, start ----------
