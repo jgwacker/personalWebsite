@@ -61,7 +61,9 @@ function toTif(lat) {
 
 // word: Latin spelling | meaning
 const word = line => { const [lat, gloss] = line.split("|"); return { kind: "word", lat, gloss, tif: toTif(lat) }; };
-const EVERYDAY = `
+// Every word, in the order it was added. A word's place here fixes its id, which is what saved progress
+// is stored by: add new words at the end, never insert, reorder or delete. Grouping into sets is below.
+const WORDS = `
 azul|hello
 tanmmirt|thank you
 aman|water
@@ -87,8 +89,6 @@ amaziɣ|Amazigh (a Berber person)
 tamaziɣt|the Amazigh language
 tifinaɣ|Tifinagh (this alphabet)
 lmɣrib|Morocco
-`.trim().split("\n").map(word);
-const PLACES = `
 agadir|Agadir
 fas|Fes
 mṛṛakc|Marrakech
@@ -106,9 +106,6 @@ taṛudant|Taroudant
 tassurt|Essaouira
 asfi|Safi
 aṭlas|Atlas
-`.trim().split("\n").map(word);
-// New sets go after the existing ones: saved progress is by position in the list.
-const MORE = `
 afus|hand
 aḍar|foot
 ixf|head
@@ -144,18 +141,42 @@ tilelli|freedom
 kkuẓ|four
 smmus|five
 mraw|ten
+sḍis|six
+sa|seven
+tam|eight
+tẓa|nine
+yan d mraw|eleven
+sin d mraw|twelve
+kṛaḍ d mraw|thirteen
+kkuẓ d mraw|fourteen
+smmus d mraw|fifteen
+sḍis d mraw|sixteen
+sa d mraw|seventeen
+tam d mraw|eighteen
+tẓa d mraw|nineteen
+simraw|twenty
 `.trim().split("\n").map(word);
+WORDS.forEach((w, i) => { w.id = LETTERS.length + i; });
+LETTERS.forEach((l, i) => { l.id = i; });
+const BYLAT = {};
+WORDS.forEach(w => { BYLAT[w.lat] = w; });
+const group = list => list.split(",").map(lat => { if (!BYLAT[lat]) throw new Error("no word " + lat); return BYLAT[lat]; });
 
 const SETS = [
-  { title: "Set 1: vowels and everyday consonants", items: LETTERS.slice(0, 18) },
-  { title: "Set 2: sounds English lacks or writes with two letters", items: LETTERS.slice(18, 26) },
-  { title: "Set 3: heavy and rounded letters", items: LETTERS.slice(26) },
-  { title: "Set 4: everyday words", items: EVERYDAY },
-  { title: "Set 5: place names", items: PLACES },
-  { title: "Set 6: body, nature, animals, food", items: MORE }
+  { short: "Letters 1", title: "Letters: vowels and everyday consonants", items: LETTERS.slice(0, 18) },
+  { short: "Letters 2", title: "Letters: sounds English lacks or writes with two letters", items: LETTERS.slice(18, 26) },
+  { short: "Letters 3", title: "Letters: heavy and rounded", items: LETTERS.slice(26) },
+  { short: "Greetings", title: "Greetings and identity", items: group("azul,tanmmirt,amaziɣ,tamaziɣt,tifinaɣ,lmɣrib,tilelli,agllid") },
+  { short: "People", title: "People and body", items: group("argaz,tamɣart,baba,imma,afus,aḍar,ixf,tiṭṭ,imi,ul") },
+  { short: "Numbers", title: "Numbers to 20", items: group("yan,sin,kṛaḍ,kkuẓ,smmus,sḍis,sa,tam,tẓa,mraw,yan d mraw,sin d mraw,kṛaḍ d mraw,kkuẓ d mraw,smmus d mraw,sḍis d mraw,sa d mraw,tam d mraw,tẓa d mraw,simraw") },
+  { short: "Food", title: "Food and drink", items: group("aman,aɣrum,atay,tazart,azmmur,argan,tammnt,tisnt,sksu") },
+  { short: "Nature", title: "Nature and time", items: group("adrar,tafukt,ayyur,ass,iḍ,tiniri,asif,aẓru,akal,ignna,anẓar,adfl,itri,aḍu") },
+  { short: "Animals", title: "Animals", items: group("aɣyul,alɣm,aydi,amucc,ayyis,izm") },
+  { short: "Places", title: "Home and landscape", items: group("abrid,taddart,tamazirt,tizi,ifri,iɣrm,ayt") },
+  { short: "Towns", title: "Towns and regions", items: group("agadir,fas,mṛṛakc,ṛṛbaṭ,ṭanja,anfa,mknas,tiṭṭawin,accawn,ifran,warzazat,tinɣir,mrzuga,taṛudant,tassurt,asfi,aṭlas") }
 ];
-const ITEMS = [];
-SETS.forEach((s, si) => s.items.forEach(it => { it.id = ITEMS.length; it.set = si; ITEMS.push(it); }));
+const ITEMS = LETTERS.concat(WORDS);
+SETS.forEach((s, si) => s.items.forEach(it => { it.set = si; }));
 
 // What a Latin answer is compared as. Two-letter spellings count (gh = ɣ, kh = x, sh or ch = c, zh = j,
 // gw = gʷ), so do 3 and ʕ for ɛ, and "d." for ḍ. With plain = true the dots are ignored (d = ḍ).

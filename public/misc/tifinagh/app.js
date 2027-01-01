@@ -50,6 +50,12 @@ function loadSettings() {
 }
 
 // ---------- home ----------
+SETS.forEach((set, si) => {
+  const lab = el("label"), r = el("input");
+  r.type = "radio"; r.name = "rSet"; r.value = String(si);
+  lab.append(r, " " + set.short);
+  $("setBoxes").insertBefore(lab, $("setBoxes").lastElementChild);
+});
 let folded = "";
 try { folded = localStorage.getItem("tfc") || ""; } catch (e) {}
 const marks = [];
@@ -141,7 +147,7 @@ $("card").onclick = e => { if (e.target === $("card")) $("cClose").onclick(); };
 function renderProgress() {
   const head = el("tr"), thead = el("thead"), body = el("tbody");
   head.append(el("th"));
-  SETS.forEach((s, i) => head.append(el("th", null, "Set " + (i + 1))));
+  SETS.forEach((s, i) => head.append(el("th", null, s.short)));
   head.append(el("th", null, "All"));
   thead.append(head);
   const cols = SETS.map(s => s.items).concat([ITEMS]);
@@ -213,14 +219,15 @@ function lookalikes(it) {
   })).slice(0, 2);
   const taken = new Set(ITEMS.map(o => o.tif));
   for (let tries = 0; out.length < 3 && tries < 200; tries++) {
-    const pos = n > 2 ? 1 + Math.floor(Math.random() * (n - 2)) : Math.floor(Math.random() * n);
+    const inside = a.map((c, k) => k).filter(k => a[k] !== " " && (n < 3 || (k > 0 && k < n - 1)));
+    const pos = inside[Math.floor(Math.random() * inside.length)];
     const old = SINGLE.find(l => l.tif === a[pos]);
     const swap = shuffle(SINGLE.filter(l => l !== old && VOWELS.includes(l.lat) === VOWELS.includes(old.lat)))[0];
     const b = a.slice(); b[pos] = swap.tif;
     const tif = b.join("");
     if (taken.has(tif)) continue;
     taken.add(tif);
-    out.push({ tif, lat: b.map(c => SINGLE.find(l => l.tif === c).lat).join("") });
+    out.push({ tif, lat: b.map(c => (c === " " ? " " : SINGLE.find(l => l.tif === c).lat)).join("") });
   }
   return out;
 }
