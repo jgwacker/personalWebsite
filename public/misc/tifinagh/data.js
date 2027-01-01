@@ -212,6 +212,10 @@ function checkLatin(item, typed, plain) {
 // Is a Tifinagh answer (built from the on-screen keys) right?
 const checkTif = (item, typed) => typed.replace(/\s+/g, "") === item.tif.replace(/\s+/g, "");
 
-const api = { LETTERS, SETS, ITEMS, toTif, norm, checkLatin, checkTif };
+// How a Latin spelling is shown: two letters for the sounds English writes that way (c = sh, x = kh, ɣ = gh).
+// Inside the data the one-letter standard spelling stays.
+const disp = lat => lat.replace(/c/g, "sh").replace(/x/g, "kh").replace(/ɣ/g, "gh");
+
+const api = { LETTERS, SETS, ITEMS, toTif, norm, checkLatin, checkTif, disp };
 if (typeof module !== "undefined") module.exports = api; else window.TF = api;
 })();
