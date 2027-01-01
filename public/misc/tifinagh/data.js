@@ -107,13 +107,52 @@ tassurt|Essaouira
 asfi|Safi
 aṭlas|Atlas
 `.trim().split("\n").map(word);
+// New sets go after the existing ones: saved progress is by position in the list.
+const MORE = `
+afus|hand
+aḍar|foot
+ixf|head
+tiṭṭ|eye
+imi|mouth
+ul|heart
+baba|father
+imma|mother
+asif|river
+aẓru|stone, rock
+akal|earth, land
+ignna|sky
+anẓar|rain
+adfl|snow
+itri|star
+aḍu|wind
+tizi|mountain pass
+ifri|cave
+iɣrm|fortified village
+ayt|the people of (Aït)
+aydi|dog
+amucc|cat
+ayyis|horse
+izm|lion
+tazart|figs
+azmmur|olives
+argan|argan tree
+tammnt|honey
+tisnt|salt
+sksu|couscous
+agllid|king
+tilelli|freedom
+kkuẓ|four
+smmus|five
+mraw|ten
+`.trim().split("\n").map(word);
 
 const SETS = [
   { title: "Set 1: vowels and everyday consonants", items: LETTERS.slice(0, 18) },
   { title: "Set 2: sounds English lacks or writes with two letters", items: LETTERS.slice(18, 26) },
   { title: "Set 3: heavy and rounded letters", items: LETTERS.slice(26) },
   { title: "Set 4: everyday words", items: EVERYDAY },
-  { title: "Set 5: place names", items: PLACES }
+  { title: "Set 5: place names", items: PLACES },
+  { title: "Set 6: body, nature, animals, food", items: MORE }
 ];
 const ITEMS = [];
 SETS.forEach((s, si) => s.items.forEach(it => { it.id = ITEMS.length; it.set = si; ITEMS.push(it); }));
