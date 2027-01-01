@@ -38,7 +38,7 @@ const kindBoxes = () => [...document.querySelectorAll('input[name="kind"]')];
 const kinds = () => kindBoxes().filter(r => r.checked).map(r => +r.value);
 const radio = name => (document.querySelector('input[name="' + name + '"]:checked') || {}).value;
 const dirs = () => (radio("rDir") === "b" ? [0, 1] : [+radio("rDir")]);
-function saveSettings() { store("tfs", kindBoxes().filter(r => r.checked).map(r => r.value).join("") + "." + radio("rDir") + "." + ($("optPlain").checked ? 1 : 0)); }
+function saveSettings() { store("tfs", kindBoxes().filter(r => r.checked).map(r => r.value).join("") + "." + radio("rDir") + "." + ($("optPlain").checked ? 1 : 0) + "." + ($("optHard").checked ? 1 : 0)); }
 function loadSettings() {
   const v = (fetchStored("tfs") || "").split(".");
   if (v.length < 3) return;
@@ -46,6 +46,7 @@ function loadSettings() {
   const r = document.querySelector('input[name="rDir"][value="' + v[1] + '"]');
   if (r) r.checked = true;
   $("optPlain").checked = v[2] === "1";
+  $("optHard").checked = v[3] === "1";
 }
 
 // ---------- home ----------
@@ -200,6 +201,30 @@ function pickSession() {
   return todo.length ? todo : build(set, false);
 }
 
+// Harder wrong choices for a word: up to two real words of about the same length (one letter more or less)
+// with the same first and last letter, then made-up spellings of the answer with one inside letter changed.
+const SINGLE = LETTERS.filter(l => l.tif.length === 1), VOWELS = "aiue";
+function lookalikes(it) {
+  const a = [...it.tif], n = a.length;
+  const out = shuffle(ITEMS.filter(o => {
+    if (o.kind !== "word" || o === it) return false;
+    const x = [...o.tif];
+    return Math.abs(x.length - n) <= 1 && x[0] === a[0] && x[x.length - 1] === a[n - 1];
+  })).slice(0, 2);
+  const taken = new Set(ITEMS.map(o => o.tif));
+  for (let tries = 0; out.length < 3 && tries < 200; tries++) {
+    const pos = n > 2 ? 1 + Math.floor(Math.random() * (n - 2)) : Math.floor(Math.random() * n);
+    const old = SINGLE.find(l => l.tif === a[pos]);
+    const swap = shuffle(SINGLE.filter(l => l !== old && VOWELS.includes(l.lat) === VOWELS.includes(old.lat)))[0];
+    const b = a.slice(); b[pos] = swap.tif;
+    const tif = b.join("");
+    if (taken.has(tif)) continue;
+    taken.add(tif);
+    out.push({ tif, lat: b.map(c => SINGLE.find(l => l.tif === c).lat).join("") });
+  }
+  return out;
+}
+
 function startRound(items) {
   if (!items.length) return;
   round = { i: 0, done: 0, miss: [], qs: shuffle(items.map(q => Object.assign({}, q))) };
@@ -223,13 +248,14 @@ function ask() {
   if (mc) {
     $("qSub").textContent = toLatin ? (it.kind === "letter" ? "Which letter is it?" : "Which word is it?") : "Which one is it written?";
     // wrong choices: three others of the same kind, none sharing this item's spelling
-    const pool = shuffle(ITEMS.filter(o => o.kind === it.kind && o !== it && o.lat !== it.lat)).slice(0, 3);
+    const hard = it.kind === "word" && $("optHard").checked;
+    const pool = hard ? lookalikes(it) : shuffle(ITEMS.filter(o => o.kind === it.kind && o !== it && o.lat !== it.lat)).slice(0, 3);
     const host = $("qChoices");
     host.replaceChildren();
     shuffle([it].concat(pool)).forEach((o, i) => {
       const b = el("button", "choice");
       b.type = "button";
-      b.append(el("kbd", null, String(i + 1)), el("span", toLatin ? "" : "tf", toLatin ? label(o) : o.tif));
+      b.append(el("kbd", null, String(i + 1)), el("span", toLatin ? "" : "tf", toLatin ? (hard ? o.lat : label(o)) : o.tif));
       if (o === it) b.dataset.right = "1";
       b.onclick = () => choose(b, o === it);
       host.append(b);
@@ -331,6 +357,7 @@ keyRow($("tifKeys"), LETTERS.filter(l => l.tif.length === 1).map(l => l.tif).con
 kindBoxes().forEach(r => { r.onchange = () => { saveSettings(); refresh(); }; });
 document.querySelectorAll('input[name="rDir"]').forEach(r => { r.onchange = () => { saveSettings(); refresh(); }; });
 $("optPlain").onchange = saveSettings;
+$("optHard").onchange = saveSettings;
 const say = t => { $("codeMsg").textContent = t; };
 $("copy").onclick = () => { $("code").select(); try { navigator.clipboard.writeText($("code").value); say("Copied."); } catch (e) { say("Select the code and copy it."); } };
 $("loadCode").onclick = () => { if (decode($("code").value.trim())) { save(); refresh(); say("Progress loaded."); } else { say("That code was not recognised."); refresh(); } };
