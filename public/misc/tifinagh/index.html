@@ -173,14 +173,9 @@
 
     <div class="panel">
       <h2 class="box">Scope</h2>
-      <fieldset class="tenses">
+      <fieldset class="tenses" id="setBoxes">
         <legend>Sets</legend>
-        <label><input type="radio" name="rSet" value="auto" checked> Next unfinished set</label>
-        <label><input type="radio" name="rSet" value="0"> Set 1</label>
-        <label><input type="radio" name="rSet" value="1"> Set 2</label>
-        <label><input type="radio" name="rSet" value="2"> Set 3</label>
-        <label><input type="radio" name="rSet" value="3"> Set 4</label>
-        <label><input type="radio" name="rSet" value="4"> Set 5</label>
+        <label><input type="radio" name="rSet" value="auto" checked> Next unfinished</label>
         <label><input type="radio" name="rSet" value="all"> All</label>
       </fieldset>
       <fieldset class="tenses">
@@ -195,7 +190,8 @@
         <label><input type="checkbox" name="kind" value="1"> Typed</label>
       </fieldset>
       <fieldset class="tenses">
-        <legend>Dots</legend>
+        <legend>Options</legend>
+        <label><input type="checkbox" id="optHard"> Harder word choices (look-alikes)</label>
         <label><input type="checkbox" id="optPlain"> Count plain letters as correct (d for ḍ)</label>
       </fieldset>
       <div class="row">
@@ -206,7 +202,7 @@
 
     <div id="tiers"></div>
 
-    <p class="key">Latin spellings follow the standard Moroccan system: <b>c</b> is "sh", <b>x</b> is "kh", <b>ɣ</b> is "gh", <b>ɛ</b> is the Arabic ʿayn, and a dot under a letter marks its heavy version. When typing, sh, kh, gh and 3 are accepted too. Click a letter or word for its sound or its spelling.</p>
+    <p class="key"><b>sh</b> is as in "ship" (French road signs write it ch), <b>kh</b> is as in "Bach", <b>gh</b> is like a French r, <b>ɛ</b> is the Arabic ʿayn, and a dot under a letter marks its heavy version. When typing, ch and 3 are accepted too. Click a letter or word for its sound or its spelling.</p>
   </div>
 
   <dialog id="card" aria-labelledby="cName">

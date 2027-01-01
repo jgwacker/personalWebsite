@@ -1,12 +1,12 @@
 (function () {
 "use strict";
-const { LETTERS, SETS, ITEMS, checkLatin, checkTif } = window.TF;
+const { LETTERS, SETS, ITEMS, checkLatin, checkTif, disp } = window.TF;
 const KIND = ["multiple choice", "typed"];
 const DIR = ["Tifinagh → Latin", "Latin → Tifinagh"];
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const label = it => (it.kind !== "word" ? it.lat : it.lat === it.gloss.toLowerCase() ? it.gloss : it.lat + " · " + it.gloss);
+const label = it => (it.kind !== "word" ? disp(it.lat) : it.lat === it.gloss.toLowerCase() ? it.gloss : disp(it.lat) + " · " + it.gloss);
 
 // ---------- progress: four bits per item (bit = kind * 2 + direction), saved as "1." + one character per item ----------
 const B64 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_";
@@ -38,7 +38,7 @@ const kindBoxes = () => [...document.querySelectorAll('input[name="kind"]')];
 const kinds = () => kindBoxes().filter(r => r.checked).map(r => +r.value);
 const radio = name => (document.querySelector('input[name="' + name + '"]:checked') || {}).value;
 const dirs = () => (radio("rDir") === "b" ? [0, 1] : [+radio("rDir")]);
-function saveSettings() { store("tfs", kindBoxes().filter(r => r.checked).map(r => r.value).join("") + "." + radio("rDir") + "." + ($("optPlain").checked ? 1 : 0)); }
+function saveSettings() { store("tfs", kindBoxes().filter(r => r.checked).map(r => r.value).join("") + "." + radio("rDir") + "." + ($("optPlain").checked ? 1 : 0) + "." + ($("optHard").checked ? 1 : 0)); }
 function loadSettings() {
   const v = (fetchStored("tfs") || "").split(".");
   if (v.length < 3) return;
@@ -46,9 +46,16 @@ function loadSettings() {
   const r = document.querySelector('input[name="rDir"][value="' + v[1] + '"]');
   if (r) r.checked = true;
   $("optPlain").checked = v[2] === "1";
+  $("optHard").checked = v[3] === "1";
 }
 
 // ---------- home ----------
+SETS.forEach((set, si) => {
+  const lab = el("label"), r = el("input");
+  r.type = "radio"; r.name = "rSet"; r.value = String(si);
+  lab.append(r, " " + set.short);
+  $("setBoxes").insertBefore(lab, $("setBoxes").lastElementChild);
+});
 let folded = "";
 try { folded = localStorage.getItem("tfc") || ""; } catch (e) {}
 const marks = [];
@@ -115,7 +122,7 @@ function refresh() {
 
 function showCard(it) {
   $("cGlyph").textContent = it.tif;
-  $("cName").textContent = it.kind === "letter" ? it.lat + " (" + it.name + ")" : it.lat;
+  $("cName").textContent = it.kind === "letter" ? disp(it.lat) + " (" + it.name + ")" : disp(it.lat);
   $("cText").textContent = it.kind === "letter" ? "Sounds like: " + it.sound : it.gloss;
   const spell = $("cSpell");
   spell.replaceChildren();
@@ -125,7 +132,7 @@ function showCard(it) {
     while (rest) {
       const l = LETTERS.find(x => x.tif.length === 2 && rest.startsWith(x.tif)) || LETTERS.find(x => rest.startsWith(x.tif));
       const cell = el("span", "sp");
-      cell.append(el("span", "tf", l.tif), el("span", "en", l.lat));
+      cell.append(el("span", "tf", l.tif), el("span", "en", disp(l.lat)));
       spell.append(cell);
       rest = rest.slice(l.tif.length);
     }
@@ -140,7 +147,7 @@ $("card").onclick = e => { if (e.target === $("card")) $("cClose").onclick(); };
 function renderProgress() {
   const head = el("tr"), thead = el("thead"), body = el("tbody");
   head.append(el("th"));
-  SETS.forEach((s, i) => head.append(el("th", null, "Set " + (i + 1))));
+  SETS.forEach((s, i) => head.append(el("th", null, s.short)));
   head.append(el("th", null, "All"));
   thead.append(head);
   const cols = SETS.map(s => s.items).concat([ITEMS]);
@@ -200,6 +207,31 @@ function pickSession() {
   return todo.length ? todo : build(set, false);
 }
 
+// Harder wrong choices for a word: up to two real words of about the same length (one letter more or less)
+// with the same first and last letter, then made-up spellings of the answer with one inside letter changed.
+const SINGLE = LETTERS.filter(l => l.tif.length === 1), VOWELS = "aiue";
+function lookalikes(it) {
+  const a = [...it.tif], n = a.length;
+  const out = shuffle(ITEMS.filter(o => {
+    if (o.kind !== "word" || o === it) return false;
+    const x = [...o.tif];
+    return Math.abs(x.length - n) <= 1 && x[0] === a[0] && x[x.length - 1] === a[n - 1];
+  })).slice(0, 2);
+  const taken = new Set(ITEMS.map(o => o.tif));
+  for (let tries = 0; out.length < 3 && tries < 200; tries++) {
+    const inside = a.map((c, k) => k).filter(k => a[k] !== " " && a[k] !== "ⵯ" && a[k + 1] !== "ⵯ" && (n < 3 || (k > 0 && k < n - 1)));
+    const pos = inside[Math.floor(Math.random() * inside.length)];
+    const old = SINGLE.find(l => l.tif === a[pos]);
+    const swap = shuffle(SINGLE.filter(l => l !== old && VOWELS.includes(l.lat) === VOWELS.includes(old.lat)))[0];
+    const b = a.slice(); b[pos] = swap.tif;
+    const tif = b.join("");
+    if (taken.has(tif)) continue;
+    taken.add(tif);
+    out.push({ tif, lat: b.map(c => (c === " " ? " " : c === "ⵯ" ? "ʷ" : SINGLE.find(l => l.tif === c).lat)).join("") });
+  }
+  return out;
+}
+
 function startRound(items) {
   if (!items.length) return;
   round = { i: 0, done: 0, miss: [], qs: shuffle(items.map(q => Object.assign({}, q))) };
@@ -223,13 +255,14 @@ function ask() {
   if (mc) {
     $("qSub").textContent = toLatin ? (it.kind === "letter" ? "Which letter is it?" : "Which word is it?") : "Which one is it written?";
     // wrong choices: three others of the same kind, none sharing this item's spelling
-    const pool = shuffle(ITEMS.filter(o => o.kind === it.kind && o !== it && o.lat !== it.lat)).slice(0, 3);
+    const hard = it.kind === "word" && $("optHard").checked;
+    const pool = hard ? lookalikes(it) : shuffle(ITEMS.filter(o => o.kind === it.kind && o !== it && o.lat !== it.lat)).slice(0, 3);
     const host = $("qChoices");
     host.replaceChildren();
     shuffle([it].concat(pool)).forEach((o, i) => {
       const b = el("button", "choice");
       b.type = "button";
-      b.append(el("kbd", null, String(i + 1)), el("span", toLatin ? "" : "tf", toLatin ? label(o) : o.tif));
+      b.append(el("kbd", null, String(i + 1)), el("span", toLatin ? "" : "tf", toLatin ? (hard ? disp(o.lat) : label(o)) : o.tif));
       if (o === it) b.dataset.right = "1";
       b.onclick = () => choose(b, o === it);
       host.append(b);
@@ -324,13 +357,14 @@ function keyRow(host, chars, cls) {
     host.append(b);
   });
 }
-keyRow($("latKeys"), ["ḍ", "ḥ", "ṛ", "ṣ", "ṭ", "ẓ", "ɛ", "ɣ", "ʷ"], "");
+keyRow($("latKeys"), ["ḍ", "ḥ", "ṛ", "ṣ", "ṭ", "ẓ", "ɛ", "ʷ"], "");
 keyRow($("tifKeys"), LETTERS.filter(l => l.tif.length === 1).map(l => l.tif).concat(["ⵯ", "⌫"]), "tf");
 
 // ---------- settings, backup, start ----------
 kindBoxes().forEach(r => { r.onchange = () => { saveSettings(); refresh(); }; });
 document.querySelectorAll('input[name="rDir"]').forEach(r => { r.onchange = () => { saveSettings(); refresh(); }; });
 $("optPlain").onchange = saveSettings;
+$("optHard").onchange = saveSettings;
 const say = t => { $("codeMsg").textContent = t; };
 $("copy").onclick = () => { $("code").select(); try { navigator.clipboard.writeText($("code").value); say("Copied."); } catch (e) { say("Select the code and copy it."); } };
 $("loadCode").onclick = () => { if (decode($("code").value.trim())) { save(); refresh(); say("Progress loaded."); } else { say("That code was not recognised."); refresh(); } };
